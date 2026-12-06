@@ -1,8 +1,9 @@
 # Switch Off: the BBC, explained (independent, unofficial)
 
-A static website with two pages that share one **BBC funding ON/OFF switch**:
+A static website with three pages that share one **BBC funding ON/OFF switch**:
 
 - `index.html` (**Landscape**): what BBC funding pays for across UK media, and what is lost or changes when it is switched off. It also shows a viewing-share chart and an "it isn't working perfectly either" section.
+- `news.html` (**On the Record**): landmark BBC journalism from 1984 to 2025, grouped by decade, with the BBC's own failures alongside. Each story has what happened next, a "without the BBC" judgement and source links. Switching the BBC off greys out or hides the stories.
 - `tv.html` (**Rewind**): a streaming-style browser of the UK's top 10 most-watched programmes for every year from 1981 to 2025, using Barb data. Switching the BBC off greys out (or hides) every show the BBC was involved in.
 
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
@@ -41,3 +42,6 @@ Landscape figures are written into `index.html`, with their sources on each card
 
 ## Not affiliated
 This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, does not use BBC logos or fonts, and the poster tiles are generated patterns rather than programme artwork.
+
+### Journalism stories
+`data/stories.js` holds the stories for `news.html`. Each has a `role`: `led` (the BBC broke or drove it), `shared` (one of several outlets or partners) or `failure` (the BBC got it wrong). The `without` line is this project's own judgement. Add a story by appending an object with the same fields, including at least one source link.
