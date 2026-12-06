@@ -17,11 +17,18 @@
   var state = { decade: "all", q: "", mode: "grey" };
 
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function art(title) {
-    var base = title.replace(/\s*\(.*\)$/, "").replace(/^Film: /, "");
-    var h = hash(base), a = h % 360, b = (a + 40 + (h >> 9) % 80) % 360, ang = (h >> 3) % 360;
-    return "radial-gradient(circle at " + (20 + (h >> 5) % 60) + "% " + (15 + (h >> 7) % 40) + "%, hsla(" + b + ",85%,62%,.85), transparent 55%)," +
-      "linear-gradient(" + ang + "deg, hsl(" + a + ",55%,22%), hsl(" + b + ",60%,38%))";
+  /* Generated poster art in red, black and grey: red for BBC shows, pink-red for shared or BBC-born, greys for the rest. */
+  function art(r) {
+    var base = r.title.replace(/\s*\(.*\)$/, "").replace(/^Film: /, "");
+    var h = hash(base), ang = (h >>> 3) % 360, x = 15 + (h >>> 5) % 70, y = 10 + (h >>> 7) % 50, size = 30 + (h >>> 11) % 30;
+    var inv = r.involvement, k = (h >>> 13) % 4;
+    var c1, c2, c3;
+    if (inv === "bbc" || inv === "acquired") { c1 = ["#5a0000", "#7a0606", "#4a0303", "#6b0000"][k]; c2 = ["#c4161c", "#e3201b", "#b3130f", "#d81e1e"][k]; c3 = "rgba(255,90,80,.55)"; }
+    else if (inv === "shared" || inv === "origin") { c1 = "#2a0b0b"; c2 = ["#9b1c1c", "#a83232", "#8a1414", "#b02a2a"][k]; c3 = "rgba(255,160,150,.4)"; }
+    else { c1 = ["#0d0d0d", "#141414", "#1a1a1a", "#101010"][k]; c2 = ["#3d3d3d", "#4a4a4a", "#333", "#555"][k]; c3 = "rgba(255,255,255,.16)"; }
+    var stripes = (h >>> 17) % 2 ? "repeating-linear-gradient(" + ((ang + 90) % 360) + "deg, rgba(0,0,0,.18) 0 2px, transparent 2px 14px)," : "";
+    return stripes + "radial-gradient(circle at " + x + "% " + y + "%, " + c3 + ", transparent " + size + "%)," +
+      "linear-gradient(" + ang + "deg, " + c1 + ", " + c2 + ")";
   }
   function aud(r) {
     if (r.four_m) return r.four_m.toFixed(1) + "m";
@@ -36,7 +43,7 @@
   function setHero(r) {
     var hero = document.getElementById("hero");
     hero.classList.toggle("is-bbc", involved(r));
-    document.getElementById("hero-bg").style.background = art(r.title);
+    document.getElementById("hero-bg").style.background = art(r);
     document.getElementById("hero-eyebrow").textContent = "No. " + r.rank + " in " + r.year;
     document.getElementById("hero-title").textContent = r.title;
     document.getElementById("hero-pills").innerHTML =
@@ -122,7 +129,7 @@
         t.innerHTML =
           '<span class="rank" aria-hidden="true">' + rankLabel(r, list).replace("=", "") + "</span>" +
           '<button class="poster" type="button" aria-label="' + esc("No. " + rankLabel(r, list) + ", " + r.title + ", " + (CH[r.channel] || r.channel) + (involved(r) ? ", " + INV[r.involvement].label : "")) + '">' +
-          '<span class="art" style="background:' + art(r.title) + '"></span><span class="shade"></span>' +
+          '<span class="art" style="background:' + art(r) + '"></span><span class="shade"></span>' +
           '<span class="ch">' + esc(CH[r.channel] || r.channel) + "</span>" +
           '<span class="t">' + esc(r.title) + "</span>" +
           '<span class="m"><span>' + esc(r.genre) + "</span><span>" + aud(r) + "</span></span>" +
@@ -148,7 +155,7 @@
   var dlg = document.getElementById("detail");
   function open(r, list) {
     setHero(r);
-    document.getElementById("d-art").style.background = art(r.title);
+    document.getElementById("d-art").style.background = art(r);
     document.getElementById("d-title").textContent = r.title;
     document.getElementById("d-meta").textContent = "No. " + rankLabel(r, list) + " in " + r.year + " · " + (CH[r.channel] || r.channel) + " · " + r.genre +
       (r.tv_m ? " · " + r.tv_m.toFixed(2) + "m on TV sets" : "") + (r.four_m ? " · " + r.four_m.toFixed(2) + "m on all screens" : "");

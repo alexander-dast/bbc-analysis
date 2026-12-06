@@ -59,9 +59,9 @@
     ticks.forEach(function (t) { el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg); var tx = el("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, svg); tx.textContent = fmt(t); });
     [x0, Math.round((x0 + x1) / 2), x1].forEach(function (yr) { var tx = el("text", { x: X(yr), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = yr; });
     var d = data.map(function (p, i) { return (i ? "L" : "M") + X(p[0]) + " " + Y(p[1]); }).join("");
-    el("path", { d: d, fill: "none", stroke: "#b80000", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    el("path", { d: d, fill: "none", stroke: "#bb1919", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
     var last = data[data.length - 1];
-    el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: "#b80000", stroke: "#fff", "stroke-width": 2 }, svg);
+    el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: "#bb1919", stroke: "#fff", "stroke-width": 2 }, svg);
     var lt = el("text", { x: X(last[0]) + 8, y: Y(last[1]) + 4, class: "lbl" }, svg); lt.textContent = fmt(last[1]);
     (notes || []).forEach(function (n) { var t = el("text", { x: X(n[0]), y: Y(n[1]) - 10, "text-anchor": "middle" }, svg); t.textContent = n[2]; });
     var step = (W - m.l - m.r) / (x1 - x0);
