@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock-On: UK studios built on BBC commissions (independent explainer)</title>
+<meta name="description" content="UK production companies and studio hubs that grew from BBC commissions, who owns them now, and what shrinks if BBC funding is switched off.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/studios.css">
+</head>
+<body class="studios">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="studios.html" data-keep-state><span class="tag">KNOCK-ON</span><span class="bt">Studios and the BBC</span> <small>independent, unofficial</small></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="tv.html" data-keep-state>TV top 10s</a>
+      <a href="studios.html" aria-current="page" data-keep-state>Studios</a>
+    </nav>
+    <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+  </div>
+</header>
+<div class="disclaimer"><div class="wrap"><b>Not an official BBC website.</b> An independent explainer, not made, endorsed or funded by the BBC.</div></div>
+
+<main>
+<div class="hero band-red"><div class="wrap">
+  <div class="kicker"><span class="on-only">UK production today</span><span class="off-only">With BBC commissions switched off</span></div>
+  <h1>Who grew up on BBC money?</h1>
+  <p class="lede">Since 1990 the BBC has had to buy a quarter of its programmes from independent companies, and since 2004 those companies keep the rights. Many of the UK's best-known producers got their break that way. Most are now owned by American, French or Japanese groups. Flip the switch to see what was built on BBC commissions.</p>
+  <div class="hero-row">
+    <button class="switch big" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+    <p class="state-line" aria-live="polite" id="state-line"></p>
+  </div>
+  <nav class="jump" aria-label="On this page"><a href="#rules">How it works</a><a href="#studios">The companies</a><a href="#owners">Who owns them</a><a href="#hubs">The hubs</a><a href="#honest">What we can't know</a></nav>
+</div></div>
+
+<section id="rules" class="band-black"><div class="wrap">
+  <h2>How BBC money ends up building other companies</h2>
+  <p class="sub">The rules were designed to break up in-house production and grow an independent sector. They worked. They also mean the BBC pays to launch hits it doesn't own.</p>
+  <div class="ctx">
+    <div class="c"><div class="d">1990</div><b>A 25% quota</b><p>The Broadcasting Act made the BBC and ITV commission at least a quarter of their programmes from independent producers. Channel 4's quota is now 35%.</p></div>
+    <div class="c"><div class="d">2003–2004</div><b>Producers keep the rights</b><p>The Communications Act brought in the Terms of Trade. The BBC and Pact agreed the first set in 2004. A producer can sell its show abroad, or take it to another channel.</p></div>
+    <div class="c"><div class="d">2016–2018</div><b>BBC Studios goes commercial</b><p>The BBC's in-house production became BBC Studios. It can now make shows for anyone, and it owns indies such as Sid Gentle and Clerkenwell. Its in-house guarantee was opened to competition.</p></div>
+    <div class="c"><div class="d">2025</div><b>A £3.81bn sector</b><p>UK independent TV revenue grew 4.1%. Public service broadcasters paid for 85.9% of UK primary commissions (£1.42bn). International clients brought in 41% of all revenue.</p></div>
+    <div class="c"><div class="d">2020</div><b>Mostly foreign-owned</b><p>Eight of the ten biggest UK independents were owned by international groups such as Sony, RTL and NBCUniversal.</p></div>
+    <div class="c"><div class="d">July 2026</div><b>One giant</b><p>Banijay and All3Media completed their merger. Kudos, Tiger Aspect, Studio Lambert, Silverback and Lime now sit in one French-run group, co-owned with RedBird IMI.</p></div>
+  </div>
+  <p class="note">Sources: <a href="https://www.pact.co.uk/how-we-support-the-industry/lobbying-campaigning/introduction-of-the-terms-of-trade.html">Pact on the Terms of Trade</a>; <a href="https://www.ofcom.org.uk/siteassets/resources/documents/consultations/category-1-10-weeks/208895-future-of-psb/consultation/annex-7-psb-role-in-production-sector.pdf">Ofcom, PSB role in the production sector</a> (quota history; Broadcast Indie Survey 2020); <a href="https://en.wikipedia.org/wiki/BBC_Studios">BBC Studios</a>; <a href="https://www.pact.co.uk/resource/2026-pact-census-shows-overall-revenue-growth-but-psb-and-linear-multichannel-spend-down.html">Pact Census 2026</a>; <a href="https://finance.yahoo.com/news/banijay-all3media-merge-create-4-084700218.html">Banijay/All3Media merger</a>.</p>
+</div></section>
+
+<section id="studios"><div class="wrap">
+  <h2>18 companies, and what the BBC gave them</h2>
+  <p class="sub">Picked to show the range: companies the BBC made, ones it helped, and a few it barely touched. Red rows are BBC commissions. <span class="off-only"><b>With BBC funding off,</b> companies whose break was a BBC show shrink to their entry, and BBC shows are struck out.</span></p>
+  <div class="st-controls" role="toolbar" aria-label="Filters">
+    <span class="seg-ctl" role="group" aria-label="How much the company owed the BBC" id="dep-filter">
+      <button type="button" data-dep="all" aria-pressed="true">All</button>
+      <button type="button" data-dep="core" aria-pressed="false">Built on the BBC</button>
+      <button type="button" data-dep="big" aria-pressed="false">BBC a major client</button>
+      <button type="button" data-dep="small" aria-pressed="false">Started elsewhere</button>
+    </span>
+    <label class="own-sel">Owner <select id="owner-filter"><option value="all">Any</option></select></label>
+  </div>
+  <div class="st-key">
+    <span><i class="k-bbc"></i>BBC commission or BBC-led co-production</span>
+    <span><i class="k-other"></i>Another broadcaster or streamer</span>
+  </div>
+  <div class="st-grid" id="st-grid"></div>
+  <p class="note">"Built on the BBC", "a major client" and "started elsewhere" are this site's own judgement from each company's history, as is every "Without the BBC" line. Facts come from the sources on each card, checked December 2026.</p>
+</div></section>
+
+<section id="owners" class="band-grey"><div class="wrap">
+  <h2>Who owns them now</h2>
+  <p class="sub">The BBC paid for many of the early hits. The profit from selling these companies went to their founders, and their future profits go mostly to owners abroad.</p>
+  <div class="own-chart" id="own-chart" role="img"></div>
+  <div class="own-legend" id="own-legend"></div>
+  <div class="callouts" id="own-callouts"></div>
+  <p class="note">Counts are the 18 companies on this page, not the whole industry. Ownership as of December 2026.</p>
+</div></section>
+
+<section id="hubs" class="band-black"><div class="wrap">
+  <h2>The hubs that grew around BBC bases</h2>
+  <p class="sub">Moving BBC departments out of London brought crews, studios and other broadcasters with them.</p>
+  <div class="hub-grid" id="hub-grid"></div>
+</div></section>
+
+<section id="honest"><div class="wrap">
+  <h2>What we can and can't say</h2>
+  <div class="honest-grid">
+    <div><b>This is a counterfactual.</b><p>Nobody can know which of these companies would have formed anyway. Talent finds a way, and some would have found another backer. The greying-out shows how much each company's history depended on BBC commissions, not a forecast of what would happen.</p></div>
+    <div><b>The BBC isn't the only launchpad.</b><p>Channel 4 was set up in 1982 to commission independents, and it launched Hat Trick, Red, Lime and Studio Lambert. ITV gave Tiger Aspect Mr Bean. The quota applies to every public service broadcaster.</p></div>
+    <div><b>It cuts both ways.</b><p>Indies complain that BBC Studios competes with them for BBC money, and it now owns companies whose hits are on Netflix and Disney+. That brings money back to the BBC, but it also blurs what the licence fee is for.</p></div>
+    <div><b>Selling is the point, for some.</b><p>The Terms of Trade let founders build companies they could sell. That's why so many are now foreign-owned. You can read that as a UK success or as public money building assets that left the country.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC or any company named here. No logos or programme artwork are used.</p>
+  <p>Company facts come mostly from Wikipedia articles and trade press (Hollywood Reporter, Deadline, Screen Daily), linked on each card. Sector figures: Pact Census 2026, Ofcom, Everyone TV (2026). Bristol figures come from a report published by the BBC. Classifications and "without the BBC" lines are this site's own analysis.</p>
+</div></footer>
+
+<script src="data/studios.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/studios.js"></script>
+</body>
+</html>
