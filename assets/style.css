@@ -299,3 +299,8 @@ body.tv footer{margin-top:40px}
 .nav a{white-space:nowrap}
 .poster .m span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (max-width:760px){.nav a{padding:0 8px;font-size:13px}.topbar .wrap{gap:6px}}
+
+/* source links */
+.src a,.src-list a,.tl a.more{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.src a:hover,.src-list a:hover,.tl a.more:hover{color:var(--red)}
+.band-black .src-list a:hover,.band-black .tl a.more:hover{color:#fff;text-decoration-color:var(--red-hot)}

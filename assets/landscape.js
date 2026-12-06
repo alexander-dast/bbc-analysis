@@ -38,7 +38,7 @@
     c.innerHTML =
       '<div class="callout"><b>' + fmt(sum(SHARE, "uk")) + " → " + fmt(sum(OFF, "uk")) + '</b><span>UK public service broadcasters’ share of viewing</span></div>' +
       '<div class="callout"><b>' + fmt(sum(SHARE, "global")) + " → " + fmt(sum(OFF, "global")) + '</b><span>share for the four global platforms</span></div>' +
-      '<div class="callout"><b>26% vs 25%</b><span>Viewers already name Netflix as their first choice slightly more often than the BBC</span></div>';
+      '<div class="callout"><b>26% vs 25%</b><span>Viewers are now as likely to pick Netflix as the BBC when looking for something to watch</span></div>';
   }
   render(BBC.isOn());
   BBC.onChange(render);
@@ -80,7 +80,7 @@
 (function () {
   var PAY = [
     { who: "Carolyn McCall", role: "ITV chief executive, 2024", k: 4100, kind: "itv" },
-    { who: "Ant McPartlin (each of Ant & Dec)", role: "ITV hosts, reported 2026", k: 3300, kind: "unver" },
+    { who: "Ant & Dec", role: "ITV hosts, press reports, not confirmed by ITV", k: 3300, kind: "unver" },
     { who: "Gary Lineker", role: "BBC, Match of the Day, 2024/25", k: 1350, kind: "bbc" },
     { who: "Scott Mills", role: "BBC Radio 2, 2025/26", k: 745, kind: "bbc" },
     { who: "Greg James", role: "BBC Radio 1, 2025/26", k: 440, kind: "bbc" },
