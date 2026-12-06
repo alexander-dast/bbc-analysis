@@ -1,4 +1,4 @@
-# Switch Off: UK media with and without the BBC
+# Switch Off: the BBC, explained (independent, unofficial)
 
 A static website with two pages that share one **BBC funding ON/OFF switch**:
 
@@ -40,4 +40,4 @@ Producer notes and genres are in `tools/make_data.py`. To correct a show's label
 Landscape figures are written into `index.html`, with their sources on each card. Anything marked "estimate" is modelled or self-reported. The "without the BBC" view is an illustration, not a forecast.
 
 ## Not affiliated
-This is an independent explainer. It does not use BBC logos, fonts or branding, and the poster tiles are generated patterns rather than programme artwork.
+This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, does not use BBC logos or fonts, and the poster tiles are generated patterns rather than programme artwork.
