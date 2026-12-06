@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Record: journalism we'd lose without the BBC (independent explainer)</title>
+<meta name="description" content="Landmark BBC investigations and reporting since 1984, and the BBC's own failures. Switch the BBC off to see what goes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/news.css">
+</head>
+<body class="tv news">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="news.html" data-keep-state><span class="tag">ON THE RECORD</span><span class="bt">Journalism and the BBC</span> <small>independent, unofficial</small></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="tv.html" data-keep-state>TV top 10s</a>
+      <a href="news.html" aria-current="page" data-keep-state>Journalism</a>
+    </nav>
+    <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+  </div>
+</header>
+<div class="disclaimer"><div class="wrap"><b>Not an official BBC website.</b> An independent explainer, not made, endorsed or funded by the BBC.</div></div>
+
+<main>
+  <div class="tv-hero" id="hero">
+    <div class="bg" id="hero-bg"></div>
+    <div class="wrap">
+      <div class="eyebrow" id="hero-eyebrow"></div>
+      <h1 id="hero-title"></h1>
+      <div id="hero-pills" style="margin-bottom:12px"></div>
+      <p id="hero-note"></p>
+      <div class="gone-banner" id="hero-gone"></div>
+      <button type="button" class="hero-more" id="hero-more">What happened next</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="summary news-sum">
+      <div class="num" id="sum-num" aria-live="polite"></div>
+      <div>
+        <p class="lede"><span class="on-only">Undercover investigations take months, need lawyers and rarely make money. These are stories the licence fee paid for, and what followed. The BBC has also got big stories badly wrong, so its failures are here too, in black.</span><span class="off-only">With BBC funding off, nobody is obliged to pay for this kind of reporting. Some of these stories would still have been broken by others. Many would not.</span></p>
+        <div class="key">
+          <span><i style="background:#e3201b"></i>The BBC broke or drove it</span>
+          <span><i style="background:#ff8f8a"></i>The BBC was one of several outlets</span>
+          <span><i class="k-fail"></i>The BBC got it wrong</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" role="toolbar" aria-label="Filters">
+      <span id="cats"></span>
+      <span class="seg-ctl" role="group" aria-label="When BBC funding is off">
+        <button type="button" data-mode="grey" aria-pressed="true">Grey out</button>
+        <button type="button" data-mode="hide" aria-pressed="false">Hide</button>
+      </span>
+      <input class="search" id="search" type="search" placeholder="Search, e.g. Panorama" aria-label="Search stories">
+    </div>
+
+    <div id="rows"></div>
+    <p class="empty" id="empty" hidden>No stories match that search.</p>
+
+    <section class="everyday" aria-label="Everyday journalism">
+      <h2>The everyday version</h2>
+      <p class="lede">Landmark scoops are the exception. Most of the value is routine reporting that nobody else pays for.</p>
+      <div class="ev-grid">
+        <div><b>~165</b>BBC-funded local democracy reporters, placed in other companies' newsrooms. Their stories go free to over 1,100 titles.</div>
+        <div><b>42</b>languages besides English in which the World Service reports, including Persian, Russian and Pashto for people living under censorship.</div>
+        <div><b>271+</b>local newspapers closed in the UK between 2005 and 2022, leaving 38 council areas as news deserts.</div>
+      </div>
+      <p class="note">Sources: <a href="https://www.journalism.co.uk/brighton-hove-news-journalist-named-2025s-top-local-democracy-reporter/" target="_blank" rel="noopener">journalism.co.uk</a> (reporters, titles); <a href="https://en.wikipedia.org/wiki/BBC_World_Service" target="_blank" rel="noopener">BBC World Service</a> (languages); <a href="https://www.gov.uk/government/publications/local-news-provision-and-local-public-service-performance/local-news-provision-and-local-public-service-performance" target="_blank" rel="noopener">DCMS research, March 2026</a> (closures). The same DCMS study found journalists and officials think local news makes councils more accountable, but its statistical test couldn't prove it.</p>
+    </section>
+  </div>
+</main>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-art" id="d-art"><button class="close" id="d-close" aria-label="Close">×</button></div>
+  <div class="d-body">
+    <h3 id="d-title"></h3>
+    <div class="meta" id="d-meta"></div>
+    <p id="d-what" class="d-what"></p>
+    <div class="inv-box" id="d-impact"></div>
+    <div class="inv-box alt" id="d-without"></div>
+    <div class="d-src" id="d-src"></div>
+  </div>
+</dialog>
+
+<footer><div class="wrap">
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC. Tiles are generated patterns, not programme artwork.</p>
+  <p>This is a selection, not a ranking, and it leans towards stories with a clear outcome. Each card links to accounts of the story and what followed, mostly from outside the BBC. The "without the BBC" lines are this site's own judgement, not fact: some of these stories were broken first by others, and the cards say so.</p>
+</div></footer>
+
+<script src="data/stories.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/news.js"></script>
+</body>
+</html>
