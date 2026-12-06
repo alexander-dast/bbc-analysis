@@ -304,3 +304,7 @@ body.tv footer{margin-top:40px}
 .src a,.src-list a,.tl a.more{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .src a:hover,.src-list a:hover,.tl a.more:hover{color:var(--red)}
 .band-black .src-list a:hover,.band-black .tl a.more:hover{color:#fff;text-decoration-color:var(--red-hot)}
+/* three-page nav on small screens */
+@media (max-width:760px){.brand{font-size:0;gap:0}.brand .tag{font-size:14px}.nav a{padding:0 7px;font-size:12.5px}}
+@media (max-width:400px){.topbar .switch .track{width:46px;height:26px}.topbar .switch .knob{width:20px;height:20px;left:23px}.bbc-off .topbar .switch .knob{left:3px}}
+@media (max-width:480px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px}.topbar .switch{margin-left:auto}.nav{order:3;width:100%;margin:6px -16px 0;height:40px}.nav a{flex:1;justify-content:center;border-left:0;border-top:1px solid #2a2a2a}.nav a:last-child{border-right:0}}

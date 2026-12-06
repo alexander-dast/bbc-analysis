@@ -1,9 +1,10 @@
 # Switch Off: the BBC, explained (independent, unofficial)
 
-A static website with three pages that share one **BBC funding ON/OFF switch**:
+A static website with several pages that share one **BBC funding ON/OFF switch**:
 
 - `index.html` (**Landscape**): what BBC funding pays for across UK media, and what is lost or changes when it is switched off. It also shows a viewing-share chart and an "it isn't working perfectly either" section.
 - `news.html` (**On the Record**): landmark BBC journalism from 1984 to 2025, grouped by decade, with the BBC's own failures alongside. Each story has what happened next, a "without the BBC" judgement and source links. Switching the BBC off greys out or hides the stories.
+- `money.html` (**The money**): where the £180 licence fee goes, line by line, from the BBC Annual Report 2025/26 (via the NAO), with a TV genre split, money passed outside the BBC (World Service, S4C, local democracy reporters), what each licence fee deal since 2010 added, and the BBC's older per-month splits. Every figure is linked to its source on the page. Figures live in `assets/money.js`.
 - `tv.html` (**Rewind**): a streaming-style browser of the UK's top 10 most-watched programmes for every year from 1981 to 2025, using Barb data. Switching the BBC off greys out (or hides) every show the BBC was involved in.
 
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.

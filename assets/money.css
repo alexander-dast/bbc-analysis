@@ -1,0 +1,78 @@
+/* Where the licence fee goes (money.html). Builds on style.css. */
+.receipt{background:#000;padding:18px 18px 14px;margin-top:8px}
+.receipt .rtop{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-weight:800;margin-bottom:10px}
+.receipt .rtop span{font-size:13px;font-weight:600;color:#bdbdbd}
+.rbar,.then-bar{display:flex;gap:2px;height:56px}
+.rseg{height:100%;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;transition:background .4s,filter .4s;cursor:default}
+.receipt .rseg{box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#receipt-legend{margin-top:12px;color:#d6d6d6}
+#receipt-legend b{color:#fff;margin-left:4px}
+.bbc-off .rbar .rseg{background:#3a3a3a!important;color:#9a9a9a}
+.receipt .off-msg{display:none;color:#fff;font-weight:800;margin-top:10px}
+.bbc-off .receipt .off-msg{display:block}
+
+.lf-lines{background:#fff;border-top:6px solid #000;margin-top:24px}
+.lf-row{display:grid;grid-template-columns:minmax(220px,1.2fr) 1fr 150px;gap:18px;align-items:center;padding:14px 16px;border-bottom:1px solid #ececec}
+.lf-who b{display:block;font-size:16px}
+.lf-who span{font-size:13.5px;color:var(--ink-3)}
+.lf-bar{height:22px;background:#f2f2f2}
+.lf-fill{height:100%;transition:background .4s}
+.bbc-off .lf-fill{background:#9a9a9a!important}
+.lf-val{text-align:right}
+.lf-val b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.lf-val span{font-size:12px;color:var(--ink-3)}
+.bbc-off .lf-val b{text-decoration:line-through;color:#8a8a8a}
+
+.hbars{display:flex;flex-direction:column;gap:8px}
+.hb{display:grid;grid-template-columns:200px 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.hb-t{height:20px;background:#e8e8e8}
+.hb-t i{display:block;height:100%;background:var(--red);transition:background .4s}
+.bbc-off .hb-t i{background:#777}
+.hb-v{font-weight:800;text-align:right}
+.box{background:#fff;padding:20px;border-top:6px solid #000}
+.box h3{margin:0 0 2px;font-size:18px}
+.box .cap{font-size:13px;color:var(--ink-3);margin:0 0 14px}
+
+.outside{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.outside .o{background:#0d0d0d;padding:20px}
+.outside .o b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--red-hot);line-height:1.05}
+.bbc-off .outside .o b{color:#fff}
+.outside .o h3{margin:8px 0 4px;font-size:17px;color:#fff}
+.outside .o p{margin:0;font-size:14px;color:#c8c8c8}
+.outside .o .if-off{display:none;margin-top:10px;font-size:13.5px;font-weight:700;color:#fff;background:#3a3a3a;padding:6px 9px}
+.bbc-off .outside .o .if-off{display:block}
+
+.then-row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-bottom:10px}
+.then-l b{display:block;font-size:16px}.then-l span{font-size:12.5px;color:var(--ink-3)}
+.then-bar{height:44px}
+.then-bar .rseg{font-size:12.5px}
+
+.vbars{display:flex;align-items:flex-end;gap:14px;height:220px;padding-top:8px}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:6px}
+.vb-t{flex:1;width:100%;display:flex;align-items:flex-end;background:#f2f2f2}
+.vb-t i{display:block;width:100%;background:var(--red);border-radius:4px 4px 0 0;transition:background .4s}
+.bbc-off .vb-t i{background:#777}
+.vb-v{font-size:13px;font-weight:800}
+.vb-l{font-size:12.5px;color:var(--ink-3)}
+
+.pot-tl li .amt{display:block;color:var(--red-hot);font-weight:800;font-size:22px;margin-top:6px}
+.bbc-off .pot-tl li .amt{color:#fff}
+.src-list a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.sources{columns:2 340px;column-gap:32px;padding-left:18px;font-size:14px}
+.sources li{margin-bottom:8px;break-inside:avoid}
+.sources a{color:var(--red);font-weight:700}
+.bbc-off .sources a{color:#333}
+
+@media (max-width:760px){
+  .lf-row{grid-template-columns:1fr 90px;gap:8px 12px}
+  .lf-row .lf-bar{grid-column:1 / -1;grid-row:2}
+  .hb{grid-template-columns:1fr 60px}.hb .hb-t{grid-column:1 / -1;grid-row:2}
+  .then-row{grid-template-columns:1fr}
+  .rbar{height:44px}.rseg{font-size:12px;padding:0 6px}
+}
+.pot-tl b{color:#fff}
+#receipt-legend i{box-shadow:0 0 0 1px #666}
+.bbc-off #receipt-legend i,.bbc-off #then-legend i{background:#777!important}
+.bbc-off .then-bar .rseg{filter:grayscale(1)}
+@media (max-width:480px){.vbars{gap:6px}.vb-v{font-size:11px}.vb-l{font-size:10.5px}}
+@media (min-width:900px){.pot-tl{grid-template-columns:repeat(3,1fr)}}
