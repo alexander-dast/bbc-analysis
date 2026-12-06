@@ -308,3 +308,35 @@ body.tv footer{margin-top:40px}
 @media (max-width:760px){.brand{font-size:0;gap:0}.brand .tag{font-size:14px}.nav a{padding:0 7px;font-size:12.5px}}
 @media (max-width:400px){.topbar .switch .track{width:46px;height:26px}.topbar .switch .knob{width:20px;height:20px;left:23px}.bbc-off .topbar .switch .knob{left:3px}}
 @media (max-width:480px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px}.topbar .switch{margin-left:auto}.nav{order:3;width:100%;margin:6px -16px 0;height:40px}.nav a{flex:1;justify-content:center;border-left:0;border-top:1px solid #2a2a2a}.nav a:last-child{border-right:0}}
+/* notable shelf, explainer, credits */
+.notable{margin-top:2px}
+.notable .nh{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bdbdbd;margin:0 0 8px}
+.tile.notable .poster{width:150px;height:200px;outline:2px dashed #5a1a1a;outline-offset:-2px}
+.tile.notable .poster .t{font-size:15px;bottom:30px}
+@media (max-width:760px){.tile.notable .poster{width:124px;height:170px}}
+.why{margin:22px 0 4px;background:#141414;border-left:4px solid var(--red-hot)}
+.bbc-off .why{border-left-color:#777}
+.why summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:16px;color:#fff}
+.why-body{padding:0 16px 8px;max-width:80ch}
+.why-body p{color:#cfcfcf;font-size:14.5px;margin:0 0 12px}
+.why-body b{color:#fff}
+.credit{font-size:11.5px;color:#9a9a9a;margin:8px 0 0}
+.credit a{color:#c8c8c8}
+.tv-hero .credit{position:relative}
+.credits-box{padding:30px 0 0}
+.cr-h{font-size:20px;color:#fff}
+.cr-sub{color:#aaa;font-size:13.5px;max-width:80ch}
+.cr-list{columns:2 320px;font-size:12px;color:#9a9a9a;padding-left:18px}
+.cr-list li{margin:0 0 6px;break-inside:avoid}
+.cr-list a{color:#c8c8c8}
+body.tv .src a,body.tv .src-list a{color:inherit;text-decoration:underline;text-decoration-color:#bbb}
+body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColor}
+.measure{font-size:12.5px;color:#9a9a9a;margin:-6px 0 10px;max-width:90ch}
+.measure a,.nh a{color:#c8c8c8}
+.nh span{font-weight:400;letter-spacing:0;text-transform:none;color:#8a8a8a}
+.rank-ctl{margin-left:0;margin-right:8px}
+.tile.notable .rank{min-width:30px;height:30px;font-size:16px}
+.tile.notable.other .poster{outline-color:#333}
+/* keep the switched-off label clear of long titles */
+.poster .gone{justify-content:flex-start;padding-top:44px}
+@media (max-width:600px){.poster .gone{font-size:0;padding-top:40px}.poster .gone b{font-size:11px}}

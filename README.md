@@ -30,6 +30,15 @@ Any static host works. Upload the whole folder.
 |---|---|
 | `data/barb_raw.txt` | Top 10 by year in the format `rank\|title\|channel\|TV-set audience/four-screen audience` (millions), compiled from Barb |
 | `data/top10.js`, `data/top10.csv` | Generated from the file above with `python3 tools/make_data.py` |
+| `data/screens_data.py` → `data/screens.js` | All-screens top 10s for 2022–2025 from Ofcom Media Nations (best episode per title, counted over 28 days or the whole year, including catch-up, iPlayer and, from 2024, Netflix and Disney+), plus BBC iPlayer stream totals for 2018–2022 |
+| `data/notable_bbc.py` → `data/notable.js` | Hand-picked landmark shows for each year: BBC ones (`NOTABLE`) and ones from ITV, Channel 4, Sky and streamers (`OTHERS`). A selection, not a ranking |
+| `data/art.js`, `assets/art/` | Photos from Wikimedia Commons and their credits, made by `python3 tools/fetch_art.py` |
+
+### Rankings
+Barb's yearly lists rank **single broadcasts**, so series watched mostly on catch-up or streaming (Peaky Blinders, Bridgerton, Normal People) never appear. The TV page defaults to **all screens** where Ofcom publishes it (2022 onwards) and falls back to single broadcasts before that, saying which on each row. No source publishes whole-series totals across every service for every year.
+
+### Images
+`tools/fetch_art.py` looks each title up on Wikidata and English Wikipedia, keeps only Commons files under CC0, CC BY, CC BY-SA or public domain, and rejects logos, title cards, posters and files credited to broadcasters. Most free images are cast, location or set photos, so only some titles get one; the rest keep the generated pattern. Every photo is credited on its tile, in the programme dialog and in the "Image credits" list at the foot of the page, as the licences require. To drop a bad match, add the title to `OVERRIDES` in the script and rerun it.
 
 The involvement labels are this project's own research:
 - `bbc`: made or commissioned for the BBC
@@ -43,7 +52,7 @@ Producer notes and genres are in `tools/make_data.py`. To correct a show's label
 Landscape figures are written into `index.html`, with their sources on each card. Anything marked "estimate" is modelled or self-reported. The "without the BBC" view is an illustration, not a forecast.
 
 ## Not affiliated
-This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, does not use BBC logos or fonts, and the poster tiles are generated patterns rather than programme artwork.
 
 ### Journalism stories
 `data/stories.js` holds the stories for `news.html`. Each has a `role`: `led` (the BBC broke or drove it), `shared` (one of several outlets or partners) or `failure` (the BBC got it wrong). The `without` line is this project's own judgement. Add a story by appending an object with the same fields, including at least one source link.
+This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, and does not use BBC logos or fonts. Tiles are generated patterns or freely licensed photos, never official programme artwork.

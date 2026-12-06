@@ -8,7 +8,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2025,7,Gavin & Stacey: A Fond Farewell,BBC 1,7.7,7.94,bbc,Comedy,Made by Baby Cow and Fulwell 73 for the BBC; began on BBC Three
 2025,8,Call the Midwife,BBC 1,7.21,7.34,bbc,Drama,Made by Neal Street Productions (indie) for the BBC
 2025,9,The Great British Bake Off,Channel 4,7.11,7.26,origin,Entertainment,"Made by Love Productions; started on BBC Two in 2010, moved to Channel 4 in 2017"
-2025,10,Eurovision Song Contest,BBC 1,6.95,7.09,bbc,Entertainment,BBC coverage; the UK hosted in Liverpool in 2023
+2025,10,Eurovision Song Contest,BBC 1,6.95,7.09,bbc,Entertainment,"The BBC is the UK's Eurovision broadcaster and a member of the EBU, which runs the contest"
 2024,1,Gavin & Stacey,BBC 1,18.38,19.11,bbc,Comedy,Made by Baby Cow and Fulwell 73 for the BBC; began on BBC Three
 2024,2,Wallace & Gromit: Vengeance Most Fowl,BBC 1,16.05,16.29,bbc,Animation,"Made by Aardman in Bristol, commissioned by the BBC with Netflix"
 2024,3,Euro 2024: Spain v England,BBC 1 + ITV1,15.44,15.85,shared,Sport,Shown on the BBC and other channels at the same time
@@ -21,9 +21,9 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2024,10,The Traitors,BBC 1,7.76,8.03,bbc,Entertainment,"Made by Studio Lambert (indie) for the BBC, from a Dutch format"
 2023,1,King's Coronation Service,Various Channels,,18.96,shared,Events & news,Shown on the BBC and other channels at the same time
 2023,2,New Year's Eve Fireworks,BBC 1,12.1,12.23,bbc,Events & news,
-2023,3,Happy Valley,BBC 1,10.67,11.08,bbc,Drama,Made by Red Production Company (indie) for the BBC
+2023,3,Happy Valley,BBC 1,10.67,11.08,bbc,Drama,"Made by Red Production Company for the BBC, written by Sally Wainwright"
 2023,4,I'm a Celebrity... Get Me Out of Here!,ITV1,9.79,10.24,none,Entertainment,
-2023,5,Eurovision Song Contest,BBC 1,10.11,10.24,bbc,Entertainment,BBC coverage; the UK hosted in Liverpool in 2023
+2023,5,Eurovision Song Contest,BBC 1,10.11,10.24,bbc,Entertainment,"The BBC is the UK's Eurovision broadcaster and a member of the EBU, which runs the contest"
 2023,6,Strictly Come Dancing,BBC 1,9.94,10.06,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2023,7,Glastonbury,BBC 1,8.29,8.37,bbc,Entertainment,BBC music coverage
 2023,8,Death in Paradise,BBC 1,7.74,7.84,bbc,Drama,"Made by Red Planet Pictures for the BBC, co-produced with France Télévisions"
@@ -38,21 +38,21 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2022,7,Women's Euro 2022: England v Germany,BBC 1,11.12,11.17,bbc,Sport,
 2022,8,Strictly Come Dancing,BBC 1,10.51,10.61,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2022,9,The King,BBC 1,9.33,9.46,bbc,Events & news,
-2022,10,Eurovision Song Contest,BBC 1,9.18,9.3,bbc,Entertainment,BBC coverage; the UK hosted in Liverpool in 2023
+2022,10,Eurovision Song Contest,BBC 1,9.18,9.3,bbc,Entertainment,"The BBC is the UK's Eurovision broadcaster and a member of the EBU, which runs the contest"
 2021,1,Euro 2020: England v Denmark,ITV1,17.67,18.4,none,Sport,
-2021,2,Euro 2020: Italy v England,BBC 1,17.79,18.03,bbc,Sport,
-2021,3,Line of Duty,BBC 1,15.24,15.78,bbc,Drama,Made by World Productions (indie) for the BBC; began on BBC Two
+2021,2,Euro 2020: Italy v England,BBC 1,17.79,18.03,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
+2021,3,Line of Duty,BBC 1,15.24,15.78,bbc,Drama,Made by World Productions (part of ITV Studios since 2017) for the BBC; began on BBC Two in 2012
 2021,4,Oprah with Meghan and Harry,ITV1,13.85,14.82,none,Events & news,
-2021,5,Prime Ministerial Statement,BBC 1,14.08,14.33,bbc,Events & news,
+2021,5,Prime Ministerial Statement,BBC 1,14.08,14.33,shared,Events & news,Also shown live on other channels. The audience here is BBC One's alone
 2021,6,Strictly Come Dancing,BBC 1,12.06,12.2,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2021,7,BBC News Special,BBC 1,11.05,11.13,bbc,Events & news,
 2021,8,I'm a Celebrity... Get Me Out of Here!,ITV1,10.75,11.04,none,Entertainment,
-2021,9,Vigil,BBC 1,10.38,10.75,bbc,Drama,Made by World Productions (indie) for the BBC
+2021,9,Vigil,BBC 1,10.38,10.75,bbc,Drama,Made by World Productions (part of ITV Studios) for the BBC
 2021,10,Happy New Year Live!,BBC 1,9.97,10.09,bbc,Events & news,
-2020,1,Prime Ministerial Statement,BBC 1,18.75,18.99,bbc,Events & news,
+2020,1,Prime Ministerial Statement,BBC 1,18.75,18.99,shared,Events & news,Also shown live on other channels. The audience here is BBC One's alone
 2020,2,BBC News Special,BBC 1,14.61,14.61,bbc,Events & news,
 2020,3,I'm a Celebrity... Get Me Out of Here!,ITV1,13.78,14.27,none,Entertainment,
-2020,4,An Address by Her Majesty the Queen,BBC 1,14.04,14.26,bbc,Events & news,
+2020,4,An Address by Her Majesty the Queen,BBC 1,14.04,14.26,shared,Events & news,Also shown live on other channels. The audience here is BBC One's alone
 2020,5,Strictly Come Dancing,BBC 1,12.4,12.51,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2020,6,The Great British Bake Off,Channel 4,11.45,11.74,origin,Entertainment,"Made by Love Productions; started on BBC Two in 2010, moved to Channel 4 in 2017"
 2020,7,Britain's Got Talent,ITV1,10.85,10.96,none,Entertainment,
@@ -62,7 +62,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2019,1,Gavin and Stacey,BBC 1,17.07,17.92,bbc,Comedy,Made by Baby Cow for the BBC; began on BBC Three
 2019,2,I'm a Celebrity... Get Me Out of Here!,ITV1,12.59,13.18,none,Entertainment,
 2019,3,Strictly Come Dancing: The Final,BBC 1,12.58,12.76,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
-2019,4,Line of Duty,BBC 1,12.14,12.69,bbc,Drama,Made by World Productions (indie) for the BBC; began on BBC Two
+2019,4,Line of Duty,BBC 1,12.14,12.69,bbc,Drama,Made by World Productions (part of ITV Studios since 2017) for the BBC; began on BBC Two in 2012
 2019,5,New Year's Eve Fireworks,BBC 1,10.7,10.84,bbc,Events & news,
 2019,6,Britain's Got Talent,ITV1,10.17,10.3,none,Entertainment,
 2019,7,The Great British Bake Off,Channel 4,9.77,10.05,origin,Entertainment,"Made by Love Productions; started on BBC Two in 2010, moved to Channel 4 in 2017"
@@ -73,18 +73,18 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2018,2,World Cup 2018: Sweden v England,BBC 1,17.4,,bbc,Sport,
 2018,3,World Cup 2018: Colombia v England,ITV1,17.22,,none,Sport,
 2018,4,World Cup 2018: Tunisia v England,BBC 1,16.87,,bbc,Sport,
-2018,5,Bodyguard,BBC 1,14.34,,bbc,Drama,Made by World Productions (indie) for the BBC
+2018,5,Bodyguard,BBC 1,14.34,,bbc,Drama,Made by World Productions (part of ITV Studios since 2017) for the BBC
 2018,6,I'm a Celebrity... Get Me Out of Here!,ITV1,13.69,,none,Entertainment,
 2018,7,World Cup 2018: England v Belgium,ITV1,13.64,,none,Sport,
 2018,8,World Cup 2018: Post-match,BBC 1,13.44,,bbc,Sport,
 2018,9,World Cup 2018: England v Panama,BBC 1,12.89,,bbc,Sport,
 2018,10,Strictly Come Dancing: The Final,BBC 1,12.86,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
-2017,1,Blue Planet II,BBC 1,14.01,,bbc,Factual,Made by the BBC Natural History Unit in Bristol
+2017,1,Blue Planet II,BBC 1,14.01,,bbc,Factual,"Made by the BBC Natural History Unit in Bristol, co-produced with BBC America and others"
 2017,2,Strictly Come Dancing,BBC 1,13.01,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2017,3,I'm a Celebrity... Get Me Out of Here!,ITV1,12.21,,none,Entertainment,
 2017,4,Strictly Come Dancing: The Results,BBC 1,11.76,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
-2017,5,One Love Manchester,BBC 1,11.63,,bbc,Entertainment,
-2017,6,Sherlock,BBC 1,11.33,,bbc,Drama,"Made by Hartswood Films for the BBC, co-produced with PBS"
+2017,5,One Love Manchester,BBC 1,11.63,,bbc,Entertainment,"Benefit concert after the Manchester Arena bombing, broadcast by the BBC"
+2017,6,Sherlock,BBC 1,11.33,,bbc,Drama,"Made by Hartswood Films for BBC Wales, co-produced with Masterpiece for PBS in the US"
 2017,7,Broadchurch,ITV1,11.21,,none,Drama,Made by Kudos for ITV
 2017,8,Britain's Got Talent,ITV1,10.94,,none,Entertainment,
 2017,9,Call the Midwife,BBC 1,10.63,,bbc,Drama,Made by Neal Street Productions (indie) for the BBC
@@ -92,12 +92,12 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2016,1,The Great British Bake Off,BBC 1,15.9,,bbc,Entertainment,Made by Love Productions; started on BBC Two in 2010
 2016,2,Strictly Come Dancing: The Final,BBC 1,13.3,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2016,3,Planet Earth II,BBC 1,13.14,,bbc,Factual,Made by the BBC Natural History Unit in Bristol
-2016,4,Euro 2016: Portugal v France,BBC 1,12.27,,bbc,Sport,
+2016,4,Euro 2016: Portugal v France,BBC 1,12.27,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 2016,5,Strictly Come Dancing,BBC 1,12.24,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2016,6,I'm a Celebrity... Get Me Out of Here!,ITV1,12.19,,none,Entertainment,
 2016,7,Britain's Got Talent,ITV1,11.93,,none,Entertainment,
 2016,8,Euro 2016: Post Match,BBC 1,11.89,,bbc,Sport,
-2016,9,Sherlock,BBC 1,11.64,,bbc,Drama,"Made by Hartswood Films for the BBC, co-produced with PBS"
+2016,9,Sherlock,BBC 1,11.64,,bbc,Drama,"Made by Hartswood Films for BBC Wales, co-produced with Masterpiece for PBS in the US"
 2016,10,Strictly Come Dancing: The Results,BBC 1,11.46,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2015,1,The Great British Bake Off,BBC 1,15.05,,bbc,Entertainment,Made by Love Productions; started on BBC Two in 2010
 2015,2,Strictly Come Dancing: The Results,BBC 1,12.47,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
@@ -109,12 +109,12 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2015,8,Call the Midwife,BBC 1,10.73,,bbc,Drama,Made by Neal Street Productions (indie) for the BBC
 2015,9,Downton Abbey,ITV1,10.49,,none,Drama,Made by Carnival Films for ITV
 2015,10,Broadchurch,ITV1,10.4,,none,Drama,Made by Kudos for ITV
-2014,1,World Cup 2014: Germany v Argentina,BBC 1,14.96,,bbc,Sport,
+2014,1,World Cup 2014: Germany v Argentina,BBC 1,14.96,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 2014,2,World Cup 2014: England v Italy,BBC 1,14.7,,bbc,Sport,
 2014,3,World Cup 2014: Uruguay v England,ITV1,13.87,,none,Sport,
 2014,4,The Great British Bake Off,BBC 1,13.51,,bbc,Entertainment,Made by Love Productions; started on BBC Two in 2010
 2014,5,World Cup 2014: Brazil v Germany,BBC 1,13.49,,bbc,Sport,
-2014,6,Sherlock,BBC 1,12.72,,bbc,Drama,"Made by Hartswood Films for the BBC, co-produced with PBS"
+2014,6,Sherlock,BBC 1,12.72,,bbc,Drama,"Made by Hartswood Films for BBC Wales, co-produced with Masterpiece for PBS in the US"
 2014,7,New Year's Eve Fireworks,BBC 1,12.5,,bbc,Events & news,
 2014,8,Britain's Got Talent,ITV1,11.84,,none,Entertainment,
 2014,9,Strictly Come Dancing,BBC 1,11.67,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
@@ -139,7 +139,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2012,8,Olympics 2012,BBC 1,13.65,,bbc,Sport,
 2012,9,Strictly Come Dancing,BBC 1,13.37,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2012,10,Strictly Come Dancing: The Results,BBC 1,13.35,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
-2011,1,The Royal Wedding,BBC 1,13.59,,bbc,Events & news,
+2011,1,The Royal Wedding,BBC 1,13.59,,shared,Events & news,Shown on both the BBC and ITV
 2011,2,The X Factor Results,ITV1,13.46,,none,Entertainment,
 2011,3,Strictly Come Dancing,BBC 1,13.34,,bbc,Entertainment,Made in-house by BBC Studios; format sold to 60+ countries
 2011,4,The X Factor,ITV1,12.92,,none,Entertainment,
@@ -192,7 +192,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 2006,1,World Cup 2006: England v Sweden,ITV1,18.46,,none,Sport,
 2006,2,World Cup 2006: England v Ecuador,BBC 1,16.29,,bbc,Sport,
 2006,3,World Cup 2006: England v Portugal,BBC 1,16.2,,bbc,Sport,
-2006,4,World Cup 2006: Italy v France,BBC 1,13.92,,bbc,Sport,
+2006,4,World Cup 2006: Italy v France,BBC 1,13.92,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 2006,5,World Cup 2006: England v Trinidad & Tobago,ITV1,13.67,,none,Sport,
 2006,6,Coronation Street,ITV1,12.6,,none,Soap,
 2006,7,The Vicar of Dibley,BBC 1,12.39,,bbc,Comedy,Made by Tiger Aspect for the BBC
@@ -265,7 +265,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1999,4,A Touch of Frost,ITV1,16.85,,none,Drama,
 1999,5,EastEnders,BBC 1,15.72,,bbc,Soap,Made in-house at BBC Elstree
 1999,6,Champions League Final: Man Utd v Bayern Munich,ITV1,15.62,,none,Sport,
-1999,7,Walking with Dinosaurs,BBC 1,15.0,,bbc,Factual,Made by the BBC Science Unit
+1999,7,Walking with Dinosaurs,BBC 1,15.0,,bbc,Factual,"Made by the BBC Science Unit, co-produced with Discovery"
 1999,8,Euro 2000 Play-Off: England v Scotland,ITV1,14.6,,none,Sport,
 1999,9,The Vicar of Dibley,BBC 1,14.37,,bbc,Comedy,Made by Tiger Aspect for the BBC
 1999,10,You've Been Framed!,ITV1,13.9,,none,Entertainment,
@@ -277,9 +277,9 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1998,6,Heartbeat,ITV1,16.45,,none,Drama,
 1998,7,Celebrity Stars in Their Eyes,ITV1,16.34,,none,Entertainment,
 1998,8,Casualty,BBC 1,15.74,,bbc,Drama,Made in-house by BBC Studios in Cardiff
-1998,9,World Cup 98: Brazil v France,BBC 1,15.65,,bbc,Sport,
+1998,9,World Cup 98: Brazil v France,BBC 1,15.65,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 1998,10,Men Behaving Badly,BBC 1,15.19,,bbc,Comedy,Made by Hartswood Films; moved from ITV to the BBC
-1997,1,"Funeral of Diana, Princess of Wales",BBC 1,19.29,,bbc,Events & news,
+1997,1,"Funeral of Diana, Princess of Wales",BBC 1,19.29,,shared,Events & news,Shown on both the BBC and ITV
 1997,2,Heartbeat,ITV1,18.35,,none,Drama,
 1997,3,A Touch of Frost,ITV1,18.22,,none,Drama,
 1997,4,EastEnders,BBC 1,18.06,,bbc,Soap,Made in-house at BBC Elstree
@@ -296,13 +296,13 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1996,5,A Touch of Frost,ITV1,17.58,,none,Drama,
 1996,6,Heartbeat,ITV1,17.55,,none,Drama,
 1996,7,One Foot in the Grave,BBC 1,17.47,,bbc,Comedy,Made in-house by BBC Comedy
-1996,8,Euro 96: England v Germany,BBC 1,17.46,,bbc,Sport,
+1996,8,Euro 96: England v Germany,BBC 1,17.46,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 1996,9,You've Been Framed!,ITV1,17.34,,none,Entertainment,
-1996,10,National Lottery Live,BBC 1,16.62,,bbc,Entertainment,
-1995,1,Panorama Special: Princess Diana,BBC 1,22.78,,bbc,Events & news,
+1996,10,National Lottery Live,BBC 1,16.62,,bbc,Entertainment,Made in-house by the BBC for the National Lottery draw
+1995,1,Panorama Special: Princess Diana,BBC 1,22.78,,bbc,Events & news,"Martin Bashir's interview. The 2021 Dyson report found he used faked documents to get it, and the BBC covered that up"
 1995,2,Coronation Street,ITV1,19.44,,none,Soap,
 1995,3,Heartbeat,ITV1,18.68,,none,Drama,
-1995,4,National Lottery Live,BBC 1,18.21,,bbc,Entertainment,
+1995,4,National Lottery Live,BBC 1,18.21,,bbc,Entertainment,Made in-house by the BBC for the National Lottery draw
 1995,5,Auntie's Sporting Bloomers,BBC 1,17.85,,bbc,Entertainment,
 1995,6,One Foot in the Grave (Christmas),BBC 1,17.77,,bbc,Comedy,Made in-house by BBC Comedy
 1995,7,EastEnders,BBC 1,17.02,,bbc,Soap,Made in-house at BBC Elstree
@@ -310,7 +310,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1995,9,Keeping Up Appearances (Christmas),BBC 1,16.73,,bbc,Comedy,Made in-house by BBC Comedy
 1995,10,Inspector Morse,ITV1,16.56,,none,Drama,
 1994,1,Torvill and Dean: Olympic Ice Dance,BBC 1,23.95,,bbc,Sport,
-1994,2,National Lottery Live,BBC 1,20.17,,bbc,Entertainment,
+1994,2,National Lottery Live,BBC 1,20.17,,bbc,Entertainment,Made in-house by the BBC for the National Lottery draw
 1994,3,Coronation Street,ITV1,19.68,,none,Soap,
 1994,4,EastEnders,BBC 1,19.31,,bbc,Soap,Made in-house at BBC Elstree
 1994,5,Heartbeat,ITV1,17.76,,none,Drama,
@@ -343,7 +343,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1991,2,London's Burning,ITV1,18.86,,none,Drama,
 1991,3,Neighbours,BBC 1,18.82,,acquired,Soap,"Australian soap made by Grundy, bought in by the BBC"
 1991,4,The Darling Buds of May,ITV1,18.35,,none,Drama,
-1991,5,Wogan,BBC 1,18.24,,bbc,Entertainment,
+1991,5,Wogan,BBC 1,18.24,,bbc,Entertainment,Made in-house by the BBC
 1991,6,Only Fools and Horses,BBC 1,17.7,,bbc,Comedy,Made in-house by BBC Comedy
 1991,7,Dennis Norden's Laughter File,ITV1,17.39,,none,Entertainment,
 1991,8,You've Been Framed!,ITV1,17.28,,none,Entertainment,
@@ -356,7 +356,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1990,5,Film: E.T.,BBC 1,17.5,,acquired,Film,Bought in and shown on BBC One
 1990,6,Film: A View to a Kill,ITV1,16.93,,none,Film,
 1990,7,The Generation Game,BBC 1,16.73,,bbc,Entertainment,
-1990,8,World Cup 1990: England v West Germany,BBC 1,16.69,,bbc,Sport,
+1990,8,World Cup 1990: England v West Germany,BBC 1,16.69,,shared,Sport,Also shown live on other channels. The audience here is BBC One's alone
 1990,9,Inspector Morse,ITV1,16.16,,none,Drama,
 1990,10,World Cup 1990: England v Ireland,ITV1,15.96,,none,Sport,
 1989,1,Film: Crocodile Dundee,BBC 1,21.77,,acquired,Film,Bought in and shown on BBC One
@@ -364,13 +364,13 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1989,3,Only Fools and Horses,BBC 1,20.12,,bbc,Comedy,Made in-house by BBC Comedy
 1989,4,Coronation Street,ITV1,19.01,,none,Soap,
 1989,5,Blind Date,ITV1,16.86,,none,Entertainment,
-1989,6,Bread,BBC 1,16.51,,bbc,Comedy,
+1989,6,Bread,BBC 1,16.51,,bbc,Comedy,"Made in-house by BBC Comedy, written by Carla Lane"
 1989,7,EastEnders,BBC 1,15.88,,bbc,Soap,Made in-house at BBC Elstree
 1989,8,Forever Green,ITV1,15.75,,none,Drama,
 1989,9,Inspector Morse,ITV1,15.49,,none,Drama,
 1989,10,Film: The Man with the Golden Gun,ITV1,15.48,,none,Film,
 1988,1,EastEnders,BBC 1,24.15,,bbc,Soap,Made in-house at BBC Elstree
-1988,2,Bread,BBC 1,20.95,,bbc,Comedy,
+1988,2,Bread,BBC 1,20.95,,bbc,Comedy,"Made in-house by BBC Comedy, written by Carla Lane"
 1988,3,Neighbours,BBC 1,19.6,,acquired,Soap,"Australian soap made by Grundy, bought in by the BBC"
 1988,4,Royal Variety Performance 1988,BBC 1,18.15,,bbc,Entertainment,
 1988,4,Coronation Street,ITV1,18.15,,none,Soap,
@@ -442,7 +442,7 @@ year,rank,title,channel,tv_m,four_m,involvement,genre,note
 1982,10,Play Your Cards Right,ITV1,16.85,,none,Entertainment,
 1981,1,Film: Jaws,ITV1,23.3,,none,Film,
 1981,2,Film: Diamonds Are Forever,ITV1,22.2,,none,Film,
-1981,3,The Royal Wedding,BBC 1 + ITV1,21.7,,shared,Events & news,Shown on the BBC and other channels at the same time
+1981,3,The Royal Wedding,BBC 1 + ITV1,21.7,,shared,Events & news,Shown on both the BBC and ITV
 1981,4,The Benny Hill Show,ITV1,20.0,,none,Comedy,
 1981,5,This Is Your Life,ITV1,19.8,,none,Factual,
 1981,6,Coronation Street,ITV1,18.8,,none,Soap,
