@@ -299,3 +299,7 @@ body.tv footer{margin-top:40px}
 .nav a{white-space:nowrap}
 .poster .m span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (max-width:760px){.nav a{padding:0 8px;font-size:13px}.topbar .wrap{gap:6px}}
+/* three-page nav on small screens */
+@media (max-width:760px){.brand{font-size:0;gap:0}.brand .tag{font-size:14px}.nav a{padding:0 7px;font-size:12.5px}}
+@media (max-width:400px){.topbar .switch .track{width:46px;height:26px}.topbar .switch .knob{width:20px;height:20px;left:23px}.bbc-off .topbar .switch .knob{left:3px}}
+@media (max-width:480px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px}.topbar .switch{margin-left:auto}.nav{order:3;width:100%;margin:6px -16px 0;height:40px}.nav a{flex:1;justify-content:center;border-left:0;border-top:1px solid #2a2a2a}.nav a:last-child{border-right:0}}
