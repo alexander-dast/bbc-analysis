@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rewind: the UK's top 10 TV shows since 1981 (independent explainer)</title>
-<meta name="description" content="Every year's ten most-watched UK TV programmes since 1981. Switch the BBC off to see which ones disappear.">
+<meta name="description" content="The UK's most-watched TV every year since 1981, across broadcast and streaming. Switch the BBC off to see which shows disappear.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -33,6 +33,7 @@
       <div id="hero-pills" style="margin-bottom:12px"></div>
       <p id="hero-note"></p>
       <div class="gone-banner" id="hero-gone"></div>
+      <p class="credit" id="hero-credit"></p>
     </div>
   </div>
 
@@ -51,6 +52,10 @@
     </div>
 
     <div class="controls" role="toolbar" aria-label="Filters">
+      <span class="seg-ctl rank-ctl" role="group" aria-label="How shows are ranked">
+        <button type="button" data-rank="screens" aria-pressed="true">All screens, incl. streaming</button>
+        <button type="button" data-rank="broadcast" aria-pressed="false">Single broadcasts</button>
+      </span>
       <span id="decades"></span>
       <span class="seg-ctl" role="group" aria-label="When BBC funding is off">
         <button type="button" data-mode="grey" aria-pressed="true">Grey out</button>
@@ -58,6 +63,16 @@
       </span>
       <input class="search" id="search" type="search" placeholder="Search shows, e.g. Doctor Who" aria-label="Search shows">
     </div>
+
+    <details class="why">
+      <summary>Why isn't Peaky Blinders, Bridgerton or my favourite show here?</summary>
+      <div class="why-body">
+        <p><b>These lists rank single broadcasts, not series or streaming.</b> Barb's yearly top 10 takes the biggest audience for one airing of a programme, counting people watching on TV sets live or on catch-up. A royal funeral, a football final or a Christmas special drawing 15 million in one evening will always beat a drama watched by 5 million a week over six weeks, or on iPlayer at any time.</p>
+        <p><b>That favours BBC One, ITV and big live events.</b> Shows that started on BBC Two, BBC Three or iPlayer rarely appear, even when they became global hits. <i>Peaky Blinders</i> began on BBC Two in 2013. Its final series in 2022 averaged about 5.4 million viewers, while No. 10 that year drew more than 9 million. <i>Normal People</i> was requested 62.7 million times on iPlayer in 2020 but never had a single huge broadcast.</p>
+        <p><b>Bridgerton has no BBC connection.</b> It is a Netflix series made by Shondaland, so it isn't in these lists and wouldn't change if the BBC were switched off. Barb only began publishing audiences for individual programmes on Netflix and other streamers in 2022, and these yearly lists cover broadcast channels.</p>
+        <p>To show the shows people remember, each year also has a hand-picked shelf of <b>landmark programmes</b>, from the BBC and from ITV, Channel 4, Sky and the streamers. Switch the BBC off to see which ones go. It is a selection, not a ranking.</p>
+      </div>
+    </details>
 
     <div id="rows"></div>
     <p class="empty" id="empty" hidden>No shows match that search.</p>
@@ -71,15 +86,25 @@
     <div class="meta" id="d-meta"></div>
     <div class="inv-box" id="d-inv"></div>
     <p id="d-note" style="font-size:14px;color:#c9ccd3"></p>
+    <p class="credit" id="d-credit"></p>
   </div>
 </dialog>
 
+<section class="credits-box"><div class="wrap">
+  <h2 class="cr-h">Image credits</h2>
+  <p class="cr-sub">Photos come from Wikimedia Commons under open licences (Creative Commons or public domain), found through each programme's Wikidata entry. They often show a cast member, set or filming location rather than official artwork, which stays under copyright. Programmes without a suitable free photo keep a generated pattern.</p>
+  <ul id="credits" class="cr-list"></ul>
+</div></section>
+
 <footer><div class="wrap">
-  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC, Barb or any streaming service. Poster tiles are generated patterns, not programme artwork.</p>
-  <p>Data: Barb, most-viewed programmes by year since 1981. Audiences are in millions: TV-set viewing, plus four-screen viewing where Barb gives it. Before 1985, lists are dominated by ITV, partly because of how audiences were measured then. BBC involvement labels and producer notes are this site's own research: "Made or commissioned" means the BBC paid for the programme, either made in-house or by an independent company.</p>
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC, Barb or any streaming service. Photos are openly licensed images from Wikimedia Commons (credits above), not official programme artwork. Other tiles are generated patterns.</p>
+  <p>Data: Barb, most-viewed programmes by year since 1981. Audiences are in millions: TV-set viewing, plus four-screen viewing where Barb gives it. Before 1985, lists are dominated by ITV, partly because of how audiences were measured then. Where a programme was shown on BBC One and ITV at the same time, Barb counts each channel separately; the figure here is BBC One's share and the label is "shared". BBC involvement labels, producer notes and the notable-programme shelves are this site's own research: "Made or commissioned" means the BBC paid for the programme, either made in-house or by an independent company.</p>
 </div></footer>
 
 <script src="data/top10.js"></script>
+<script src="data/notable.js"></script>
+<script src="data/screens.js"></script>
+<script src="data/art.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/tv.js"></script>
 </body>

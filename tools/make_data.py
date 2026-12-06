@@ -11,12 +11,12 @@ NOTES = {
  "The Traitors": "Made by Studio Lambert (indie) for the BBC, from a Dutch format",
  "The Celebrity Traitors": "Made by Studio Lambert (indie) for the BBC",
  "Call the Midwife": "Made by Neal Street Productions (indie) for the BBC",
- "Line of Duty": "Made by World Productions (indie) for the BBC; began on BBC Two",
- "Bodyguard": "Made by World Productions (indie) for the BBC",
- "Vigil": "Made by World Productions (indie) for the BBC",
- "Happy Valley": "Made by Red Production Company (indie) for the BBC",
+ "Line of Duty": "Made by World Productions (part of ITV Studios since 2017) for the BBC; began on BBC Two in 2012",
+ "Bodyguard": "Made by World Productions (part of ITV Studios since 2017) for the BBC",
+ "Vigil": "Made by World Productions (part of ITV Studios) for the BBC",
+ "Happy Valley": "Made by Red Production Company for the BBC, written by Sally Wainwright",
  "His Dark Materials": "Made by Bad Wolf in Cardiff for the BBC, co-produced with HBO",
- "Sherlock": "Made by Hartswood Films for the BBC, co-produced with PBS",
+ "Sherlock": "Made by Hartswood Films for BBC Wales, co-produced with Masterpiece for PBS in the US",
  "Doctor Who": "Made in-house by BBC Wales in Cardiff (Bad Wolf from 2023)",
  "Strictly Come Dancing": "Made in-house by BBC Studios; format sold to 60+ countries",
  "EastEnders": "Made in-house at BBC Elstree",
@@ -39,7 +39,7 @@ NOTES = {
  "Little Britain": "Made in-house by BBC Comedy; began on BBC Three and Radio 4",
  "Still Open All Hours": "Made in-house by BBC Comedy",
  "Casualty": "Made in-house by BBC Studios in Cardiff",
- "Eurovision Song Contest": "BBC coverage; the UK hosted in Liverpool in 2023",
+ "Eurovision Song Contest": "The BBC is the UK's Eurovision broadcaster and a member of the EBU, which runs the contest",
  "Glastonbury": "BBC music coverage",
  "Comic Relief": "Charity telethon broadcast by the BBC",
  "Comic Relief: Red Nose Night Live": "Charity telethon broadcast by the BBC",
@@ -47,6 +47,25 @@ NOTES = {
  "Men Behaving Badly": "Made by Hartswood Films; moved from ITV to the BBC",
  "One Foot in the Grave": "Made in-house by BBC Comedy",
  "Keeping Up Appearances": "Made in-house by BBC Comedy",
+ "Panorama Special: Princess Diana": "Martin Bashir's interview. The 2021 Dyson report found he used faked documents to get it, and the BBC covered that up",
+ "The Royal Wedding": "Shown on both the BBC and ITV",
+ "Funeral of Diana, Princess of Wales": "Shown on both the BBC and ITV",
+ "One Love Manchester": "Benefit concert after the Manchester Arena bombing, broadcast by the BBC",
+ "Wogan": "Made in-house by the BBC",
+ "National Lottery Live": "Made in-house by the BBC for the National Lottery draw",
+ "Walking with Dinosaurs": "Made by the BBC Science Unit, co-produced with Discovery",
+ "Bread": "Made in-house by BBC Comedy, written by Carla Lane",
+ "Blue Planet II": "Made by the BBC Natural History Unit in Bristol, co-produced with BBC America and others",
+}
+# Programmes shown on BBC One and other channels at the same time. Barb lists the
+# BBC One audience only, so these are "shared" rather than BBC-only.
+SIMULCAST = {
+ (2021, "Euro 2020: Italy v England"), (2021, "Prime Ministerial Statement"),
+ (2020, "Prime Ministerial Statement"), (2020, "An Address by Her Majesty the Queen"),
+ (2016, "Euro 2016: Portugal v France"), (2014, "World Cup 2014: Germany v Argentina"),
+ (2011, "The Royal Wedding"), (2006, "World Cup 2006: Italy v France"),
+ (1998, "World Cup 98: Brazil v France"), (1997, "Funeral of Diana, Princess of Wales"),
+ (1996, "Euro 96: England v Germany"), (1990, "World Cup 1990: England v West Germany"),
 }
 
 def genre(t):
@@ -69,13 +88,16 @@ for line in open(src, encoding="utf-8"):
     rank,title,ch,aud = line.split("|")
     tv,_,four = aud.partition("/")
     base = re.sub(r"\s*\(.*\)$","",title)
-    if ch=="BBC 1":
+    if ch=="BBC 1" and (year, base) in SIMULCAST:
+        inv = "shared"
+    elif ch=="BBC 1":
         inv = "acquired" if (title.startswith("Film:") or base=="Neighbours") else "bbc"
     elif ch in ("BBC 1 + ITV1","Various Channels"): inv="shared"
     elif base=="The Great British Bake Off": inv="origin"
     else: inv="none"
     note = NOTES.get(base) or NOTES.get(title) or next((v for k,v in NOTES.items() if base.startswith(k+":") or base.startswith(k+" ")), "")
     if inv=="acquired" and not note: note="Bought in and shown on BBC One"
+    if inv=="shared" and ch=="BBC 1" and not note: note="Also shown live on other channels. The audience here is BBC One's alone"
     if inv=="shared" and not note: note="Shown on the BBC and other channels at the same time"
     if inv=="origin" and not note: note=NOTES["The Great British Bake Off"]
     if base=="The Great British Bake Off" and ch=="Channel 4": note="Made by Love Productions; started on BBC Two in 2010, moved to Channel 4 in 2017"
@@ -89,5 +111,28 @@ with open(out+"top10.js","w",encoding="utf-8") as f:
     f.write(";\n")
 with open(out+"top10.csv","w",newline="",encoding="utf-8") as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+# Notable BBC shows outside the top 10, from data/notable_bbc.py
+sys.path.insert(0, os.path.join(HERE, "..", "data"))
+from notable_bbc import NOTABLE, OTHERS
+notable=[dict(year=y,title=t,channel=c,note=n,involvement="bbc") for y,lst in NOTABLE.items() for (t,c,n) in lst]
+notable+=[dict(year=y,title=t,channel=c,note=n,involvement="none") for y,lst in OTHERS.items() for (t,c,n) in lst]
+with open(out+"notable.js","w",encoding="utf-8") as f:
+    f.write("// Notable BBC programmes outside each year's top 10 (editorial). Generated by make_data.py\nwindow.NOTABLE = ")
+    json.dump(notable,f,ensure_ascii=False,separators=(",",":"))
+    f.write(";\n")
+# All-screens rankings and iPlayer streams, from data/screens_data.py
+from screens_data import ALL_SCREENS, IPLAYER
+screens={y:dict(measure=d["measure"],source=d["source"],source_name=d["source_name"],
+    rows=[dict(year=y,rank=i+1,title=t,channel=c,m=m,involvement=inv,genre=g) for i,(t,c,m,inv,g) in enumerate(d["rows"])])
+    for y,d in ALL_SCREENS.items()}
+iplayer={y:dict(source=d["source"],source_name=d["source_name"],
+    rows=[dict(year=y,rank=i+1,title=t,streams_m=m,note=n) for i,(t,m,n) in enumerate(d["rows"])])
+    for y,d in IPLAYER.items()}
+with open(out+"screens.js","w",encoding="utf-8") as f:
+    f.write("// All-screens top 10s (Ofcom, from Barb) and BBC iPlayer's most-streamed series. Generated by make_data.py\nwindow.SCREENS = ")
+    json.dump(screens,f,ensure_ascii=False,separators=(",",":"))
+    f.write(";\nwindow.IPLAYER = ")
+    json.dump(iplayer,f,ensure_ascii=False,separators=(",",":"))
+    f.write(";\n")
 from collections import Counter
 print(len(rows), Counter(r["involvement"] for r in rows), Counter(r["genre"] for r in rows))
