@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewind: the UK's top 10 TV shows since 1981</title>
+<meta name="description" content="Every year's ten most-watched UK TV programmes since 1981. Switch the BBC off to see which ones disappear.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="tv">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="tv.html" data-keep-state>Re<span>wind</span></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="tv.html" aria-current="page" data-keep-state>TV top 10s</a>
+    </nav>
+    <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="tv-hero" id="hero">
+    <div class="bg" id="hero-bg"></div>
+    <div class="wrap">
+      <div class="eyebrow" id="hero-eyebrow"></div>
+      <h1 id="hero-title"></h1>
+      <div id="hero-pills" style="margin-bottom:12px"></div>
+      <p id="hero-note"></p>
+      <div class="gone-banner" id="hero-gone"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="summary">
+      <div class="num" id="sum-num" aria-live="polite"></div>
+      <div>
+        <div class="strip" id="strip" role="img" aria-label="BBC involvement in each year's top 10, 1981 to 2025"></div>
+        <div class="strip-axis"><span>1981</span><span>1990</span><span>2000</span><span>2010</span><span>2025</span></div>
+        <div class="key">
+          <span><i style="background:#f97316"></i>Made, commissioned or bought by the BBC</span>
+          <span><i style="background:#fdba74"></i>Shared broadcast, or started at the BBC</span>
+          <span><i style="background:#2a2d34"></i>No BBC involvement</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" role="toolbar" aria-label="Filters">
+      <span id="decades"></span>
+      <span class="seg-ctl" role="group" aria-label="When BBC funding is off">
+        <button type="button" data-mode="grey" aria-pressed="true">Grey out</button>
+        <button type="button" data-mode="hide" aria-pressed="false">Hide</button>
+      </span>
+      <input class="search" id="search" type="search" placeholder="Search shows, e.g. Doctor Who" aria-label="Search shows">
+    </div>
+
+    <div id="rows"></div>
+    <p class="empty" id="empty" hidden>No shows match that search.</p>
+  </div>
+</main>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-art" id="d-art"><button class="close" id="d-close" aria-label="Close">×</button></div>
+  <div class="d-body">
+    <h3 id="d-title"></h3>
+    <div class="meta" id="d-meta"></div>
+    <div class="inv-box" id="d-inv"></div>
+    <p id="d-note" style="font-size:14px;color:#c9ccd3"></p>
+  </div>
+</dialog>
+
+<footer><div class="wrap">
+  <p class="indep">Independent explainer. Not affiliated with, endorsed by or produced by the BBC, Barb or any streaming service. Poster tiles are generated patterns, not programme artwork.</p>
+  <p>Data: Barb, most-viewed programmes by year since 1981. Audiences are in millions: TV-set viewing, plus four-screen viewing where Barb gives it. Before 1985, lists are dominated by ITV, partly because of how audiences were measured then. BBC involvement labels and producer notes are this site's own research: "Made or commissioned" means the BBC paid for the programme, either made in-house or by an independent company.</p>
+</div></footer>
+
+<script src="data/top10.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/tv.js"></script>
+</body>
+</html>
