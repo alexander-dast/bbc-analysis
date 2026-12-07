@@ -118,3 +118,15 @@ ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2
   .dtile summary .fig{order:1}.dtile summary h3{order:2;font-size:16.5px}.dtile summary::after{order:3;margin:0}
   .bbc-off .dtile .repl-short{order:4;grid-column:1/-1}
 }
+/* cost-per-hour slider (Dec 2026) */
+.calc{background:#fff;border:2px solid #000;padding:16px 18px;margin-top:22px}
+.calc h3{margin:0 0 6px;font-size:20px}
+.calc label{display:block;font-size:14.5px;color:var(--ink-2)}
+.calc-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.calc-row input{flex:1;min-width:0;accent-color:var(--red);height:32px}
+.bbc-off .calc-row input{accent-color:#555}
+.calc-row output{min-width:6.5em;font-weight:800;font-size:18px;text-align:right}
+.calc-out{font-size:17px;margin:4px 0 8px}
+.calc-out b{color:var(--red)}
+.bbc-off .calc-out b{color:#000}
+.calc-out span{display:block;margin-top:4px}

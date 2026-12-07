@@ -17,7 +17,7 @@
       return '<li class="' + (x.bbc ? "bbc" : "") + '"><span class="y">' + x.y + '</span><span><span class="t">' + esc(x.t) + '</span><span class="ch">' + esc(x.ch) + "</span></span></li>";
     }).join("");
     var src = s.src.map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>"; }).join(" · ");
-    return '<article class="st dep-' + s.dep + '" data-id="' + s.id + '">' +
+    return '<article class="st dep-' + s.dep + '" id="st-' + s.id + '" data-id="' + s.id + '">' +
       '<header class="st-h"><span class="st-dep" data-dep-label="' + s.dep + '"></span><h3>' + esc(s.name) + '</h3>' +
       '<span class="st-meta">' + (s.founded ? "Founded " + s.founded + " · " : "") + esc(s.city) + "</span></header>" +
       '<div class="st-b">' +
@@ -27,7 +27,7 @@
       '<p class="st-own"><b>Owned by</b><span class="who">' + esc(s.owner) + '</span><span class="flag' + (o.foreign ? " foreign" : "") + '">' + esc(o.where || "") + '</span><span class="note2">' + esc(s.ownerNote) + "</span></p>" +
       '<p class="st-without"><b>Without the BBC</b>' + esc(s.without) + "</p>" +
       '<button type="button" class="st-more" aria-expanded="false">Show its history</button>' +
-      '<p class="st-src">Sources: ' + src + "</p>" +
+      '<p class="st-src">Sources: ' + src + "</p>" + Share.button("st-" + s.id, s.name, "mini") +
       "</div></article>";
   }
 
@@ -98,10 +98,16 @@
       if (!S.some(function (s) { return s.ownerGroup === k; })) return;
       var op = document.createElement("option"); op.value = k; op.textContent = O[k].label; sel.appendChild(op);
     });
-    sel.addEventListener("change", function () { filt.owner = sel.value; render(); });
+    sel.addEventListener("change", function () { filt.owner = sel.value; BBC.setParam("owner", filt.owner, "all"); render(); });
+    /* filters can arrive in a shared link */
+    var d0 = BBC.param("dep"), o0 = BBC.param("owner");
+    if (d0 && document.querySelector('#dep-filter button[data-dep="' + d0 + '"]')) filt.dep = d0;
+    if (o0 && sel.querySelector('option[value="' + o0 + '"]')) { filt.owner = o0; sel.value = o0; }
+    document.querySelectorAll("#dep-filter button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-dep") === filt.dep)); });
     document.querySelectorAll("#dep-filter button").forEach(function (b) {
       b.addEventListener("click", function () {
         filt.dep = b.getAttribute("data-dep");
+        BBC.setParam("dep", filt.dep, "all");
         document.querySelectorAll("#dep-filter button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         render();
       });

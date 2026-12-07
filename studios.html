@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knock-On: UK studios built on BBC commissions (independent explainer)</title>
 <meta name="description" content="UK production companies and studio hubs that grew from BBC commissions, who owns them now, and what shrinks if BBC funding is switched off.">
+<!-- share-meta -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Switch Off: the BBC, explained (independent, unofficial)">
+<meta property="og:title" content="Knock-On: UK studios built on BBC commissions (independent explainer)">
+<meta property="og:description" content="UK production companies and studio hubs that grew from BBC commissions, who owns them now, and what shrinks if BBC funding is switched off.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Knock-On: UK studios built on BBC commissions (independent explainer)">
+<meta name="twitter:description" content="UK production companies and studio hubs that grew from BBC commissions, who owns them now, and what shrinks if BBC funding is switched off.">
+<!-- /share-meta -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/studios.css">
@@ -14,16 +23,31 @@
   <div class="wrap">
     <a class="brand" href="studios.html" data-keep-state><span class="tag">KNOCK-ON</span><span class="bt">Studios and the BBC</span> <small>independent, unofficial</small></a>
     <nav class="nav" aria-label="Pages">
-      <a href="index.html" data-keep-state>What we'd lose</a>
-      <a href="money.html" data-keep-state>The money</a>
-      <a href="local.html" data-keep-state>Local news</a>
-      <a href="tv.html" data-keep-state>TV top 10s</a>
-      <a href="news.html" data-keep-state>Journalism</a>
-      <a href="studios.html" aria-current="page" data-keep-state>Studios</a>
-      <a href="locations.html" data-keep-state>Locations</a>
-      <a href="competition.html" data-keep-state>Competition</a>
-      <a href="music.html" data-keep-state>Music</a>
-      <a href="debate.html" data-keep-state>Who wants what</a>
+      <a class="nav-top" href="index.html" data-keep-state><span class="long">What we'd lose</span><span class="short">Home</span></a>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-money"><span class="long">Money and power</span><span class="short">Money</span></button>
+        <div class="nav-panel" id="nav-money" hidden>
+          <a href="money.html" data-keep-state><b>The money</b><span>Where the £180 goes, and who pays</span></a>
+          <a href="competition.html" data-keep-state><b>Competition</b><span>Does the BBC help or squeeze its rivals?</span></a>
+          <a href="debate.html" data-keep-state><b>Who wants what</b><span>Who is pushing to change the BBC, and why</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-news"><span class="long">News</span><span class="short">News</span></button>
+        <div class="nav-panel" id="nav-news" hidden>
+          <a href="news.html" data-keep-state><b>Journalism</b><span>Landmark BBC reporting since 1984, and its failures</span></a>
+          <a href="local.html" data-keep-state><b>Local news</b><span>Who pays for local news, and the BBC's part</span></a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-culture"><span class="long">TV, film and music</span><span class="short">Culture</span></button>
+        <div class="nav-panel" id="nav-culture" hidden>
+          <a href="tv.html" data-keep-state><b>TV top 10s</b><span>The UK's most-watched shows every year since 1981</span></a>
+          <a href="studios.html" aria-current="page" data-keep-state><b>Studios</b><span>Companies that grew from BBC commissions</span></a>
+          <a href="locations.html" data-keep-state><b>Locations</b><span>Where the BBC films, and where Hollywood's studios are</span></a>
+          <a href="music.html" data-keep-state><b>Music</b><span>Orchestras, the Proms and new music</span></a>
+        </div>
+      </div>
     </nav>
     <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>

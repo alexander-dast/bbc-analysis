@@ -33,6 +33,24 @@ Every figure on the landing page and `debate.html` carries a badge saying where 
 ## Tests
 Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
+## Menu
+The menu has four items: **What we'd lose** (the landing page) and three groups that open a short list, each link with a one-line description:
+- **Money and power**: The money, Competition, Who wants what
+- **News**: Journalism, Local news
+- **TV, film and music**: TV top 10s, Studios, Locations, Music
+
+The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page. The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
+
+## Sharing
+Every section heading gets a **Share** button (an icon on phones), added by `assets/common.js`. On phones it opens the system share sheet; elsewhere it copies a link. The link keeps the BBC switch state and opens at that section (`money.html?bbc=off#receipt`). Single items have their own share buttons and links too: the "What goes dark" tiles (`index.html#dark-weather`), each studio (`studios.html#st-…`), each competition market (`competition.html#mk-…`), each year of the TV top 10s (`tv.html#y1990`) and each decade of journalism.
+
+Filters and selections stay in the URL, so a shared link opens the same view:
+- `locations.html?nation=scotland&site=pq` picks a nation (whole UK, England, Scotland, Wales or Northern Ireland) and a site. Picking a nation dims the other sites and shows a card with that nation's sites, its share of UK stage space and, for Scotland, Wales and Northern Ireland, its share of BBC and all public service broadcasters' network spend.
+- `studios.html?dep=core&owner=…`, `competition.html?studies=out`, `locations.html?show=bbc`
+- `index.html?hours=20` sets the "What does it cost you per hour?" slider.
+
+Social previews are per page: link previews can't show a single section, because crawlers ignore the part after `#`.
+
 ## How the switch works
 `assets/common.js` stores the state in `localStorage`, so it carries between pages, and in the URL (`?bbc=off`), so a link opens in the same state.
 

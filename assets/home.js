@@ -29,7 +29,7 @@
   function build(grid) {
     var D = window.DOMAINS;
     grid.innerHTML = D.map(function (d) {
-      return '<details class="dtile repl-' + d.replacement + '" data-id="' + d.id + '">' +
+      return '<details class="dtile repl-' + d.replacement + '" id="dark-' + d.id + '" data-id="' + d.id + '">' +
         '<summary><h3>' + Home.esc(d.title) + '</h3><span class="fig">' + Home.esc(d.figure_on) + '</span><span class="repl-short">' + REPL[d.replacement] + '</span></summary>' +
         '<div class="body">' +
           '<p class="on-text">' + Home.esc(d.label_on) + " " + Badge.html(d.confidence) + "</p>" +
@@ -37,6 +37,7 @@
           '<p class="repl">' + REPL[d.replacement] + " " + Badge.html("judgement") + "</p>" +
           '<p class="criticism"><b>Fair criticism:</b> ' + Home.esc(d.criticism) + "</p>" +
           '<p class="src">Sources: ' + Home.srcLinks(d.sources) + ' · <a href="' + d.page + '" data-keep-state>Read more</a></p>' +
+          Share.button("dark-" + d.id, d.title, "mini") +
         "</div></details>";
     }).join("");
     setOpen();
@@ -136,3 +137,30 @@ document.addEventListener("DOMContentLoaded", function () {
     built = true;
   };
 })();
+
+/* "What does it cost you per hour?" slider in #miss */
+document.addEventListener("DOMContentLoaded", function () {
+  var r = document.getElementById("calc-hours");
+  if (!r) return;
+  var v = document.getElementById("calc-hours-v"), out = document.getElementById("calc-out");
+  var FEE = 180;
+  var h0 = parseInt(BBC.param("hours"), 10);
+  if (h0 >= 0 && h0 <= 80) r.value = h0;
+  function show() {
+    var h = +r.value;
+    v.textContent = h + (h === 1 ? " hour" : " hours");
+    if (h === 0) {
+      out.innerHTML = "<b>£180 a year for nothing you use.</b> If you watch live TV on other channels you still need a licence. This is one of the main arguments for changing how the BBC is funded.";
+      return;
+    }
+    var p = FEE / 52 / h * 100;
+    var txt = p >= 100 ? "£" + (p / 100).toFixed(2) : Math.round(p) + "p";
+    var cmp = p < 8 ? "less than the average adult's 10p" : p <= 12 ? "about the same as the average adult's 10p" : "more than the average adult's 10p";
+    out.innerHTML = "<b>About " + txt + " an hour</b>, " + cmp + ". " +
+      (BBC.isOn() ? "" : "<span>With BBC funding off you'd keep the £180, and lose those " + h + " hours of programmes, radio and news.</span>");
+  }
+  r.addEventListener("input", show);
+  r.addEventListener("change", function () { BBC.setParam("hours", r.value, "30"); });
+  BBC.onChange(show);
+  show();
+});

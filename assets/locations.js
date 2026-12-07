@@ -6,7 +6,12 @@
   function proj(lon, lat) { return [(lon + 11) * K * 100, (61 - lat) * 100]; } /* must match tools/make_ukmap.py */
   var L = window.LOCATIONS, F = window.LOC_FIGURES;
   var byId = {}; L.forEach(function (d) { byId[d.id] = d; });
-  var kindFilter = "all", selected = null;
+  var kindFilter = "all", selected = null, nation = "uk";
+  var NATIONS = { uk: "the whole UK", england: "England", scotland: "Scotland", wales: "Wales", ni: "Northern Ireland" };
+  function nationOf(d) {
+    return d.region === "Scotland" ? "scotland" : d.region === "Wales" ? "wales" : d.region === "Northern Ireland" ? "ni" : "england";
+  }
+  function shown(d) { return (kindFilter === "all" || d.kind === kindFilter) && (nation === "uk" || nationOf(d) === nation); }
 
   /* Map frames, in lon/lat */
   var MAIN = { lon0: -9.9, lon1: 2.0, lat0: 49.85, lat1: 60.95, W: 700 };
@@ -118,13 +123,14 @@
   function filterPins() {
     pinEls.forEach(function (g) {
       var d = byId[g.getAttribute("data-id")];
-      g.classList.toggle("dim", kindFilter !== "all" && d.kind !== kindFilter);
+      g.classList.toggle("dim", !shown(d));
       g.classList.toggle("sel", d.id === selected);
     });
-    var n = L.filter(function (d) { return d.se && (kindFilter === "all" || d.kind === kindFilter); }).length;
+    var n = L.filter(function (d) { return d.se && shown(d); }).length;
     document.getElementById("cluster-n").textContent = n;
     document.querySelectorAll(".loc-list button").forEach(function (b) {
       b.setAttribute("aria-current", String(b.getAttribute("data-id") === selected));
+      b.parentNode.classList.toggle("dim", !shown(byId[b.getAttribute("data-id")]));
     });
   }
 
@@ -152,10 +158,53 @@
       "<p>" + esc(d.since) + ". " + esc(d.fact) + "</p>" +
       '<p class="off-line off-only"><b>With BBC funding off: </b>' + esc(offLine(d)) + "</p>" +
       '<p class="src">' + d.src.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + "</a>"; }).join(" · ") + "</p>" +
+      Share.button("map", d.name + ", " + d.place, "mini") +
       "</div>";
   }
 
-  function select(id) { selected = id; filterPins(); renderPanel(); }
+  function select(id) { selected = id; BBC.setParam("site", id); filterPins(); renderPanel(); }
+
+  /* Pick a nation: the map and lists dim everything else, and a card sums up that nation. Shareable as ?nation= */
+  function renderNation() {
+    var box = document.getElementById("nation-card");
+    document.querySelectorAll("#nation-filter button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-nation") === nation)); });
+    document.querySelectorAll("#nat-chart .nat-row").forEach(function (r) { r.classList.toggle("hl", r.getAttribute("data-nation") === nation); });
+    if (nation === "uk") { box.hidden = true; return; }
+    var here = L.filter(function (d) { return nationOf(d) === nation; });
+    var bbc = here.filter(function (d) { return d.kind === "bbc" && d.status !== "closed"; });
+    var closed = here.filter(function (d) { return d.kind === "bbc" && d.status === "closed"; });
+    var intl = here.filter(function (d) { return d.kind === "intl"; });
+    var name = NATIONS[nation];
+    var stage = F.stages.filter(function (s) {
+      var k = s.r === "Scotland" ? "scotland" : s.r === "Wales" ? "wales" : s.r === "Northern Ireland" ? "ni" : "england";
+      return k === nation;
+    }).reduce(function (a, s) { return a + s.v; }, 0);
+    var nat = F.nations.filter(function (n) { return n.n === name; })[0];
+    var on = BBC.isOn();
+    function names(list) { return list.map(function (d) { return d.place.split(",")[0]; }).filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", "); }
+    box.hidden = false;
+    box.innerHTML = '<div class="nc-h"><h3>' + esc(name) + '</h3>' + Share.button("map", "BBC and international studios in " + name, "mini") + "</div>" +
+      '<div class="nc-stats">' +
+      '<div class="nc-s bbc' + (on ? "" : " gone") + '"><b>' + bbc.length + '</b><span>working BBC ' + (bbc.length === 1 ? "site" : "sites") + " on this map" + (bbc.length ? " (" + esc(names(bbc)) + ")" : "") + (closed.length ? ", plus " + closed.length + " closed" : "") + "</span></div>" +
+      '<div class="nc-s"><b>' + intl.length + '</b><span>international ' + (intl.length === 1 ? "studio" : "studios") + (intl.length ? " (" + esc(names(intl)) + ")" : "") + "</span></div>" +
+      '<div class="nc-s"><b>' + (Math.round(stage * 10) / 10) + '%</b><span>of UK studio stage space, June 2023 (Knight Frank)</span></div>' +
+      (nat ? '<div class="nc-s bbc' + (on ? "" : " gone") + '"><b>' + nat.bbc + '%</b><span>of BBC network TV spend was made here in 2025, against ' + nat.all + "% for all public service broadcasters together (Ofcom)</span></div>" : "") +
+      "</div>" +
+      '<p class="nc-off">' + (on
+        ? (nat ? "The BBC puts a bigger share of its network spend into " + esc(name) + " than the four public service broadcasters do taken together." : "Most UK studio space is in England, and most of that is around London. On this map, the BBC's English bases outside London are in Salford, Bristol and Birmingham.")
+        : "<b>With BBC funding off:</b> " + (bbc.length ? "work at the " + bbc.length + " BBC " + (bbc.length === 1 ? "site" : "sites") + " here would shrink or stop. " : "") + (intl.length ? "The international studios stay, but " + (nation === "england" ? "most of them are around London." : "outside the South East they depend on a few big shows.") : "No international studio on this map is based here.")) +
+      ' <span class="note">Sites are a selection, not a full list. Spend and stage figures measure different things.</span></p>';
+  }
+  function setNation(n) {
+    nation = NATIONS[n] ? n : "uk";
+    BBC.setParam("nation", nation, "uk");
+    filterPins(); renderNation();
+  }
+  function buildNationFilter() {
+    document.querySelectorAll("#nation-filter button").forEach(function (b) {
+      b.addEventListener("click", function () { setNation(b.getAttribute("data-nation")); });
+    });
+  }
 
   function buildLists() {
     ["bbc", "intl"].forEach(function (k) {
@@ -177,6 +226,7 @@
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         kindFilter = b.getAttribute("data-kind");
+        BBC.setParam("show", kindFilter, "all");
         btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         filterPins();
       });
@@ -188,6 +238,7 @@
     var max = 12;
     F.nations.forEach(function (n) {
       var row = document.createElement("div"); row.className = "nat-row";
+      row.setAttribute("data-nation", n.n === "Northern Ireland" ? "ni" : n.n.toLowerCase());
       row.innerHTML = '<div class="n">' + n.n + '</div><div class="nat-bars">' +
         '<div class="nat-bar b"><span class="f" style="width:' + (n.bbc / max * 100) + '%"></span><span class="v">' + n.bbc.toFixed(1) + "% BBC</span></div>" +
         '<div class="nat-bar a"><span class="f" style="width:' + (n.all / max * 100) + '%"></span><span class="v">' + n.all.toFixed(1) + "% all PSBs</span></div></div>";
@@ -221,8 +272,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    buildMaps(); buildLists(); buildFilter(); buildNations(); buildStages();
-    filterPins(); renderPanel(); stateLine();
-    BBC.onChange(function () { stateLine(); renderPanel(); });
+    buildMaps(); buildLists(); buildFilter(); buildNations(); buildStages(); buildNationFilter();
+    var k = BBC.param("show");
+    if (k === "bbc" || k === "intl") { kindFilter = k; document.querySelectorAll("#kind-filter button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-kind") === k)); }); }
+    var site = BBC.param("site");
+    if (site && byId[site]) selected = site;
+    nation = NATIONS[BBC.param("nation")] ? BBC.param("nation") : "uk";
+    filterPins(); renderPanel(); renderNation(); stateLine();
+    BBC.onChange(function () { stateLine(); renderPanel(); renderNation(); });
   });
 })();
