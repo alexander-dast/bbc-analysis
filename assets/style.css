@@ -340,3 +340,9 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 /* keep the switched-off label clear of long titles */
 .poster .gone{justify-content:flex-start;padding-top:44px}
 @media (max-width:600px){.poster .gone{font-size:0;padding-top:40px}.poster .gone b{font-size:11px}}
+/* six-page nav: keep the masthead within the viewport */
+@media (max-width:1440px){.brand small{display:none}.nav a{padding:0 12px;font-size:14px}.topbar .wrap{gap:16px}}
+@media (max-width:1240px){.brand{font-size:0;gap:0}.brand .tag{font-size:15px}.brand .bt{display:none}.nav a{padding:0 10px;font-size:13.5px}}
+@media (max-width:900px){.nav a{padding:0 7px;font-size:12.5px}}
+@media (max-width:760px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px}.topbar .switch{margin-left:auto}.nav{order:3;width:calc(100% + 32px);margin:6px -16px 0;height:40px;overflow-x:auto}.nav a{flex:1 0 auto;justify-content:center;border-left:0;border-top:1px solid #2a2a2a;padding:0 9px}.nav a:last-child{border-right:0}}
+@media (max-width:1024px){.topbar .switch .label{display:none}}
