@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encore: the BBC's orchestras, the Proms and new music (independent explainer)</title>
+<meta name="description" content="How the BBC pays for orchestras, choirs, the Proms, Radio 3 and BBC Introducing, and what UK music would lose if BBC funding were switched off.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/music.css">
+</head>
+<body class="music">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="music.html" data-keep-state><span class="tag">ENCORE</span><span class="bt">Music and the BBC</span> <small>independent, unofficial</small></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="money.html" data-keep-state>The money</a>
+      <a href="tv.html" data-keep-state>TV top 10s</a>
+      <a href="news.html" data-keep-state>Journalism</a>
+      <a href="studios.html" data-keep-state>Studios</a>
+      <a href="music.html" aria-current="page" data-keep-state>Music</a>
+    </nav>
+    <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+  </div>
+</header>
+<div class="disclaimer"><div class="wrap"><b>Not an official BBC website.</b> An independent explainer, not made, endorsed or funded by the BBC.</div></div>
+
+<main>
+<div class="hero band-red"><div class="wrap">
+  <div class="kicker"><span class="on-only">UK music today</span><span class="off-only">With BBC music funding switched off</span></div>
+  <h1>Who pays the orchestra?</h1>
+  <p class="lede">The BBC runs five orchestras and a professional choir, pays part of the bill for a sixth orchestra, puts on the Proms and plays more different music than all of commercial radio put together. Local councils have almost stopped funding orchestras. Flip the switch to see what rests on the licence fee.</p>
+  <div class="hero-row">
+    <button class="switch big" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+    <p class="state-line" aria-live="polite" id="state-line"></p>
+  </div>
+  <nav class="jump" aria-label="On this page"><a href="#ensembles">The orchestras</a><a href="#money">The money</a><a href="#proms">The Proms</a><a href="#radio">On the radio</a><a href="#introducing">New artists</a><a href="#local">Local orchestras</a><a href="#history">Past cuts</a><a href="#honest">What we can't know</a></nav>
+</div></div>
+
+<section id="ensembles"><div class="wrap">
+  <h2>The BBC's orchestras and choirs</h2>
+  <p class="sub">Five orchestras and the BBC Singers are BBC staff. The Ulster Orchestra is independent, but BBC broadcast fees help keep it going. <span class="off-only"><b>With funding off,</b> the BBC's own groups lose their only paymaster, and the Ulster Orchestra loses a large part of its income.</span></p>
+  <div class="ens-key">
+    <span><i class="k-bbc"></i>BBC-owned and paid for</span>
+    <span><i class="k-partner"></i>Independent, part-paid by the BBC</span>
+    <span><i class="k-gone"></i>Already closed by the BBC</span>
+  </div>
+  <div class="ens-grid" id="ens-grid"></div>
+  <h3 class="gone-h">Already switched off</h3>
+  <div class="gone-grid" id="gone-grid"></div>
+  <p class="note">Every "Without the BBC" line is this site's own judgement. Other facts come from the sources on each card, checked December 2026.</p>
+</div></section>
+
+<section id="money" class="band-grey"><div class="wrap">
+  <h2>What the BBC spends, next to everyone else</h2>
+  <p class="sub">In 2022/23 the BBC spent £31m on its orchestras and choirs. That is more than half of what the Arts Council and government gave the 48 other UK orchestras that reported their finances, and eight times what local councils gave them.</p>
+  <div class="twocol">
+    <div class="chart">
+      <h3>Money for orchestras, 2022/23</h3>
+      <p class="cap">£ million. The 48 orchestras are members of the Association of British Orchestras that shared their accounts. Their figures leave out the BBC.</p>
+      <div class="hbars" id="cmp-money"></div>
+    </div>
+    <div class="chart">
+      <h3>Musicians on long-term contracts</h3>
+      <p class="cap">BBC figure from the Musicians' Union (2022). Other orchestras: 53 that answered the 2022/23 survey.</p>
+      <div class="hbars" id="cmp-people"></div>
+      <h3 class="mt">BBC spend on orchestras and performing groups</h3>
+      <p class="cap">£ million, from the National Audit Office. From 2025/26 the BBC stopped reporting it separately.</p>
+      <div class="spend" id="spend"></div>
+    </div>
+  </div>
+  <div class="callouts" id="money-callouts"></div>
+  <p class="note">Sources: <span id="money-src"></span>. "Per licence" scales the 2024/25 orchestra spend against the £4.15bn the BBC spent on public services in 2025/26, as on <a href="money.html" data-keep-state>The money</a> page, so it mixes two years and is a rough guide.</p>
+</div></section>
+
+<section id="proms" class="band-black"><div class="wrap">
+  <h2>The Proms</h2>
+  <p class="sub">Founded in 1895 and run by the BBC since 1927, it's the world's biggest classical music festival. 2027 will mark a century of BBC Proms.</p>
+  <div class="tiles" id="proms-tiles"></div>
+  <p class="off-note off-only">The Proms ran for 32 years before the BBC, and private backers kept them alive in the war. They could carry on without the BBC. But £8 tickets, every concert on radio and most on TV, and a resident orchestra all come from BBC money. A sponsor would have to replace that, or prices would go up.</p>
+  <p class="note">Sources: <span id="proms-src"></span>. The BBC called 2026 "record-breaking". That's true for streams, but its own figure for average hall capacity, 91%, is below some past years according to Slippedisc.</p>
+</div></section>
+
+<section id="radio"><div class="wrap">
+  <h2>Radio that plays what nobody else will</h2>
+  <p class="sub">BBC stations must play more new and UK music than the market would. In 2024 they played 138,099 different musical works, and 76% of them were not played anywhere on commercial radio.</p>
+  <div class="twocol">
+    <div class="chart">
+      <h3>How much different music gets played</h3>
+      <p class="cap">Unique recordings played in 2024, from PPL data cited by UK Music.</p>
+      <div id="breadth"></div>
+    </div>
+    <div class="facts" id="radio-facts"></div>
+  </div>
+  <p class="note">Sources: <span id="radio-src"></span>.</p>
+</div></section>
+
+<section id="introducing" class="band-red"><div class="wrap">
+  <h2>BBC Introducing: the first rung</h2>
+  <p class="sub intro-sub">Since 2007, unsigned artists have uploaded tracks to BBC Introducing. Local presenters listen, play the best on local radio and pass them up to national stations and festival stages.</p>
+  <div class="tiles red" id="intro-tiles"></div>
+  <div class="alumni" id="alumni"></div>
+  <p class="off-note off-only">Commercial radio has no duty to play unsigned acts, and streaming playlists favour artists who already have listeners. Without BBC Introducing, local venues and labels would be the only first rung.</p>
+  <p class="note">Sources: <span id="intro-src"></span>.</p>
+</div></section>
+
+<section id="local" class="band-grey"><div class="wrap">
+  <h2>Local orchestras are already squeezed</h2>
+  <p class="sub">If BBC orchestras went, there is no local funder waiting to catch them. Council money for orchestras has collapsed, and more musicians now work freelance.</p>
+  <div class="callouts" id="local-callouts"></div>
+  <p class="note">Sources: <span id="local-src"></span>.</p>
+</div></section>
+
+<section id="history" class="band-black"><div class="wrap">
+  <h2>Every time the BBC has tried to cut music</h2>
+  <p class="sub">The BBC has tried to cut its own music spending before, and each time musicians and listeners pushed back. The next round of savings is coming.</p>
+  <div class="ctx" id="timeline"></div>
+</div></section>
+
+<section id="honest"><div class="wrap">
+  <h2>What we can and can't say</h2>
+  <div class="honest-grid">
+    <div><b>Mostly an older, better-off audience.</b><p>54% of Radio 3 listeners are in the top social grade (AB), against 27% of the UK. 70% of 2021 Proms viewers and listeners were over 55. Licence fee payers who never listen are paying for it.</p></div>
+    <div><b>Still weighted to London.</b><p>Three of the six BBC groups are in London, and 72 of the 86 Proms in 2025 were at the Royal Albert Hall. The plan to move the Concert Orchestra out of London was dropped.</p></div>
+    <div><b>The BBC is the one cutting.</b><p>The biggest threats to BBC music have come from the BBC itself, in 1980, 2010 and 2023. Keeping the licence fee doesn't guarantee the orchestras.</p></div>
+    <div><b>Other ways to pay exist.</b><p>The Ulster Orchestra and the BBC Singers' partnership with VOCES8 show shared funding can work. A reformed BBC could fund music jointly with the arts councils, or open a fund for independent music. Those are this site's suggestions, not plans anyone has announced.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC or any orchestra, choir or artist named here. No logos or artwork are used.</p>
+  <p>Spending figures come from National Audit Office overviews of the BBC. Orchestra sector figures come from the Association of British Orchestras (2025). Radio and BBC Introducing figures come from UK Music's evidence to Parliament, which cites PPL and PRS for Music. Proms figures come from BBC announcements as reported in the trade press. History comes from Hansard and Wikipedia. "Without the BBC" lines are this site's own analysis.</p>
+</div></footer>
+
+<script src="data/music.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/music.js"></script>
+</body>
+</html>

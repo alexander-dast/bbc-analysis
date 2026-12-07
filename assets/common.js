@@ -35,6 +35,8 @@
   };
   document.addEventListener("DOMContentLoaded", function () {
     apply();
+    var cur = document.querySelector(".nav a[aria-current]");
+    if (cur && cur.parentNode.scrollWidth > cur.parentNode.clientWidth) cur.parentNode.scrollLeft = cur.offsetLeft - 40;
     document.querySelectorAll("[data-bbc-switch]").forEach(function (b) {
       b.addEventListener("click", function () { BBC.set(!state); });
     });

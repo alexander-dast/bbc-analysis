@@ -340,3 +340,5 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 /* keep the switched-off label clear of long titles */
 .poster .gone{justify-content:flex-start;padding-top:44px}
 @media (max-width:600px){.poster .gone{font-size:0;padding-top:40px}.poster .gone b{font-size:11px}}
+/* six-page menu: let it scroll sideways on small phones */
+@media (max-width:480px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;padding:0 10px}}
