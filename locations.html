@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Location: where the BBC films, and where Hollywood's UK studios are (independent explainer)</title>
+<meta name="description" content="A map of BBC production bases across the UK next to the big US-owned and US-leased studios around London, with the spend and stage-space figures behind them.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/locations.css">
+</head>
+<body class="locations">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="locations.html" data-keep-state><span class="tag">ON LOCATION</span><span class="bt">BBC and the studios</span> <small>independent, unofficial</small></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="money.html" data-keep-state>The money</a>
+      <a href="tv.html" data-keep-state>TV top 10s</a>
+      <a href="news.html" data-keep-state>Journalism</a>
+      <a href="studios.html" data-keep-state>Studios</a>
+      <a href="locations.html" aria-current="page" data-keep-state>Locations</a>
+    </nav>
+    <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+  </div>
+</header>
+<div class="disclaimer"><div class="wrap"><b>Not an official BBC website.</b> An independent explainer, not made, endorsed or funded by the BBC.</div></div>
+
+<main>
+<div class="hero band-red"><div class="wrap">
+  <div class="kicker"><span class="on-only">Where UK screen work happens</span><span class="off-only">With BBC funding switched off</span></div>
+  <h1>Who films where?</h1>
+  <p class="lede">Hollywood's money pours into a ring of studios around London. The BBC's is spread across Salford, Cardiff, Glasgow, Belfast, Bristol and Birmingham. Flip the switch to see what the map looks like with only the international studios left.</p>
+  <div class="hero-row">
+    <button class="switch big" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
+      <span class="track"><span class="knob"></span></span>
+      <span class="label">BBC funding<span class="switch-state">ON</span></span>
+    </button>
+    <p class="state-line" aria-live="polite" id="state-line"></p>
+  </div>
+  <nav class="jump" aria-label="On this page"><a href="#map">The map</a><a href="#money">Money and stages</a><a href="#nations">The nations</a><a href="#stages">Stage space</a><a href="#honest">What the map can't show</a></nav>
+</div></div>
+
+<section id="map"><div class="wrap">
+  <h2>BBC bases and international studios</h2>
+  <p class="sub">Select a marker for what's made there, who owns it, and the source. <span class="off-only"><b>With BBC funding off,</b> BBC bases are hollow: the work there would shrink or stop.</span></p>
+  <div class="loc-controls" role="toolbar" aria-label="Show">
+    <span class="seg-ctl" role="group" aria-label="Which sites" id="kind-filter">
+      <button type="button" data-kind="all" aria-pressed="true">Both</button>
+      <button type="button" data-kind="bbc" aria-pressed="false">BBC</button>
+      <button type="button" data-kind="intl" aria-pressed="false">International</button>
+    </span>
+    <div class="loc-key">
+      <span><i class="k-bbc"></i>BBC base or flagship BBC production</span>
+      <span><i class="k-intl"></i>Studio owned, leased or mainly used by international companies</span>
+      <span><i class="k-closed"></i>Closed</span>
+    </div>
+  </div>
+  <div class="map-layout">
+    <figure class="map-main">
+      <svg id="uk-map" role="group" aria-label="Map of the UK with BBC and international studio sites"></svg>
+      <figcaption>UK. The box marks the London and South East area shown on the right.</figcaption>
+    </figure>
+    <div class="map-side">
+      <figure class="map-inset">
+        <svg id="se-map" role="group" aria-label="Map of London and the South East with studio sites"></svg>
+        <figcaption>London and the South East, about 70 km across</figcaption>
+      </figure>
+      <div class="loc-panel" id="loc-panel" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="loc-lists">
+    <div><h3 class="h3">BBC</h3><ul class="loc-list" id="list-bbc"></ul></div>
+    <div><h3 class="h3">International</h3><ul class="loc-list" id="list-intl"></ul></div>
+  </div>
+  <p class="note">The 22 sites were picked to show the pattern, not to list every studio. "International" covers studios owned by, leased to or mainly used by US and other international companies; Titanic Studios and Belfast Harbour Studios are UK-owned but mostly host US productions. Map outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</p>
+</div></section>
+
+<section id="money" class="band-black"><div class="wrap">
+  <h2>Two kinds of money, two maps</h2>
+  <p class="sub">International studios bring far more money for film and high-end TV. BBC money is smaller but goes further from London, because Ofcom quotas and the BBC's own targets make it.</p>
+  <div class="callouts">
+    <div class="callout"><b>£5.8bn</b><span>Inward investment in UK film and high-end TV in 2025: 85% of all such production spend. <a href="https://www.bfi.org.uk/news/official-bfi-statistics-2025">BFI</a></span></div>
+    <div class="callout"><b>71%</b><span>Share of UK studio stage space in London and the South East (June 2023). <a href="https://content.knightfrank.com/research/2439/documents/en/uk-film-and-television-studios-market-2023-10567.pdf">Knight Frank</a></span></div>
+    <div class="callout bbc"><b>59%</b><span>Share of BBC network TV commissioning spend in the nations and English regions, 2025/26. The quota is 50%. <a href="https://www.televisual.com/news/bbc-commissioning-on-track-to-spend-100m-in-nations/">BBC Commissioning Report, via Televisual</a></span></div>
+    <div class="callout"><b>2 in 3</b><span>Pounds of high-end TV spend that went to Metro London in 2017–2019. For film it was about 4 in 5. <a href="https://www.bfi.org.uk/news/screen-business-report">BFI Screen Business, 2021</a></span></div>
+  </div>
+  <p class="note">The figures measure different things: BFI counts production spend in the UK, Knight Frank counts stage floor space, and the BBC figure is its own commissioning spend. They show the same pattern, but they don't add up to one total.</p>
+</div></section>
+
+<section id="nations"><div class="wrap">
+  <h2>The BBC spends more in the nations than other broadcasters</h2>
+  <p class="sub">Share of qualifying network TV spend on programmes made in each nation, 2025. The BBC, against all public service broadcasters (BBC, ITV, Channel 4, Channel 5) together. <span class="off-only"><b>With BBC funding off,</b> the BBC bars go hollow. The rest of the total comes from ITV, Channel 4 and Channel 5.</span></p>
+  <div class="nat-chart" id="nat-chart" role="img" aria-label="Bar chart: BBC and all public service broadcasters' share of network spend in Scotland, Wales and Northern Ireland, 2025"></div>
+  <div class="nat-legend"><span><i class="k-bbc"></i>BBC</span><span><i class="k-all"></i>All public service broadcasters</span></div>
+  <table class="t sr" id="nat-table"><caption>Share of qualifying first-run network TV spend, 2025</caption><thead><tr><th>Nation</th><th>BBC</th><th>All PSBs</th></tr></thead><tbody></tbody></table>
+  <p class="note">Source: Ofcom, Media Nations 2026 reports for <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-scotland-report.pdf">Scotland</a>, <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-wales-report.pdf">Wales</a> and <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-northern-ireland-report.pdf">Northern Ireland</a>. The BBC has pledged to double its spend on content from the three nations to more than £100m by 2027/28 (<a href="https://www.televisual.com/news/bbc-commissioning-on-track-to-spend-100m-in-nations/">Televisual</a>).</p>
+</div></section>
+
+<section id="stages" class="band-grey"><div class="wrap">
+  <h2>Where the studio stages are</h2>
+  <p class="sub">Share of UK studio stage space by region, June 2023. A red dot marks regions where this page shows a major BBC base.</p>
+  <div class="stage-chart" id="stage-chart" role="img" aria-label="Bar chart of UK studio stage space by region"></div>
+  <table class="t sr" id="stage-table"><caption>Share of UK stage space by region, June 2023</caption><thead><tr><th>Region</th><th>Share</th></tr></thead><tbody></tbody></table>
+  <p class="note">Source: <a href="https://content.knightfrank.com/research/2439/documents/en/uk-film-and-television-studios-market-2023-10567.pdf">Knight Frank, UK Film and Television Studios Market 2023</a>, total over 6.9m sq ft. Knight Frank counts Hertfordshire's studios (Leavesden, Elstree) in its South East figure, which is why the East looks empty. By 2026 the UK had about 7.1m sq ft (<a href="https://www.lsh.co.uk/-/media/files/lsh/research/2026/film%20studios%20research%20report%202026">Lambert Smith Hampton</a>).</p>
+</div></section>
+
+<section id="honest"><div class="wrap">
+  <h2>What the map can't show</h2>
+  <div class="honest-grid">
+    <div><b>The lines are blurred.</b><p>BBC money flows into international studios too. Doctor Who and His Dark Materials were BBC commissions made at Sony's Wolf Studios in Cardiff. Strictly is filmed at Elstree, a short walk from Sky's stages. And Sky, Netflix and HBO productions hire the same crews the BBC trained.</p></div>
+    <div><b>International studios reach the nations too.</b><p>Game of Thrones made Belfast a production centre, and Outlander did the same for Cumbernauld. The regional spread isn't only a BBC story, but outside the South East those studios depend on a few big shows.</p></div>
+    <div><b>"Made outside London" has loopholes.</b><p>A programme counts as regional if it meets two of three tests on spend, staff and base. Critics say some companies open small regional offices to qualify. The 59% figure is real spend, but not all of it stays where the label says.</p></div>
+    <div><b>Both sides get public money.</b><p>Inward productions claim UK tax reliefs on what they spend here. The BBC is funded by the licence fee. Neither map is a pure "market" outcome.</p></div>
+  </div>
+  <p class="note">Rules on regional production: <a href="https://www.ofcom.org.uk/cy/tv-radio-and-on-demand/public-service-broadcasting/made-out-of-london-tv-programming">Ofcom, Made outside London TV programming</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC or any company named here. No logos or programme artwork are used.</p>
+  <p>Sources: BFI official statistics 2025; Ofcom Media Nations 2026; BBC Commissioning Report 2025/26 (via Televisual); Knight Frank (2023) and Lambert Smith Hampton (2026) studio reports; Wikipedia and trade press for each site, linked on each marker. Economic impact figures for Bristol and The Traitors come from reports published by the BBC. Site selection and the "international" label are this site's own judgement. Checked December 2026.</p>
+</div></footer>
+
+<script src="data/ukmap.js"></script>
+<script src="data/locations.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/locations.js"></script>
+</body>
+</html>
