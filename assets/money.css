@@ -12,7 +12,7 @@
 .bbc-off .receipt .off-msg{display:block}
 
 .lf-lines{background:#fff;border-top:6px solid #000;margin-top:24px}
-.lf-row{display:grid;grid-template-columns:minmax(220px,1.2fr) 1fr 150px;gap:18px;align-items:center;padding:14px 16px;border-bottom:1px solid #ececec}
+.lf-row{display:grid;grid-template-columns:minmax(min(220px,100%),1.2fr) 1fr 150px;gap:18px;align-items:center;padding:14px 16px;border-bottom:1px solid #ececec}
 .lf-who b{display:block;font-size:16px}
 .lf-who span{font-size:13.5px;color:var(--ink-3)}
 .lf-bar{height:22px;background:#f2f2f2}
@@ -33,7 +33,7 @@
 .box h3{margin:0 0 2px;font-size:18px}
 .box .cap{font-size:13px;color:var(--ink-3);margin:0 0 14px}
 
-.outside{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.outside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
 .outside .o{background:#0d0d0d;padding:20px}
 .outside .o b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--red-hot);line-height:1.05}
 .bbc-off .outside .o b{color:#fff}

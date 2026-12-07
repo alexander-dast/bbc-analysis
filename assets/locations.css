@@ -103,7 +103,7 @@
 .st-row.se .f{background:#3a3a3a}
 .st-row .v{font-weight:700;font-variant-numeric:tabular-nums}
 
-.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
 .honest-grid div{border-top:6px solid #000;padding-top:12px}
 .honest-grid b{font-size:18px}
 .honest-grid p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}

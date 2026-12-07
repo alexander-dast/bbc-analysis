@@ -14,7 +14,7 @@
 .ens-key .k-gone{background:repeating-linear-gradient(135deg,#bbb 0 3px,#eee 3px 6px)}
 
 /* ensemble cards */
-.ens-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;align-items:stretch}
+.ens-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;align-items:stretch}
 .ens{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .45s ease,opacity .45s,background .3s,filter .45s}
 .ens-h{background:#000;color:#fff;padding:14px 16px;position:relative;border-top:8px solid var(--red-hot);transition:border-color .3s}
 .ens.k-partner .ens-h{border-top-color:#fff;box-shadow:inset 0 0 0 3px var(--red-hot)}
@@ -33,7 +33,7 @@
 .ens-src a{color:var(--ink-2)}
 
 .gone-h{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:34px 0 10px}
-.gone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .gone{padding:14px 16px;background:repeating-linear-gradient(135deg,#f1f1f1 0 6px,#e7e7e7 6px 12px);color:#555;font-size:14px}
 .gone .gy{display:inline-block;font-size:12px;font-weight:800;background:#555;color:#fff;padding:2px 7px;margin-bottom:6px}
 .gone b{display:block;font-size:16px;color:#333;text-decoration:line-through;text-decoration-thickness:2px}
@@ -74,7 +74,7 @@
 .bbc-off .sp-t i{background:#9a9a9a}
 
 /* tiles (proms, introducing) */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
 .tile2{background:#0d0d0d;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tile2 b{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--red-hot);transition:color .3s}
 .tile2 span{font-size:14.5px;color:#c8c8c8}
@@ -117,7 +117,7 @@
 .ctx .c .tl-src a{color:#c8c8c8}
 
 /* honesty */
-.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
 .honest-grid div{border-top:6px solid #000;padding-top:12px}
 .honest-grid b{font-size:18px}
 .honest-grid p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
