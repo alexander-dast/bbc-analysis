@@ -8,6 +8,8 @@ A static website with several pages that share one **BBC funding ON/OFF switch**
 - `tv.html` (**Rewind**): a streaming-style browser of the UK's top 10 most-watched programmes for every year from 1981 to 2025, using Barb data. Switching the BBC off greys out (or hides) every show the BBC was involved in.
 - `studios.html` (**Knock-On**): 18 UK production companies and four hubs that grew from BBC commissions, with their big break, later work for other broadcasters and streamers, and who owns them now. Switching the BBC off shrinks the companies built on BBC commissions and strikes out BBC shows. Data: `data/studios.js` (sources on each entry; dependence labels are our judgement).
 
+- `competition.html` (**Fair Play**): how the BBC is kept from squeezing commercial media (independent quota, Terms of Trade, Ofcom's public interest tests), the evidence for crowding in and crowding out in six markets (independent producers, streamers, ITV/Channel 4/5, national news online, commercial radio, local news), a chart of the estimated ad revenue rivals lose, local news page-view shares, and a table of the studies with who paid for each. Switching the BBC off shows what the research suggests would change in each market. Data: `data/competition.js` (sources on every figure; the dial positions, verdicts and "without" lines are our judgement).
+
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Run it locally

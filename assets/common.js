@@ -35,6 +35,9 @@
   };
   document.addEventListener("DOMContentLoaded", function () {
     apply();
+    /* on narrow screens the menu scrolls sideways: bring the current page into view */
+    var cur = document.querySelector(".nav a[aria-current]");
+    if (cur && cur.parentNode.scrollWidth > cur.parentNode.clientWidth) cur.parentNode.scrollLeft = cur.offsetLeft - 24;
     document.querySelectorAll("[data-bbc-switch]").forEach(function (b) {
       b.addEventListener("click", function () { BBC.set(!state); });
     });
