@@ -133,7 +133,7 @@
     button: function (id, title, cls) {
       var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
       return '<button type="button" class="share-btn' + (cls ? " " + cls : "") + '" data-share="' + e(id) + '" data-share-title="' + e(title) +
-        '" aria-label="Share a link to: ' + e(title) + '">' + ICON + '<span class="share-txt">Share</span></button>';
+        '" aria-haspopup="menu" aria-expanded="false" aria-label="Share: ' + e(title) + '">' + ICON + '<span class="share-txt">Share</span></button>';
     },
     go: function (id, title) {
       var url = Share.url(id), full = title + " | Switch Off (independent explainer)";
@@ -169,12 +169,60 @@
       setTimeout(function () { t.classList.remove("share-target"); }, 2600);
     }
   };
+  /* The share button opens a small menu: share or copy the link, or make an image card for Instagram and the like */
+  var menu = null, menuFor = null;
+  function closeMenu(focusBack) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (menuFor) { menuFor.setAttribute("aria-expanded", "false"); if (focusBack) menuFor.focus(); }
+  }
+  function openMenu(b) {
+    if (!menu) {
+      menu = document.createElement("div"); menu.className = "share-menu"; menu.hidden = true;
+      menu.setAttribute("role", "menu");
+      var touch = window.matchMedia && window.matchMedia("(pointer:coarse)").matches && navigator.share;
+      menu.innerHTML = '<button type="button" role="menuitem" data-act="link">' + (touch ? "Share link" : "Copy link") + '</button>' +
+        '<button type="button" role="menuitem" data-act="card">Image card <small>for Instagram, stories and posts</small></button>';
+      document.body.appendChild(menu);
+      menu.addEventListener("click", function (e) {
+        var it = e.target.closest("[data-act]"); if (!it) return;
+        var b = menuFor, id = b.getAttribute("data-share"), title = b.getAttribute("data-share-title");
+        closeMenu(false);
+        if (it.getAttribute("data-act") === "link") Share.go(id, title);
+        else Share.card(id, title, b);
+      });
+      menu.addEventListener("keydown", function (e) {
+        var items = Array.prototype.slice.call(menu.querySelectorAll("button")), i = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        if (e.key === "Escape" || e.key === "Tab") closeMenu(e.key === "Escape");
+      });
+    }
+    if (menuFor && menuFor !== b) menuFor.setAttribute("aria-expanded", "false");
+    menuFor = b; b.setAttribute("aria-expanded", "true");
+    menu.hidden = false;
+    var r = b.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + window.scrollX + "px";
+    menu.style.top = r.bottom + 6 + window.scrollY + "px";
+    menu.querySelector("button").focus();
+  }
+  /* Image cards are drawn by assets/cards.js, loaded the first time someone asks for one */
+  Share.card = function (id, title, from) {
+    if (window.Cards) return window.Cards.open(id, title, from);
+    var sc = document.createElement("script");
+    var me = document.querySelector('script[src$="common.js"]');
+    sc.src = me ? me.getAttribute("src").replace(/common\.js$/, "cards.js") : "assets/cards.js";
+    sc.onload = function () { window.Cards.open(id, title, from); };
+    document.head.appendChild(sc);
+  };
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-share]");
-    if (!b) return;
+    if (!b) { if (menu && !menu.contains(e.target)) closeMenu(false); return; }
     e.preventDefault(); e.stopPropagation();
-    Share.go(b.getAttribute("data-share"), b.getAttribute("data-share-title"));
+    if (menuFor === b && menu && !menu.hidden) closeMenu(false); else openMenu(b);
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(true); });
+  window.addEventListener("resize", function () { closeMenu(false); });
   document.addEventListener("DOMContentLoaded", function () {
     Share.decorate();
     var main = document.querySelector("main");

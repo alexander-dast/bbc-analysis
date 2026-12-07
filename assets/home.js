@@ -42,6 +42,17 @@
     }).join("");
     setOpen();
     narrow.addEventListener("change", setOpen);
+    /* image cards for the tiles (assets/cards.js) */
+    window.CardSpecs = window.CardSpecs || {};
+    D.forEach(function (d) {
+      window.CardSpecs["dark-" + d.id] = function (on) {
+        return { kicker: "What goes dark without the BBC", title: d.title,
+          figure: on ? d.figure_on : REPL[d.replacement],
+          body: on ? d.label_on : "Without it: " + d.off_line + " Who loses first: " + d.who_loses_first + ".",
+          criticism: d.criticism,
+          source: (d.sources || []).slice(0, 2).map(function (s) { return s.label; }).join("; ") + (on ? "" : ". Replacement is our judgement") };
+      };
+    });
     built = true;
   }
   function setOpen() {

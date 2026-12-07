@@ -396,3 +396,32 @@ section,[id]{scroll-margin-top:120px}
 .share-target{animation:share-flash 2.4s ease-out}
 @keyframes share-flash{0%,30%{box-shadow:0 0 0 4px var(--red-hot)}100%{box-shadow:0 0 0 4px transparent}}
 @media (prefers-reduced-motion:reduce){.share-target{animation:none;outline:4px solid var(--red-hot)}}
+
+/* ---------- share menu and image-card dialog ---------- */
+.share-menu{position:absolute;z-index:70;background:#000;color:#fff;min-width:230px;padding:6px 0;box-shadow:0 10px 26px rgba(0,0,0,.4);border-top:4px solid var(--red-hot)}
+.bbc-off .share-menu{border-top-color:#fff}
+.share-menu[hidden]{display:none}
+.share-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:10px 16px;cursor:pointer;min-height:44px}
+.share-menu button small{display:block;font-weight:400;font-size:12.5px;color:#bdbdbd}
+.share-menu button:hover,.share-menu button:focus-visible{background:#222;outline:none}
+.card-dlg{border:0;padding:22px 22px 18px;max-width:min(680px,calc(100vw - 24px));width:100%;background:#fff;color:var(--ink);border-top:6px solid var(--red)}
+.card-dlg::backdrop{background:rgba(0,0,0,.7)}
+.card-dlg h2{font-size:22px;margin:0 40px 6px 0}
+.card-dlg h2::before{display:none}
+.card-dlg .close{position:absolute;top:10px;right:10px;border:0;background:#000;color:#fff;width:40px;height:40px;font-size:22px;cursor:pointer}
+.cd-sub,.cd-note{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+.cd-note{margin:10px 0 0;font-size:13px}
+.card-dlg .cd-sizes{margin:0 0 14px;display:flex;flex-wrap:wrap;border-color:#000}
+.card-dlg .cd-sizes button{flex:1 1 auto;background:#fff;color:#141414;border-right:1px solid #000;text-align:center;line-height:1.2}
+.card-dlg .cd-sizes button:last-child{border-right:0}
+.card-dlg .cd-sizes button small{display:block;font-weight:400;font-size:11.5px;opacity:.8}
+.card-dlg .cd-sizes button[aria-pressed=true]{background:#000;color:#fff}
+.cd-preview{background:#e9e9e9;display:flex;justify-content:center;padding:12px}
+.cd-preview canvas{display:none}
+.cd-preview img{display:block;max-width:100%;max-height:52vh;height:auto;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid #000;background:#fff;color:#000;font:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer}
+.cd-btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.cd-btn[hidden]{display:none}
+.cd-btn:focus-visible{outline:3px solid #000;outline-offset:2px}
+@media (max-width:600px){.cd-actions .cd-btn{flex:1 1 100%}}

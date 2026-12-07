@@ -7,6 +7,16 @@
     small: { on: "Started elsewhere", off: "Mostly unaffected" }
   };
   var filt = { dep: "all", owner: "all" };
+  /* image cards (assets/cards.js) */
+  window.CardSpecs = window.CardSpecs || {};
+  S.forEach(function (s) {
+    window.CardSpecs["st-" + s.id] = function (on) {
+      var o = O[s.ownerGroup] || {};
+      return { kicker: "Studios that grew from the BBC", title: s.name, figure: "",
+        body: "Big break: " + s.brk + ". " + (on ? "Owned today by " + s.owner + (o.where ? " (" + o.where + ")" : "") + "." : "Without the BBC: " + s.without),
+        criticism: "", source: (s.src || []).slice(0, 2).map(function (l) { return l[0]; }).join("; ") + ". Dependence label is our judgement" };
+    };
+  });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function $(id) { return document.getElementById(id); }
