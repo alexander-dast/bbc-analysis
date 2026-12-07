@@ -195,6 +195,25 @@
         : "<b>With BBC funding off:</b> " + (bbc.length ? "work at the " + bbc.length + " BBC " + (bbc.length === 1 ? "site" : "sites") + " here would shrink or stop. " : "") + (intl.length ? "The international studios stay, but " + (nation === "england" ? "most of them are around London." : "outside the South East they depend on a few big shows.") : "No international studio on this map is based here.")) +
       ' <span class="note">Sites are a selection, not a full list. Spend and stage figures measure different things.</span></p>';
   }
+  /* image card for the map (assets/cards.js): the UK with every site, or one nation picked out */
+  window.CardSpecs = window.CardSpecs || {};
+  window.CardSpecs.map = function (on) {
+    var pins = L.filter(function (d) { return d.status !== "closed" && (on || d.kind !== "bbc"); }).map(function (d) {
+      var p = proj(d.lon, d.lat);
+      return { x: p[0], y: p[1], kind: d.kind, dim: nation !== "uk" && nationOf(d) !== nation };
+    });
+    var name = NATIONS[nation], nat = F.nations.filter(function (n) { return n.n === name; })[0];
+    var here = L.filter(function (d) { return nation === "uk" || nationOf(d) === nation; });
+    var nb = here.filter(function (d) { return d.kind === "bbc" && d.status !== "closed"; }).length, ni = here.filter(function (d) { return d.kind === "intl"; }).length;
+    return {
+      kicker: "Who films where",
+      title: nation === "uk" ? (on ? "BBC bases and international studios" : "With BBC funding off, only the international studios are left") : name + ": BBC bases and international studios",
+      viz: { type: "map", nation: nation, pins: pins,
+        bars: nat ? { unit: "%", items: [{ label: "BBC network spend made here", value: nat.bbc, hl: true }, { label: "All public service broadcasters", value: nat.all }] } : null },
+      body: (on ? nb + " working BBC " + (nb === 1 ? "site" : "sites") + " and " : "") + ni + " international " + (ni === 1 ? "studio" : "studios") + " on this map" + (nation === "uk" ? "." : " in " + name + ".") + " Sites are a selection, not a full list.",
+      source: nat ? "Ofcom, Media Nations 2026 (network spend, 2025). Site list: this site's own selection" : "BFI; Knight Frank; site list is this site's own selection"
+    };
+  };
   function setNation(n) {
     nation = NATIONS[n] ? n : "uk";
     BBC.setParam("nation", nation, "uk");

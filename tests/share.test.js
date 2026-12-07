@@ -117,3 +117,60 @@ test("image cards work for a section on every page", async () => {
     await page.close();
   }
 });
+
+test("image cards: colour themes, and data pictures for the receipt and the map", async () => {
+  const page = await openPage(browser, srv.base, "money.html");
+  await page.click("#receipt .sec-head .share-btn");
+  await page.click('.share-menu [data-act="card"]');
+  await page.waitForSelector(".card-dlg[open]");
+  assert.equal(await page.evaluate(() => Cards.spec("receipt", "x").viz.type), "stack");
+  for (const t of ["white", "black", "red", "auto"]) {
+    await page.click(`.card-dlg [data-theme="${t}"]`);
+    assert.equal(await page.$eval(`.card-dlg [data-theme="${t}"]`, (b) => b.getAttribute("aria-pressed")), "true");
+  }
+  /* white theme: top-left of the content area is white, not red */
+  await page.click('.card-dlg [data-theme="white"]');
+  const px = await page.$eval(".card-dlg canvas", (c) => Array.from(c.getContext("2d").getImageData(30, 400, 1, 1).data));
+  assert.ok(px[0] > 220 && px[1] > 220 && px[2] > 220, "white background: " + px);
+  await page.close();
+  const loc = await browser.newPage();
+  await loc.goto(srv.base + "/locations.html?bbc=on&nation=wales", { waitUntil: "load" });
+  const s = await loc.evaluate(() => { window.Share.card("map", "x"); return new Promise((r) => setTimeout(() => r(Cards.spec("map", "x")), 300)); });
+  assert.equal(s.viz.type, "map");
+  assert.equal(s.viz.nation, "wales");
+  assert.ok(s.viz.pins.length > 10);
+  await loc.close();
+});
+
+test("money: the receipt switches between per year, month, week and day", async () => {
+  const page = await openPage(browser, srv.base, "money.html");
+  assert.match(await page.locator(".unit-total").textContent(), /£180\.00 a year/);
+  await page.click('.unit-ctl [data-per="day"]');
+  assert.match(await page.locator(".unit-total").textContent(), /49\.3p a day/);
+  assert.match(page.url(), /per=day/);
+  await page.close();
+});
+
+test("landing: What goes dark can be filtered by replacement", async () => {
+  const page = await openPage(browser, srv.base, "index.html");
+  const total = await page.$$eval("#dark-grid .dtile", (t) => t.length);
+  await page.click('.dark-filter [data-repl="none"]');
+  const shown = await page.$$eval("#dark-grid .dtile", (t) => t.filter((x) => !x.hidden).length);
+  assert.ok(shown > 0 && shown < total);
+  assert.ok(await page.$$eval("#dark-grid .dtile:not([hidden])", (t) => t.every((x) => x.classList.contains("repl-none"))));
+  assert.match(page.url(), /dark=none/);
+  await page.close();
+});
+
+test("image cards draw spec.image as a photo banner when a page provides one", async () => {
+  const page = await openPage(browser, srv.base, "index.html");
+  await page.evaluate(() => { window.CardSpecs = window.CardSpecs || {}; window.CardSpecs.day = () => ({ kicker: "Test", title: "Photo card", body: "", source: "", image: { src: "assets/art/derry-girls.jpg", credit: "Photo credit" } }); });
+  await page.click("#day .sec-head .share-btn");
+  await page.click('.share-menu [data-act="card"]');
+  await page.waitForSelector(".card-dlg[open]");
+  await page.waitForFunction(() => /^blob:/.test(document.querySelector('.card-dlg [data-act="download"]').href));
+  /* the banner under the masthead is the photo, so it isn't the flat red of the background */
+  const px = await page.$eval(".card-dlg canvas", (c) => Array.from(c.getContext("2d").getImageData(540, 200, 1, 1).data));
+  assert.ok(!(px[0] > 150 && px[1] < 60 && px[2] < 60), "photo drawn: " + px);
+  await page.close();
+});

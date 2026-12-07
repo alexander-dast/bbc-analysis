@@ -76,3 +76,8 @@
 .bbc-off .then-bar .rseg{filter:grayscale(1)}
 @media (max-width:480px){.vbars{gap:6px}.vb-v{font-size:11px}.vb-l{font-size:10.5px}}
 @media (min-width:900px){.pot-tl{grid-template-columns:repeat(3,1fr)}}
+/* per year / month / week / day (Dec 2026) */
+.receipt .unit-ctl{margin:0 0 12px;display:flex;flex-wrap:wrap}
+.receipt .unit-ctl button{flex:1 1 auto;min-height:40px}
+.receipt .unit-ctl button[aria-pressed=true]{background:var(--red-hot);color:#fff}
+.receipt .unit-total{font-size:18px}

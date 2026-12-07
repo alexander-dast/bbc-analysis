@@ -42,11 +42,14 @@
     }).join("");
     setOpen();
     narrow.addEventListener("change", setOpen);
+    filterBar(grid, D);
     /* image cards for the tiles (assets/cards.js) */
     window.CardSpecs = window.CardSpecs || {};
     D.forEach(function (d) {
       window.CardSpecs["dark-" + d.id] = function (on) {
+        var units = /^(\d+)x$/.exec(d.figure_on);
         return { kicker: "What goes dark without the BBC", title: d.title,
+          viz: on && units ? { type: "units", n: +units[1], a: "BBC", b: "All others combined" } : null,
           figure: on ? d.figure_on : REPL[d.replacement],
           body: on ? d.label_on : "Without it: " + d.off_line + " Who loses first: " + d.who_loses_first + ".",
           criticism: d.criticism,
@@ -54,6 +57,27 @@
       };
     });
     built = true;
+  }
+  /* Filter the tiles by whether anything would replace them (?dark= in the URL) */
+  function filterBar(grid, D) {
+    var kinds = ["all", "none", "partial", "yes"];
+    var count = function (k) { return k === "all" ? D.length : D.filter(function (d) { return d.replacement === k; }).length; };
+    var bar = document.createElement("div");
+    bar.className = "seg-ctl dark-filter"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Show areas");
+    bar.innerHTML = kinds.filter(function (k) { return count(k); }).map(function (k) {
+      return '<button type="button" data-repl="' + k + '" aria-pressed="false">' + (k === "all" ? "All" : REPL[k]) + " <b>" + count(k) + "</b></button>";
+    }).join("");
+    grid.parentNode.insertBefore(bar, grid);
+    function pick(k) {
+      if (kinds.indexOf(k) < 0) k = "all";
+      bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-repl") === k)); });
+      grid.querySelectorAll(".dtile").forEach(function (t) { t.hidden = k !== "all" && !t.classList.contains("repl-" + k); });
+    }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-repl]"); if (!b) return;
+      var k = b.getAttribute("data-repl"); BBC.setParam("dark", k, "all"); pick(k);
+    });
+    pick(BBC.param("dark") || "all");
   }
   function setOpen() {
     document.querySelectorAll("#dark-grid details.dtile").forEach(function (t) { t.open = !narrow.matches; });

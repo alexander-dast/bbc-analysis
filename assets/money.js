@@ -55,6 +55,10 @@
   var FEE = 180;
   function pounds(m) { return m * FEE / TOTAL; }
   function gbp(v) { return "£" + v.toFixed(2); }
+  /* The receipt can be read per year, month, week or day (?per= in the URL) */
+  var UNITS = { year: { div: 1, l: "a year" }, month: { div: 12, l: "a month" }, week: { div: 365 / 7, l: "a week" }, day: { div: 365, l: "a day" } };
+  var unit = UNITS[BBC.param("per")] ? BBC.param("per") : "year";
+  function per(v) { var x = v / UNITS[unit].div; return x < 1 ? (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, "") + "p" : "£" + x.toFixed(2); }
   function gm(m) { return m >= 1000 ? "£" + (m / 1000).toFixed(2) + "bn" : "£" + m + "m"; }
   function tip(el, html) {
     el.addEventListener("mousemove", function (e) { Tip.show(html, e.clientX, e.clientY); });
@@ -70,11 +74,11 @@
       var v = pounds(m), pct = m / TOTAL * 100;
       var s = document.createElement("div");
       s.className = "rseg"; s.style.flex = "0 0 calc(" + pct + "% - 2px)"; s.style.background = g.col;
-      s.textContent = pct > 9 ? gbp(v) : "";
-      tip(s, "<b>" + g.name + "</b>" + gbp(v) + " of £180 (" + Math.round(pct) + "%), " + gm(m) + " in total");
+      s.textContent = pct > 9 ? per(v) : "";
+      tip(s, "<b>" + g.name + "</b>" + per(v) + " " + UNITS[unit].l + " (" + Math.round(pct) + "%), " + gm(m) + " in total");
       bar.appendChild(s);
       var l = document.createElement("span");
-      l.innerHTML = '<i style="background:' + g.col + '"></i>' + g.name + " <b>" + gbp(v) + "</b>";
+      l.innerHTML = '<i style="background:' + g.col + '"></i>' + g.name + " <b>" + per(v) + "</b>";
       leg.appendChild(l);
     });
   }
@@ -90,7 +94,7 @@
       r.innerHTML =
         '<div class="lf-who"><b>' + l.name + '</b><span class="on-only">' + l.what + '</span><span class="off-only">' + l.off + '</span></div>' +
         '<div class="lf-bar"><div class="lf-fill" style="width:' + (l.m / max * 100) + '%;background:' + gcol[l.g] + '"></div></div>' +
-        '<div class="lf-val"><b>' + gbp(v) + '</b><span>' + gbp(v / 12) + ' a month · ' + gm(l.m) + '</span></div>';
+        '<div class="lf-val"><b>' + per(v) + '</b><span>' + (unit === "year" ? gbp(v / 12) + " a month" : gbp(v) + " a year") + ' · ' + gm(l.m) + '</span></div>';
       tip(r.querySelector(".lf-bar"), "<b>" + l.name + "</b>" + gm(l.m) + " in 2025/26, " + (l.m / TOTAL * 100).toFixed(1) + "% of licence-fee-funded spending");
       wrap.appendChild(r);
     });
@@ -148,5 +152,40 @@
     });
   }
 
-  receipt(); lines(); genres(); then(); income();
+  function unitControl() {
+    var box = document.querySelector("#receipt .receipt"); if (!box) return;
+    var top = box.querySelector(".rtop");
+    var ctl = document.createElement("div");
+    ctl.className = "seg-ctl unit-ctl"; ctl.setAttribute("role", "group"); ctl.setAttribute("aria-label", "Show amounts per");
+    ctl.innerHTML = Object.keys(UNITS).map(function (k) { return '<button type="button" data-per="' + k + '" aria-pressed="' + (k === unit) + '">Per ' + k + "</button>"; }).join("");
+    box.insertBefore(ctl, top);
+    var label = document.createElement("b"); label.className = "unit-total"; top.insertBefore(label, top.firstChild);
+    function sync() {
+      label.textContent = "One licence: " + per(FEE) + " " + UNITS[unit].l;
+      top.childNodes.forEach(function (n) { if (n.nodeType === 3) n.textContent = " "; });
+      ctl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-per") === unit)); });
+    }
+    ctl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-per]"); if (!b) return;
+      unit = b.getAttribute("data-per"); BBC.setParam("per", unit, "year");
+      sync(); receipt(); lines();
+    });
+    sync();
+  }
+
+  receipt(); lines(); genres(); then(); income(); unitControl();
+
+  /* image card for the receipt (assets/cards.js) */
+  window.CardSpecs = window.CardSpecs || {};
+  window.CardSpecs.receipt = function (on) {
+    var items = GROUPS.map(function (g) {
+      var m = LINES.filter(function (l) { return l.g === g.k; }).reduce(function (a, l) { return a + l.m; }, 0);
+      return { label: g.name + " " + gbp(pounds(m)), value: m, short: gbp(pounds(m)) };
+    });
+    return { kicker: "The money", title: on ? "Where your £180 goes" : "With funding off, none of this is raised",
+      viz: { type: "stack", total: "One £180 licence, 2025/26", items: items },
+      body: on ? "Programmes and content take the biggest share. Delivery, overheads and collecting the fee take most of the rest."
+               : "Some lines are savings. Others, such as S4C and the World Service, would need a new funder.",
+      source: "BBC Annual Report 2025/26; NAO, DCMS and the BBC 2025-26 overview" };
+  };
 })();
