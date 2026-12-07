@@ -161,3 +161,15 @@ test("landing: What goes dark can be filtered by replacement", async () => {
   assert.match(page.url(), /dark=none/);
   await page.close();
 });
+
+test("image cards draw spec.image as a photo banner when a page provides one", async () => {
+  const page = await openPage(browser, srv.base, "index.html");
+  await page.evaluate(() => { window.CardSpecs = window.CardSpecs || {}; window.CardSpecs.day = () => ({ kicker: "Test", title: "Photo card", body: "", source: "", image: { src: "assets/art/derry-girls.jpg", credit: "Photo credit" } }); });
+  await page.click("#day .sec-head .share-btn");
+  await page.click('.share-menu [data-act="card"]');
+  await page.waitForFunction(() => /^blob:/.test(document.querySelector('.card-dlg [data-act="download"]').href));
+  /* the banner under the masthead is the photo, so it isn't the flat red of the background */
+  const px = await page.$eval(".card-dlg canvas", (c) => Array.from(c.getContext("2d").getImageData(540, 200, 1, 1).data));
+  assert.ok(!(px[0] > 150 && px[1] < 60 && px[2] < 60), "photo drawn: " + px);
+  await page.close();
+});

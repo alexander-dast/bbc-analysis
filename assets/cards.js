@@ -12,6 +12,9 @@
      { type: "stack", items: [{ label, value, color }], total }     split of a total
      { type: "map", nation, pins: [{ x, y, kind, dim }], bars }     UK map (needs window.UKMAP)
      { type: "facts", items: [[label, value], ...] }                a short fact table
+   image (optional): { src, credit } an openly licensed photo (CORS-enabled, e.g. upload.wikimedia.org,
+   or a local file). It is drawn as a banner under the masthead with its credit; if it can't be
+   loaded the card is drawn without it.
    Pages can register specs in window.CardSpecs[id] = function (on) { return spec; }.
    Otherwise the spec is read from the page, and a figure like "77%" or "4x" gets a ring or blocks. */
 (function () {
@@ -310,8 +313,36 @@
     return Math.round(avail * share);
   }
 
+  /* ---------- photos ---------- */
+  var imgCache = {};
+  function loadImage(src) {
+    if (imgCache[src]) return imgCache[src];
+    imgCache[src] = new Promise(function (ok) {
+      var im = new Image();
+      if (/^https?:/.test(src) && src.indexOf(location.origin) !== 0) im.crossOrigin = "anonymous";
+      im.onload = function () { ok(im); }; im.onerror = function () { ok(null); };
+      im.src = src;
+    });
+    return imgCache[src];
+  }
+  function photo(ctx, im, x, y, w, h, credit, T) {
+    var r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r;
+    var sx = (im.naturalWidth - sw) / 2, sy = (im.naturalHeight - sh) / 3;
+    ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+    var g = ctx.createLinearGradient(0, y + h * 0.55, 0, y + h);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.65)");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = T.rule === "#000000" ? "#000" : T.rule; ctx.fillRect(x, y + h - 6, w, 6);
+    if (credit) {
+      setFont(ctx, 400, 18); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.textBaseline = "bottom"; ctx.textAlign = "right";
+      var c = credit; while (ctx.measureText(c).width > w - 40 && c.length > 10) c = c.slice(0, -2);
+      ctx.fillText(c === credit ? credit : c + "…", x + w - 20, y + h - 16);
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+    }
+  }
+
   /* ---------- the card ---------- */
-  function draw(canvas, s, sz, on, themeKey) {
+  function draw(canvas, s, sz, on, themeKey, im) {
     var W = sz.w, H = sz.h, M = 72, inner = W - M * 2;
     var T = THEMES[themeKey && themeKey !== "auto" ? themeKey : (on ? "red" : "black")];
     canvas.width = W; canvas.height = H;
@@ -324,6 +355,12 @@
     background(ctx, W, H, T, !hasViz && /^[£\d]/.test(s.figure || "") && (s.figure || "").length <= 4 ? s.figure : "");
     if (story) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, safeTop); ctx.fillRect(0, H - safeBottom, W, safeBottom); }
     var top = masthead(ctx, W, safeTop, on) + (story ? 70 : 50);
+    if (im) {
+      var ph = Math.round((H - safeTop - safeBottom) * (story ? 0.3 : H > 1100 ? 0.3 : 0.26));
+      if (hasViz) ph = Math.round(ph * 0.75);
+      photo(ctx, im, 0, top - (story ? 70 : 50), W, ph, s.image && s.image.credit, T);
+      top += ph - (story ? 30 : 20);
+    }
     var bottomY = footer(ctx, W, H - safeBottom, on) - (story ? 56 : 38);
     var avail = bottomY - top;
     var vh0 = hasViz ? vizHeight(s.viz, sz, avail) : 0, vh = vh0;
@@ -435,10 +472,17 @@
     spec = readSpec(current.id, current.title); spec.id = current.id;
     dlg.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === size)); });
     dlg.querySelectorAll("[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === theme)); });
-    draw(canvas, spec, SIZES[size], on, theme);
+    var drawn = spec;
+    var finish = function (im) {
+      if (drawn !== spec) return;
+      draw(canvas, spec, SIZES[size], on, theme, im);
+      try { canvas.toBlob(done, "image/png"); } catch (e) { draw(canvas, spec, SIZES[size], on, theme, null); canvas.toBlob(done, "image/png"); }
+    };
+    if (spec.image && spec.image.src) loadImage(spec.image.src).then(finish); else finish(null);
     img.alt = "Image card: " + spec.title + (spec.figure ? ", " + spec.figure : "") + ". BBC funding " + (on ? "on" : "off") + ".";
     img.className = "cd-" + size;
-    canvas.toBlob(function (blob) {
+    function done(blob) {
+      if (!blob) return;
       lastBlob = blob;
       if (blobUrl) URL.revokeObjectURL(blobUrl);
       blobUrl = URL.createObjectURL(blob);
@@ -448,7 +492,7 @@
       var canFile = false;
       try { canFile = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], "x.png", { type: "image/png" })] })); } catch (e) {}
       dlg.querySelector('[data-act="share"]').hidden = !canFile;
-    }, "image/png");
+    }
   }
 
   window.Cards = {

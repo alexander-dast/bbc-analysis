@@ -58,6 +58,7 @@ What goes on a card is read from the page (section heading and intro, or an item
 Cards come in four colours (match the switch, red, black, white) and draw the number as a picture where the data allows: a ring for a share ("77%"), blocks for "4x", bars to compare, the £180 split as a stacked bar, a UK map with the sites (and one nation picked out) on the Locations page, and a fact table for each studio. Stories keep text clear of the top and bottom 150–190px where Instagram puts its own controls.
 
 ### Other controls
+- Cards draw `spec.image` ({ src, credit }, an openly licensed CORS-enabled photo or a local file) as a banner with its credit.
 - `money.html?per=day`: the receipt can show each line per year, month, week or day.
 - `index.html?dark=none`: the "What goes dark" tiles can be filtered by whether anything would replace them.
 - Every page has a reading-progress line under the menu, and big figures count up when they scroll into view (not with reduced motion).
