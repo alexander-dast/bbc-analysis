@@ -1,0 +1,9 @@
+/* Landing page sections (index.html) */
+.badge.conf{margin-left:6px;font-size:10.5px;text-transform:none;letter-spacing:.02em;background:#fff}
+.badge.conf-counted{color:#000;border:1px solid #000}
+.badge.conf-bbc{color:#444;border:1px solid #777;background:#f1f1f1}
+.badge.conf-advocacy,.badge.conf-industry{color:#333;border:1px dashed #333}
+.badge.conf-judgement{color:#333;border:1px dotted #555;font-style:italic}
+.badge-legend{font-size:13px;margin:14px 0 0;color:#fff}
+.badge-legend .badge.conf{margin:2px 4px 2px 0}
+.hero .jump a{min-height:44px;display:inline-flex;align-items:center}

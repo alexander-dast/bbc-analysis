@@ -7,6 +7,7 @@
 <meta name="description" content="An interactive look at what BBC funding pays for across UK media, and what changes if it is switched off.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <header class="topbar">
@@ -34,19 +35,20 @@
 <main>
 <div class="hero band-red"><div class="wrap">
   <div class="kicker"><span class="on-only">UK media today</span><span class="off-only">UK media with BBC funding cut</span></div>
-  <h1>What happens if you switch off the BBC?</h1>
-  <p class="lede">The licence fee pays for far more than BBC One. It trains crews, funds local reporters, backs new production companies and keeps a share of UK drama British-made. Flip the switch to see what goes with it.</p>
+  <h1>Fix the BBC. Don't switch off what you'd miss by breakfast.</h1>
+  <p class="lede">For about 49p a day, the BBC is the weather you check, the children's TV with no adverts, the radio that stays on when the power goes, and the news most of the country still turns to when something big happens. It has made serious mistakes, its funding is unfair to some households and its trust is slipping, so it needs real reform: fairer funding, tougher standards, and part of the money opened up to independent local journalism and creative media. Reform it and trim what others already do well, but don't switch off the things nobody else would replace.</p>
   <div class="hero-row">
     <button class="switch big" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
       <span class="label">BBC funding<span class="switch-state">ON</span></span>
     </button>
     <p class="state-line" aria-live="polite">
-      <span class="on-only"><b>Funding on.</b> 23.3 million households pay £180 a year, which raised £3.88bn in 2025/26.</span>
-      <span class="off-only"><b>Funding off.</b> No licence fee, and no £3.88bn. Figures marked <span class="badge est">estimate</span> come from modelling, not counts.</span>
+      <span class="on-only"><b>Funding on.</b> About 49p a day per household. 81% of adults use it every week. <span class="badge conf conf-bbc">BBC's own figure</span></span>
+      <span class="off-only"><b>Funding off.</b> You keep 49p a day. Here's what goes with it.</span>
     </p>
   </div>
-  <nav class="jump" aria-label="On this page"><a href="#context">Where things stand</a><a href="#landscape">What the money pays for</a><a href="#spend">Where the money goes</a><a href="#fee">The licence fee</a><a href="#journalism">Journalism</a><a href="#viewing">Viewing</a><a href="#pay">Presenter pay</a><a href="#europe">Europe</a><a href="#honest">Failures</a><a href="#future">Funding futures</a><a href="tv.html" data-keep-state>TV top 10s</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#day">A day with the BBC</a><a href="#dark">What goes dark</a><a href="#miss">What people miss</a><a href="#honest">What needs fixing</a><a href="#debate">Who wants what</a><a href="#precedents">Other countries</a><a href="#future">Funding futures</a><a href="#explore">Explore</a></nav>
+  <p class="badge-legend" id="badge-legend"></p>
 </div></div>
 
 <section id="context" class="band-black"><div class="wrap">
@@ -283,5 +285,7 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/landscape.js"></script>
+<script src="assets/badges.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>
