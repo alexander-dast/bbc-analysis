@@ -33,7 +33,7 @@ window.ENSEMBLES = [
   {
     id: "bbcso", name: "BBC Symphony Orchestra", kind: "bbc", city: "London", nation: "England", since: 1930,
     size: "Full symphony orchestra", plus: "With the amateur BBC Symphony Chorus",
-    does: "The main orchestra of the Proms, with about a dozen concerts a season including the First and Last Nights. Known for championing new music. Moving from Maida Vale to new BBC studios at East Bank in Stratford.",
+    does: "The main orchestra of the Proms, with about a dozen concerts a season including the First and Last Nights. It plays a lot of new music. Moving from Maida Vale to new BBC studios at East Bank in Stratford.",
     without: "London has four other big orchestras, so the city would still hear symphonies. What goes is the Proms' house band and the steady supply of premieres that nobody else pays to rehearse.",
     src: [["Wikipedia: BBC Symphony Orchestra", "https://en.wikipedia.org/wiki/BBC_Symphony_Orchestra"], "eastbank"]
   },

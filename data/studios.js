@@ -271,7 +271,7 @@ window.STUDIOS = [
     ],
     owner: "BBC Studios", ownerGroup: "bbcs",
     ownerNote: "BBC Studios bought all of it in 2021.",
-    without: "Not a BBC-made success: it grew on E4 and Netflix. But the BBC now owns it, so Baby Reindeer's profits help fund the BBC. It works in both directions.",
+    without: "Not a BBC-made success: it grew on E4 and Netflix. But the BBC now owns it, so Baby Reindeer's profits help fund the BBC.",
     src: [["Wikipedia: Clerkenwell Films", "https://en.wikipedia.org/wiki/Clerkenwell_Films"], ["Wikipedia: BBC Studios", "https://en.wikipedia.org/wiki/BBC_Studios"]]
   },
   {
