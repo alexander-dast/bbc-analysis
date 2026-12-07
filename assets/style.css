@@ -425,3 +425,12 @@ section,[id]{scroll-margin-top:120px}
 .cd-btn[hidden]{display:none}
 .cd-btn:focus-visible{outline:3px solid #000;outline-offset:2px}
 @media (max-width:600px){.cd-actions .cd-btn{flex:1 1 100%}}
+
+/* ---------- TV page: sharing a show, a year or the whole view ---------- */
+.tv-hero .hero-share{position:relative;margin:10px 0 0}
+.tv-hero .hero-share .share-btn{color:#fff;opacity:.9}
+.summary-share{margin-top:12px}
+.summary-share .share-btn{color:#ddd}
+dialog .d-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+dialog .d-share .share-btn{color:#fff}
+dialog .d-share-msg{font-size:13px;font-weight:700;color:#fca5a5}

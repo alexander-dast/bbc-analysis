@@ -2,6 +2,7 @@
   var DATA = window.TOP10 || [];
   var NOTABLE = window.NOTABLE || [];
   var ART = window.ART || {};
+  var ART_ALIAS = window.ART_ALIAS || {};
   var SCREENS = window.SCREENS || {};
   var IPLAYER = window.IPLAYER || {};
   var notableByYear = {};
@@ -25,18 +26,37 @@
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /* Generated poster art in red, black and grey: red for BBC shows, pink-red for shared or BBC-born, greys for the rest. */
   function artKey(r) { return r.title.indexOf("Film:") === 0 ? "" : r.title.replace(/\s*\(.*\)$/, "").split(":")[0].trim(); }
-  function photo(r) { return ART[artKey(r)] || null; }
+  function photo(r) { var k = artKey(r); return ART[k] || ART[ART_ALIAS[k]] || null; }
   /* An openly licensed photo where Wikimedia Commons has one, over the generated pattern. */
   function art(r) {
     var p = photo(r), g = pattern(r);
     return p ? "linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15)),url('" + p.src.replace(/'/g, "%27") + "') center/cover no-repeat," + g : g;
   }
-  function credit(p) {
-    if (!p) return "";
-    return 'Image: <a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.author) + "</a>, " +
-      (p.licence_url ? '<a href="' + esc(p.licence_url) + '" target="_blank" rel="noopener">' + esc(p.licence) + "</a>" : esc(p.licence)) +
-      ", via Wikimedia Commons. It may show a cast member, set or location rather than official artwork.";
+  /* What the photo shows, in words: "Pictured: Tess Daly, presenter" */
+  var ROLE = { cast: "cast member", presenter: "presenter", judge: "judge", performer: "performer" };
+  function pictured(p) {
+    if (!p || !p.who) return "";
+    return p.kind === "location" ? "Pictured: " + p.who : "Pictured: " + p.who + (ROLE[p.kind] ? ", " + ROLE[p.kind] : "");
   }
+  function creditText(p) {
+    return (pictured(p) ? pictured(p) + ". " : "") + "Photo: " + p.author + ", " + p.licence + ", via Wikimedia Commons";
+  }
+  function credit(p, short) {
+    if (!p) return "";
+    return (pictured(p) ? esc(pictured(p)) + ". " : "") +
+      'Photo: <a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.author) + "</a>, " +
+      (p.licence_url ? '<a href="' + esc(p.licence_url) + '" target="_blank" rel="noopener">' + esc(p.licence) + "</a>" : esc(p.licence)) +
+      ", via Wikimedia Commons." + (short ? "" : " Not official programme artwork.");
+  }
+  /* Tiles fetch their photo only when they scroll near the screen */
+  var lazy = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { lazy.unobserve(e.target); e.target.style.background = e.target.getAttribute("data-bg"); } });
+  }, { rootMargin: "300px" }) : null;
+  function artSpan(r) {
+    if (!photo(r) || !lazy) return '<span class="art" style="background:' + art(r) + '"></span>';
+    return '<span class="art" style="background:' + pattern(r) + '" data-bg="' + esc(art(r)) + '"></span>';
+  }
+  function observeArt(root) { if (lazy) root.querySelectorAll(".art[data-bg]").forEach(function (el) { lazy.observe(el); }); }
   function pattern(r) {
     var base = r.title.replace(/\s*\(.*\)$/, "").replace(/^Film: /, "");
     var h = hash(base), ang = (h >>> 3) % 360, x = 15 + (h >>> 5) % 70, y = 10 + (h >>> 7) % 50, size = 30 + (h >>> 11) % 30;
@@ -74,6 +94,8 @@
     document.getElementById("hero-note").textContent = r.note || "";
     document.getElementById("hero-gone").textContent = involved(r) ? INV[r.involvement].off : "";
     document.getElementById("hero-credit").innerHTML = credit(photo(r));
+    var hs = document.getElementById("hero-share");
+    if (hs) hs.innerHTML = window.Share ? Share.button(showId(r), shareTitle(r), "mini") : "";
   }
 
   /* ---------- summary + strip ---------- */
@@ -155,7 +177,7 @@
         t.innerHTML =
           '<span class="rank" aria-hidden="true">' + rankLabel(r, list).replace("=", "") + "</span>" +
           '<button class="poster" type="button" aria-label="' + esc("No. " + rankLabel(r, list) + ", " + r.title + ", " + (CH[r.channel] || r.channel) + (involved(r) ? ", " + INV[r.involvement].label : "")) + '">' +
-          '<span class="art" style="background:' + art(r) + '"></span><span class="shade"></span>' +
+          artSpan(r) + '<span class="shade"></span>' +
           '<span class="ch">' + esc(CH[r.channel] || r.channel) + "</span>" +
           '<span class="t">' + esc(r.title) + "</span>" +
           '<span class="m"><span>' + esc(r.genre) + "</span><span>" + aud(r) + "</span></span>" +
@@ -176,7 +198,7 @@
           t.className = "tile inv bbc notable";
           t.innerHTML = '<span class="rank" aria-hidden="true">' + n.rank + "</span>" +
             '<button class="poster" type="button" aria-label="' + esc("No. " + n.rank + " on iPlayer in " + y + ", " + n.title + ", " + n.streams_m + " million streams") + '">' +
-            '<span class="art" style="background:' + art(r2) + '"></span><span class="shade"></span>' +
+            artSpan(r2) + '<span class="shade"></span>' +
             '<span class="ch">IPLAYER</span><span class="t">' + esc(n.title) + "</span>" +
             '<span class="m"><span>Streams</span><span>' + n.streams_m.toFixed(1) + "m</span></span>" +
             '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span></button>";
@@ -196,7 +218,7 @@
           var isB = n.involvement === "bbc";
           t.className = "tile notable" + (isB ? " inv bbc" : " other");
           t.innerHTML = '<button class="poster" type="button" aria-label="' + esc(n.title + ", " + n.channel + (isB ? ", BBC programme" : ", no BBC involvement")) + '">' +
-            '<span class="art" style="background:' + art(n) + '"></span><span class="shade"></span>' +
+            artSpan(n) + '<span class="shade"></span>' +
             '<span class="ch">' + esc(n.channel.toUpperCase()) + "</span>" +
             '<span class="t">' + esc(n.title) + "</span>" +
             '<span class="m"><span>' + (isB ? "BBC" : "Not BBC") + "</span></span>" +
@@ -207,6 +229,7 @@
         sec.appendChild(nb);
       }
       rows.appendChild(sec);
+      observeArt(sec);
     });
     document.getElementById("empty").hidden = shown > 0;
     renderCounts();
@@ -238,12 +261,116 @@
       ? "<b>" + i.label + "</b>" + esc(i.on) + ".<br><span style='color:#fca5a5'>With BBC funding off: " + esc(i.off.toLowerCase()) + ".</span>"
       : "<b style='color:#aeb2bb'>No BBC involvement</b>This programme would still have been made and shown.";
     document.getElementById("d-note").textContent = r.note || "";
+    current = r;
+    var sb = document.getElementById("d-share");
+    if (sb) { sb.querySelector("[data-d-act=link]").textContent = canShareSheet() ? "Share link" : "Copy link"; document.getElementById("d-share-msg").textContent = ""; }
     if (r.iplayer) document.getElementById("d-inv").innerHTML = "<b>BBC programme on iPlayer</b>Streams count each time an episode is played, so they are not the same as viewers.<br><span style='color:#fca5a5'>With BBC funding off: " + esc(INV.bbc.off.toLowerCase()) + ".</span>";
     else if (r.notable && r.involvement === "none") document.getElementById("d-inv").innerHTML = "<b style='color:#aeb2bb'>No BBC involvement</b>A landmark of UK viewing from another broadcaster or streamer. It would still have been made.";
     else if (r.notable) document.getElementById("d-inv").innerHTML = "<b>BBC programme</b>Made or commissioned for the BBC. Most of these never reached Barb's yearly top 10, which ranks single broadcasts by audience.<br><span style='color:#fca5a5'>With BBC funding off: " + esc(INV.bbc.off.toLowerCase()) + ".</span>";
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   document.getElementById("d-close").addEventListener("click", function () { dlg.close(); });
+
+  /* ---------- sharing: a year, a show, or the whole on/off view ---------- */
+  var current = null;
+  function slug(t) { return String(t).toLowerCase().replace(/\s*\(.*\)$/, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50); }
+  function showId(r) { return "show-" + r.year + "-" + slug(r.title) + (r.iplayer ? "-iplayer" : ""); }
+  function shareTitle(r) { return r.title + " (" + r.year + ")"; }
+  /* Every show the page can open, by its share id, with the list it was ranked in */
+  var SHOWS = {};
+  function index(r, list) { var id = showId(r); if (!SHOWS[id]) SHOWS[id] = { r: r, list: list }; }
+  Object.keys(SCREENS).forEach(function (y) { SCREENS[y].rows.forEach(function (r) { index(r, SCREENS[y].rows); }); });
+  years.forEach(function (y) { byYear[y].forEach(function (r) { index(r, byYear[y]); }); });
+  Object.keys(IPLAYER).forEach(function (y) {
+    IPLAYER[y].rows.forEach(function (n) { index({ year: +y, title: n.title, channel: "BBC iPlayer", involvement: "bbc", genre: "iPlayer", note: n.note, streams_m: n.streams_m, iplayer: true, rank: n.rank }, null); });
+  });
+  NOTABLE.forEach(function (n) { index(n, null); });
+
+  function canShareSheet() { return !!(navigator.share && window.matchMedia && window.matchMedia("(pointer:coarse)").matches); }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return Promise.reject();
+  }
+  /* The dialog is modal, so the page's share menu can't sit on top of it: it gets its own two buttons */
+  var dShare = document.getElementById("d-share");
+  if (dShare) dShare.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-d-act]"); if (!b || !current || !window.Share) return;
+    var id = showId(current), title = shareTitle(current), msg = document.getElementById("d-share-msg");
+    if (b.getAttribute("data-d-act") === "card") return Share.card(id, title, b);
+    var url = Share.url(id);
+    if (canShareSheet()) { navigator.share({ title: title + " | Switch Off (independent explainer)", url: url }).catch(function () {}); return; }
+    copy(url).then(function () { msg.textContent = "Link copied" + (BBC.isOn() ? "" : " (opens with BBC funding off)"); },
+      function () { window.prompt("Copy this link", url); });
+  });
+
+  /* Image cards (assets/cards.js) read these instead of guessing from the page */
+  function photoSpec(r) {
+    var p = r && photo(r);
+    return p ? { src: p.src, credit: creditText(p) } : null;
+  }
+  function listFor(y) { return state.rank === "screens" && SCREENS[y] ? SCREENS[y].rows : byYear[y]; }
+  function names(list) { return list.map(function (r) { return r.title.replace(/\s*\(.*\)$/, ""); }).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
+  function join(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  var CS = window.CardSpecs = window.CardSpecs || {};
+  years.forEach(function (y) {
+    CS["y" + y] = function (on) {
+      var list = listFor(y), inv = list.filter(involved), rest = list.filter(function (r) { return !involved(r); });
+      var scr = list !== byYear[y];
+      return {
+        kicker: "TV top 10s, " + y,
+        title: on ? "The UK's most-watched TV in " + y : "The UK's most-watched TV in " + y + ", with BBC funding off",
+        figure: (on ? inv.length : rest.length) + " of " + list.length,
+        body: on
+          ? (inv.length ? inv.length + " of the top " + list.length + " involved the BBC: " + join(names(inv).slice(0, 5)) + (names(inv).length > 5 ? " and more" : "") + "." : "None of the top " + list.length + " involved the BBC.")
+          : (rest.length ? "Only " + rest.length + " would be left untouched: " + join(names(rest).slice(0, 5)) + "." : "Every one of them involved the BBC.") + (inv.length ? " The other " + inv.length + " go dark or change." : ""),
+        viz: { type: "ring", value: Math.round((on ? inv.length : rest.length) / list.length * 100) },
+        image: photoSpec(list[0]),
+        source: scr ? SCREENS[y].source_name : "Barb, most-watched programmes of " + y
+      };
+    };
+  });
+  function showSpec(id) {
+    return function (on) {
+      var hit = SHOWS[id]; if (!hit) return { title: "Rewind" };
+      var r = hit.r, i = INV[r.involvement];
+      var where = r.iplayer ? "No. " + r.rank + " on BBC iPlayer in " + r.year : r.notable ? "Landmark show of " + r.year : (r.m ? "No. " + r.rank + " across all screens in " : "No. " + rankLabel(r, hit.list) + " in ") + r.year;
+      var body = r.iplayer ? "Streamed " + r.streams_m.toFixed(1) + " million times, all episodes." : involved(r) ? i.on + "." : "No BBC involvement: it would still have been made and shown.";
+      if (involved(r)) body += on ? "" : " With BBC funding off: " + i.off.toLowerCase() + ".";
+      if (r.note && !r.iplayer) body += " " + r.note + ".";
+      return {
+        kicker: where,
+        title: r.title,
+        figure: r.iplayer ? r.streams_m.toFixed(1) + "m streams" : aud(r) ? aud(r) + " viewers" : "",
+        body: body.replace(/\.\./g, "."),
+        image: photoSpec(r),
+        source: r.iplayer ? (IPLAYER[r.year] || {}).source_name || "BBC iPlayer" : r.notable ? "Picked by this site" : r.m && SCREENS[r.year] ? SCREENS[r.year].source_name : "Barb"
+      };
+    };
+  }
+  Object.keys(SHOWS).forEach(function (id) { CS[id] = showSpec(id); });
+  CS.summary = function (on) {
+    var n = DATA.filter(involved).length;
+    return {
+      kicker: "TV top 10s, 1981 to 2025",
+      title: on ? "of the UK's yearly top-10 TV places had BBC involvement" : "of the UK's yearly top-10 TV places go dark or change with BBC funding off",
+      figure: n + " of " + DATA.length,
+      body: "Every year's ten most-watched programmes since 1981, from Barb. " + (on ? "Made, commissioned, bought or shown by the BBC." : "Switch the BBC off and these go, move channel or lose their audience."),
+      viz: { type: "ring", value: Math.round(n / DATA.length * 100) },
+      image: photoSpec(DATA[0]),
+      source: "Barb, most-viewed programmes by year"
+    };
+  };
+
+  /* A shared link to a show (tv.html#show-2025-the-traitors) opens it */
+  function openShared() {
+    var id = decodeURIComponent(location.hash.slice(1)), hit = SHOWS[id];
+    if (!hit) return;
+    if (state.decade !== "all") { state.decade = "all"; renderDecades(); renderRows(); }
+    var row = document.getElementById("y" + hit.r.year);
+    if (row) row.scrollIntoView({ block: "start" });
+    open(hit.r, hit.list);
+  }
+  window.addEventListener("hashchange", openShared);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
   /* ---------- wiring ---------- */
@@ -268,11 +395,14 @@
   var cl = document.getElementById("credits");
   if (cl) {
     var keys = Object.keys(ART).sort();
-    cl.innerHTML = keys.length ? keys.map(function (k) { return "<li><b>" + esc(k) + ":</b> " + credit(ART[k]).replace(/ It may show.*$/, "") + "</li>"; }).join("") : "<li>No photos yet.</li>";
+    cl.innerHTML = keys.length ? keys.map(function (k) { return "<li><b>" + esc(k) + ":</b> " + credit(ART[k], true) + "</li>"; }).join("") : "<li>No photos yet.</li>";
   }
 
   setHero(SCREENS[years[0]] ? SCREENS[years[0]].rows[0] : byYear[years[0]][0]);
   renderSummary();
   renderDecades();
   renderRows();
+  var ss = document.getElementById("summary-share");
+  if (ss && window.Share) ss.innerHTML = Share.button("summary", "Rewind: the BBC in 45 years of top 10s", "mini");
+  if (/^#show-/.test(location.hash)) setTimeout(openShared, 0);
 })();
