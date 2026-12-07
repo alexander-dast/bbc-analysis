@@ -4,6 +4,15 @@
   var M = window.MARKETS || [], SRC = window.COMP_SRC || {}, C = window.CROWD || [],
       L = window.LOCALSHARE || [], ST = window.STUDIES || [];
   var NS = "http://www.w3.org/2000/svg";
+  /* image cards (assets/cards.js) */
+  window.CardSpecs = window.CardSpecs || {};
+  M.forEach(function (m) {
+    window.CardSpecs["mk-" + m.id] = function (on) {
+      return { kicker: "Does the BBC squeeze its rivals?", title: m.name, figure: m.stat.v,
+        body: m.stat.l + (on ? "" : ". Without the BBC: " + m.without),
+        criticism: "", source: [m.stat.s, m.withoutS].filter(function (k, i, a) { return SRC[k] && a.indexOf(k) === i; }).map(function (k) { return SRC[k][0]; }).join("; ") + ". Our reading: " + m.verdict };
+    };
+  });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function $(id) { return document.getElementById(id); }

@@ -49,6 +49,11 @@ Filters and selections stay in the URL, so a shared link opens the same view:
 - `studios.html?dep=core&owner=…`, `competition.html?studies=out`, `locations.html?show=bbc`
 - `index.html?hours=20` sets the "What does it cost you per hour?" slider.
 
+### Image cards for Instagram and other apps
+The Share button opens a small menu: **Copy link** (or **Share link** on phones) and **Image card**. The image card is drawn in the browser by `assets/cards.js` (loaded only when someone asks for one) in three sizes: square post 1080 × 1080, portrait post 1080 × 1350 and story 1080 × 1920. It follows the BBC switch: red when funding is on, black when it is off. Every card carries the "Not an official BBC website" label, its source and the site's address once the site is hosted. The dialog can download the PNG, share it straight to apps on phones that support sharing files, and copy a caption with the link, because Instagram doesn't make links in posts clickable.
+
+What goes on a card is read from the page (section heading and intro, or an item's heading, figure and first paragraph). Pages can register better content in `window.CardSpecs[id]`: the landing page does for the "What goes dark" tiles (figure, what is lost, who loses first, fair criticism, sources), `studios.js` for each studio and `competition.js` for each market.
+
 Social previews are per page: link previews can't show a single section, because crawlers ignore the part after `#`.
 
 ## How the switch works

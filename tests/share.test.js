@@ -35,6 +35,7 @@ test("every page's sections get a share button; tapping one copies a link with t
   const page = await ctx.newPage();
   await page.goto(srv.base + "/money.html?bbc=off", { waitUntil: "load" });
   await page.click('#receipt .share-btn');
+  await page.click('.share-menu [data-act="link"]');
   const url = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(url, /money\.html\?bbc=off#receipt$/);
   assert.ok(await page.locator(".share-toast.show").isVisible());
@@ -75,4 +76,44 @@ test("cost-per-hour slider updates and handles zero", async () => {
   await page.locator("#calc-hours").fill("0");
   assert.match(await page.locator("#calc-out").textContent(), /nothing you use/);
   await page.close();
+});
+
+test("image cards: the share menu makes a card in three sizes that follows the switch", async () => {
+  const page = await openPage(browser, srv.base, "index.html", { bbc: "off", width: 390 });
+  const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.click("#dark-grid details:nth-child(1) summary");
+  await page.click("#dark-grid details:nth-child(1) .share-btn");
+  await page.click('.share-menu [data-act="card"]');
+  await page.waitForSelector(".card-dlg[open]");
+  const sizes = {};
+  for (const k of ["square", "portrait", "story"]) {
+    await page.click(`.card-dlg [data-size="${k}"]`);
+    sizes[k] = await page.$eval(".card-dlg canvas", (c) => c.width + "x" + c.height);
+  }
+  assert.deepEqual(sizes, { square: "1080x1080", portrait: "1080x1350", story: "1080x1920" });
+  await page.waitForFunction(() => /^blob:/.test(document.querySelector('.card-dlg [data-act="download"]').href));
+  assert.match(await page.$eval(".card-dlg img", (i) => i.alt), /BBC funding off/);
+  assert.match(await page.$eval('.card-dlg [data-act="download"]', (a) => a.getAttribute("download")), /^switch-off-.*-story\.png$/);
+  /* the footer band is drawn: bottom-left pixel is black */
+  const px = await page.$eval(".card-dlg canvas", (c) => Array.from(c.getContext("2d").getImageData(10, c.height - 10, 1, 1).data));
+  assert.deepEqual(px.slice(0, 3), [0, 0, 0]);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.$eval(".card-dlg", (d) => d.open), false);
+  assert.deepEqual(errs, []);
+  await page.close();
+});
+
+test("image cards work for a section on every page", async () => {
+  for (const p of PAGES) {
+    const page = await openPage(browser, srv.base, p);
+    const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+    const btn = page.locator("main .sec-head .share-btn").first();
+    if (!(await btn.count())) { await page.close(); continue; }
+    await btn.click();
+    await page.click('.share-menu [data-act="card"]');
+    await page.waitForSelector(".card-dlg[open]");
+    assert.ok((await page.$eval(".card-dlg img", (i) => i.alt)).length > 20, p);
+    assert.deepEqual(errs, [], p);
+    await page.close();
+  }
 });
