@@ -346,3 +346,5 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 @media (max-width:900px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto}}
 @media (max-width:480px){.nav a{flex:1 0 auto;padding:0 10px}}
 .topbar .switch{flex:0 0 auto}.topbar .switch .label{white-space:nowrap}
+/* six-page menu: let it scroll sideways on small phones */
+@media (max-width:480px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;padding:0 10px}}
