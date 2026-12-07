@@ -30,7 +30,7 @@
     var D = window.DOMAINS;
     grid.innerHTML = D.map(function (d) {
       return '<details class="dtile repl-' + d.replacement + '" data-id="' + d.id + '">' +
-        '<summary><h3>' + Home.esc(d.title) + '</h3><span class="fig">' + Home.esc(d.figure_on) + '</span></summary>' +
+        '<summary><h3>' + Home.esc(d.title) + '</h3><span class="fig">' + Home.esc(d.figure_on) + '</span><span class="repl-short">' + REPL[d.replacement] + '</span></summary>' +
         '<div class="body">' +
           '<p class="on-text">' + Home.esc(d.label_on) + " " + Badge.html(d.confidence) + "</p>" +
           '<p class="off-line"><b>Without it:</b> ' + Home.esc(d.off_line) + ' <span class="who">Who loses first: ' + Home.esc(d.who_loses_first) + "</span></p>" +
@@ -78,6 +78,7 @@
           '<p class="fig-line">' + Home.esc(t.figure) + " " + Badge.html(t.confidence) + "</p>" +
           '<p class="repl">' + REPL[t.replacement] + "</p>" +
           '<p class="off-text">' + Home.esc(t.off_text) + " " + Badge.html("judgement") + "</p>" +
+          '<p class="criticism"><b>Fair criticism:</b> ' + Home.esc(t.criticism) + "</p>" +
           '<p class="src">Source: ' + Home.srcLinks(t.sources) + "</p></div></li>";
       }).join("");
       built = true;

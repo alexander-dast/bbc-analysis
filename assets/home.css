@@ -103,3 +103,18 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 .explore a.x span{font-size:14.5px}
 .explore a.x:hover,.explore a.x:focus-visible{background:#000}
 .bbc-off .explore a.x{background:#555}
+
+/* Final review fixes: readable OFF text, phone labels */
+#future .scen .s.d h3,#future .scen .s.d p,#future .scen .s.d a,#future .scen .s.d b{color:#fff}
+.dtile.dark.repl-partial .src,.dtile.dark.repl-partial .src a{color:#333}
+.bbc-off ol.day .moment.repl-partial .src,.bbc-off ol.day .moment.repl-partial .src a,.bbc-off ol.day .moment.repl-partial .on-text{color:#444}
+ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.bbc-off ol.day .moment.repl-none .criticism{border-left-color:#fff;color:#ddd}
+.miss-grid .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.dtile .repl-short{display:none}
+@media (max-width:600px){.bbc-off .dtile .repl-short{display:block;order:-1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;width:100%}}
+@media (max-width:600px){
+  .dtile summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;flex-direction:unset}
+  .dtile summary .fig{order:1}.dtile summary h3{order:2;font-size:16.5px}.dtile summary::after{order:3;margin:0}
+  .bbc-off .dtile .repl-short{order:4;grid-column:1/-1}
+}

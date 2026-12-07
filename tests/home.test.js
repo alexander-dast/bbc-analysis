@@ -61,8 +61,9 @@ test("dark summary is computed from data", async () => {
   const r = await page.evaluate(() => ({ n: DOMAINS.filter((d) => d.replacement === "none").length,
     t: document.getElementById("dark-summary").textContent.trim(),
     live: document.getElementById("dark-summary").getAttribute("aria-live") }));
+  r.live = r.live || "none";
   assert.equal(r.t, `${r.n} of 13 areas have no commercial replacement`);
-  assert.equal(r.live, "polite");
+  assert.equal(r.live, "none");
   await page.close();
 });
 
@@ -113,7 +114,7 @@ test("day tally is computed and announced", async () => {
     el: document.getElementById("day-tally") }));
   const t = await page.$eval("#day-tally", (e) => ({ text: e.textContent.trim(), live: e.getAttribute("aria-live"), shown: e.offsetParent !== null }));
   assert.equal(t.text, `${r.n} of 10 moments have no free, ad-free replacement`);
-  assert.equal(t.live, "polite");
+  assert.equal(t.live, null);
   assert.ok(t.shown);
   await page.close();
 });
@@ -228,5 +229,64 @@ test("section order", async () => {
   const page = await open({});
   const ids = await page.$$eval("main > section[id]", (s) => s.map((e) => e.id));
   assert.deepEqual(ids, ["day", "dark", "miss", "honest", "debate", "context", "precedents", "future", "explore"]);
+  await page.close();
+});
+
+
+/* ---------- Final review fixes ---------- */
+function contrastIn(page, sel) {
+  return page.$$eval(sel, (els) => els.map((el) => {
+    const rgb = (c) => c.match(/[\d.]+/g).slice(0, 4).map(Number);
+    const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    let bg = null, e = el;
+    while (e) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] > 0) { bg = c; break; } e = e.parentElement; }
+    const fg = rgb(getComputedStyle(el).color);
+    const [a, b] = [lum(fg), lum(bg || [255, 255, 255])].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  }));
+}
+
+test("scenario D text is readable when OFF", async () => {
+  const page = await open({ bbc: "off" });
+  for (const c of await contrastIn(page, "#future .scen .s.d p, #future .scen .s.d a")) assert.ok(c >= 4.5, `contrast ${c.toFixed(2)}`);
+  await page.close();
+});
+
+test("OFF source text in grey tiles and day rows meets AA", async () => {
+  const page = await open({ bbc: "off" });
+  await page.waitForTimeout(800);
+  const cs = await contrastIn(page, "#dark-grid .dtile.repl-partial .src, #dark-grid .dtile.repl-partial .src a, ol.day .moment.repl-partial .src, ol.day .moment.repl-partial .src a, ol.day .moment.repl-partial .on-text");
+  assert.ok(cs.length > 0);
+  for (const c of cs) assert.ok(c >= 4.5, `contrast ${c.toFixed(2)}`);
+  await page.close();
+});
+
+test("at 390px OFF, closed tiles show the replacement label in the summary", async () => {
+  const page = await open({ width: 390, bbc: "off" });
+  const ls = await page.$$eval("#dark-grid details.dtile summary .repl-short", (s) => s.map((e) => e.offsetParent !== null ? e.textContent.trim() : ""));
+  assert.equal(ls.length, 13);
+  for (const l of ls) assert.match(l, /^(No replacement|Partial replacement|Replacement exists)$/);
+  await page.close();
+});
+
+test("only the hero state line is a live region", async () => {
+  const page = await open({});
+  assert.deepEqual(await page.$$eval("[aria-live]", (e) => e.map((x) => x.className)), ["state-line"]);
+  await page.close();
+});
+
+test("headline figures in #honest and #context carry badges", async () => {
+  const page = await open({});
+  const r = await page.evaluate(() => [...document.querySelectorAll("#honest .honest .item, #context .ctx .c")].map((e) => !!e.querySelector(".badge.conf")));
+  assert.equal(r.length, 8);
+  assert.ok(r.every(Boolean));
+  await page.close();
+});
+
+test("every day moment and every #miss block has a fair criticism", async () => {
+  const page = await open({});
+  const r = await page.$$eval("ol.day .moment, #miss .m", (e) => e.map((x) => ((x.querySelector(".criticism") || {}).textContent || "").length));
+  assert.equal(r.length, 13);
+  for (const n of r) assert.ok(n > 20);
   await page.close();
 });

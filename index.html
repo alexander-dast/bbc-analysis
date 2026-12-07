@@ -57,7 +57,7 @@
 <section id="day" class="band-grey"><div class="wrap">
   <h2>A day with the BBC</h2>
   <p class="sub">Ten everyday moments, from the morning forecast to the World Service abroad. <span class="off-only">With the funding off, each moment shows what would replace it, if anything.</span></p>
-  <p class="day-tally off-only" id="day-tally" aria-live="polite"></p>
+  <p class="day-tally off-only" id="day-tally"></p>
   <ol class="day"></ol>
   <p class="day-cost">Cost of today: about 49p. <span class="note">£180 a year divided by 365 days.</span></p>
 </div></section>
@@ -65,7 +65,7 @@
 <section id="dark"><div class="wrap">
   <h2>What goes dark</h2>
   <p class="sub">Thirteen parts of national life where the BBC is the main funder. Each tile gives today's figure and where it comes from, and a fair criticism. Switch the BBC off to see what goes and who notices first.</p>
-  <p class="dark-summary off-only" id="dark-summary" aria-live="polite"></p>
+  <p class="dark-summary off-only" id="dark-summary"></p>
   <div class="dark-grid" id="dark-grid"></div>
   <p class="note">Whether something has a replacement is our judgement, based on the sources on each tile. "Partial" means a commercial or other service covers some of it, usually with adverts or a subscription.</p>
 </div></section>
@@ -74,9 +74,9 @@
   <h2>What people miss</h2>
   <p class="sub">Most people don't notice the BBC until it isn't there. The evidence on what they miss is about everyday things, not big ideas.</p>
   <div class="miss-grid">
-    <div class="m missed"><b class="big">About 70%</b><p>of households who wanted to pay less or nothing changed their minds after nine days without the BBC. The things they missed most were the weather, CBeebies, recipes, local radio and having no adverts.</p><p>This was a BBC-commissioned study, so treat it with care. <span class="badge conf conf-bbc">BBC's own figure</span></p><p class="note src-list">Source: <a href="https://www.niemanlab.org/2022/05/the-bbc-commissions-a-study-to-show-what-life-without-the-bbc-would-be-like/" target="_blank" rel="noopener">Nieman Lab</a></p></div>
-    <div class="m"><b class="big">About 10p</b><p>an hour. The average adult uses the BBC for more than two hours a day, so the licence fee works out at roughly 10p for each hour of use. <span class="badge conf conf-counted">Independent</span></p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise, Political Quarterly (2024)</a></p></div>
-    <div class="m"><b class="big">14%</b><p>of licence fee income goes on collection and lost evasion. Advertising carries hidden overheads of 20 to 25%, and subscription 20% or more, which would also need a price rise of at least 50%. <span class="badge conf conf-counted">Independent</span></p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise (2024)</a></p></div>
+    <div class="m missed"><b class="big">About 70%</b><p>of households who wanted to pay less or nothing changed their minds after nine days without the BBC. The things they missed most were the weather, CBeebies, recipes, local radio and having no adverts.</p><p class="criticism"><b>Fair criticism:</b> This was a BBC-commissioned study, so treat it with care. <span class="badge conf conf-bbc">BBC's own figure</span></p><p class="note src-list">Source: <a href="https://www.niemanlab.org/2022/05/the-bbc-commissions-a-study-to-show-what-life-without-the-bbc-would-be-like/" target="_blank" rel="noopener">Nieman Lab</a></p></div>
+    <div class="m"><b class="big">About 10p</b><p>an hour. The average adult uses the BBC for more than two hours a day, so the licence fee works out at roughly 10p for each hour of use. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> Heavy users get the best deal. Some households use the BBC little or not at all, and they would rightly pay less, which is why reform matters.</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise, Political Quarterly (2024)</a></p></div>
+    <div class="m"><b class="big">14%</b><p>of licence fee income goes on collection and lost evasion. Advertising carries hidden overheads of 20 to 25%, and subscription 20% or more, which would also need a price rise of at least 50%. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> The fee is cheap to collect partly because not paying is a criminal offence, which a former Culture Secretary called "morally reprehensible".</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise (2024)</a>; <a href="https://sg.news.yahoo.com/almost-two-thirds-britons-want-153348402.html" target="_blank" rel="noopener">Yahoo/PA</a></p></div>
   </div>
 </div></section>
 
@@ -92,10 +92,10 @@
   <p class="sub">Keeping the BBC doesn't mean keeping it as it is. These are the real problems, the evidence for each, and a fix someone has put forward.</p>
   <p class="either">These problems exist either way. This section looks the same whether the switch is on or off.</p>
   <div class="honest">
-    <div class="item"><b>−26%</b><p>real-terms fall in licence fee income since 2016/17. The BBC is finishing a £700m savings programme and needs at least £500m more a year by March 2029.</p></div>
-    <div class="item"><b>73% → 61%</b><p>of 16 to 34 year olds who trust BBC TV news, 2018 to 2026. Older viewers' trust has held at about 70%.</p></div>
-    <div class="item"><b>−540,000</b><p>licences in a single year. 3.7m households now say they don't need one.</p></div>
-    <div class="item"><b>90% → 81%</b><p>of adults using the BBC each week, 2021/22 to 2025/26. Among 16 to 34s it fell from 81% to 63%.</p></div>
+    <div class="item"><b>−26%</b><p>real-terms fall in licence fee income since 2016/17. The BBC is finishing a £700m savings programme and needs at least £500m more a year by March 2029. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>73% → 61%</b><p>of 16 to 34 year olds who trust BBC TV news, 2018 to 2026. Older viewers' trust has held at about 70%. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>−540,000</b><p>licences in a single year. 3.7m households now say they don't need one. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>90% → 81%</b><p>of adults using the BBC each week, 2021/22 to 2025/26. Among 16 to 34s it fell from 81% to 63%. <span class="badge conf conf-bbc">BBC's own figure</span></p></div>
   </div>
   <p class="note src-list">Sources: <a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO (Nov 2026)</a>; <a href="https://www.ofcom.org.uk/siteassets/resources/documents/tv-radio-and-on-demand/bbc/bbc-annual-report/2026/trust-in-bbc-news-report.pdf" target="_blank" rel="noopener">Ofcom, Trust in BBC News (Nov 2026)</a>; <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru</a>.</p>
   <p class="sub" style="margin-top:14px">The licence fee is worth 26% less in real terms than in 2016/17: see the full charts on <a href="money.html#fee" data-keep-state>The money</a>. The BBC is the only UK broadcaster that publishes what it pays its best-paid presenters: see <a href="money.html#pay" data-keep-state>presenter pay</a>.</p>
@@ -127,10 +127,10 @@
   <h2>Where things stand</h2>
   <p class="sub">Checked 7 December 2026. The BBC's Royal Charter runs out at the end of 2027, and the government is deciding how to pay for it from 2028. These are reports and proposals, not decisions.</p>
   <div class="ctx">
-    <div class="c"><div class="d">31 Dec 2027</div><b>The Charter ends</b><p>The Charter sets what the BBC must do and how it's funded. The next one starts on 1 January 2028.</p></div>
-    <div class="c"><div class="d">Expected</div><b>White Paper not yet published</b><p>A White Paper on governance, regulation and funding from 2028 is expected. It had not been published on 7 December 2026.</p></div>
-    <div class="c"><div class="d">Dec 2026</div><b>Streaming fee backlash</b><p>Ministers reportedly plan to charge the fee to homes that subscribe to Netflix and similar services. 65 to 70% of the public oppose that in YouGov polling, and the US government has objected. Prime Minister Andy Burnham has hinted the fee could be cut, and a household levy is reportedly being reconsidered.</p></div>
-    <div class="c"><div class="d">2025/26</div><b>Fewer payers</b><p>Licences fell by more than 500,000 in a year, to 23.3m. Director-General Matt Brittin says no programme or channel can be guaranteed to exist forever.</p></div>
+    <div class="c"><div class="d">31 Dec 2027</div><b>The Charter ends</b><p>The Charter sets what the BBC must do and how it's funded. The next one starts on 1 January 2028. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">Expected</div><b>White Paper not yet published</b><p>A White Paper on governance, regulation and funding from 2028 is expected. It had not been published on 7 December 2026. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">Dec 2026</div><b>Streaming fee backlash</b><p>Ministers reportedly plan to charge the fee to homes that subscribe to Netflix and similar services. 65 to 70% of the public oppose that in YouGov polling, and the US government has objected. Prime Minister Andy Burnham has hinted the fee could be cut, and a household levy is reportedly being reconsidered. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">2025/26</div><b>Fewer payers</b><p>Licences fell by more than 500,000 in a year, to 23.3m. Director-General Matt Brittin says no programme or channel can be guaranteed to exist forever. <span class="badge conf conf-counted">Independent</span></p></div>
   </div>
   <p class="note src-list">Sources: <a href="https://www.gov.uk/government/collections/bbc-charter-review-2025-to-2027" target="_blank" rel="noopener">GOV.UK Charter Review</a>; <a href="https://www.broadbandtvnews.com/2026/11/30/netflix-viewers-could-face-bbc-licence-fee-under-charter-review-plans/" target="_blank" rel="noopener">Broadband TV News, 30 Nov 2026</a>; <a href="https://yougov.com/en-gb/daily-results/20261016-7f880-3" target="_blank" rel="noopener">YouGov</a>; <a href="https://www.itv.com/news/2026-12-03/burnham-hints-bbc-licence-fee-may-be-reduced-after-streaming-extension-backlash" target="_blank" rel="noopener">ITV News, 3 Dec 2026</a>; <a href="https://www.itv.com/news/2026-12-04/trump-administration-concerned-streamers-could-be-charged-bbc-licence-fee" target="_blank" rel="noopener">ITV News, 4 Dec 2026</a>; <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru on licence numbers</a>; <a href="https://www.expressandstar.com/uk-news/matt-brittin-bbc-cannot-guarantee-any-programme-or-channel-will-exist-forever-9179298" target="_blank" rel="noopener">PA via Express &amp; Star</a>.</p>
 </div></section>
