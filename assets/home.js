@@ -19,3 +19,45 @@
     BBC.onChange(Home.render);
   });
 })();
+
+/* ---------- What goes dark ---------- */
+(function () {
+  var REPL = { none: "No replacement", partial: "Partial replacement", yes: "Replacement exists" };
+  var built = false, timers = [];
+  var narrow = window.matchMedia("(max-width:600px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function build(grid) {
+    var D = window.DOMAINS;
+    grid.innerHTML = D.map(function (d) {
+      return '<details class="dtile repl-' + d.replacement + '" data-id="' + d.id + '">' +
+        '<summary><h3>' + Home.esc(d.title) + '</h3><span class="fig">' + Home.esc(d.figure_on) + '</span></summary>' +
+        '<div class="body">' +
+          '<p class="on-text">' + Home.esc(d.label_on) + " " + Badge.html(d.confidence) + "</p>" +
+          '<p class="off-line"><b>Without it:</b> ' + Home.esc(d.off_line) + ' <span class="who">Who loses first: ' + Home.esc(d.who_loses_first) + "</span></p>" +
+          '<p class="repl">' + REPL[d.replacement] + " " + Badge.html("judgement") + "</p>" +
+          '<p class="criticism"><b>Fair criticism:</b> ' + Home.esc(d.criticism) + "</p>" +
+          '<p class="src">Sources: ' + Home.srcLinks(d.sources) + ' · <a href="' + d.page + '" data-keep-state>Read more</a></p>' +
+        "</div></details>";
+    }).join("");
+    setOpen();
+    narrow.addEventListener("change", setOpen);
+    built = true;
+  }
+  function setOpen() {
+    document.querySelectorAll("#dark-grid details.dtile").forEach(function (t) { t.open = !narrow.matches; });
+  }
+  Home.renderDark = function (on) {
+    var grid = document.getElementById("dark-grid");
+    if (!grid || !window.DOMAINS) return;
+    if (!built) build(grid);
+    var tiles = grid.querySelectorAll(".dtile");
+    timers.forEach(clearTimeout); timers = [];
+    tiles.forEach(function (t, i) {
+      if (on || still.matches) t.classList.toggle("dark", !on);
+      else timers.push(setTimeout(function () { t.classList.add("dark"); }, i * 40));
+    });
+    var n = DOMAINS.filter(function (d) { return d.replacement === "none"; }).length;
+    var sum = document.getElementById("dark-summary");
+    if (sum) sum.textContent = n + " of " + DOMAINS.length + " areas have no commercial replacement";
+  };
+})();

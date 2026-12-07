@@ -44,3 +44,54 @@ test("Badge.html renders labels and rejects unknown kinds", async () => {
     industry: "Industry-funded", judgement: "Our judgement", threw: true });
   await page.close();
 });
+
+/* ---------- Task 4: What goes dark ---------- */
+test("13 tiles, each with h3 title, badge, criticism and source link", async () => {
+  const page = await open({});
+  const tiles = await page.$$eval("#dark-grid .dtile", (ts) => ts.map((t) => ({
+    h3: !!t.querySelector("summary h3"), badge: !!t.querySelector(".badge.conf"),
+    crit: (t.querySelector(".criticism") || {}).textContent || "", src: t.querySelectorAll(".src a").length })));
+  assert.equal(tiles.length, 13);
+  for (const t of tiles) { assert.ok(t.h3 && t.badge && t.crit.length > 10 && t.src > 0, JSON.stringify(t)); }
+  await page.close();
+});
+
+test("dark summary is computed from data", async () => {
+  const page = await open({ bbc: "off" });
+  const r = await page.evaluate(() => ({ n: DOMAINS.filter((d) => d.replacement === "none").length,
+    t: document.getElementById("dark-summary").textContent.trim(),
+    live: document.getElementById("dark-summary").getAttribute("aria-live") }));
+  assert.equal(r.t, `${r.n} of 13 areas have no commercial replacement`);
+  assert.equal(r.live, "polite");
+  await page.close();
+});
+
+test("OFF shows off_line and a text replacement label; ON hides them", async () => {
+  const page = await open({ bbc: "on" });
+  const vis = () => page.$$eval("#dark-grid .dtile", (ts) => ts.map((t) => ({
+    off: t.querySelector(".off-line").offsetParent !== null,
+    label: t.querySelector(".repl").offsetParent !== null ? t.querySelector(".repl").textContent : null })));
+  const before = await vis();
+  assert.equal(before.length, 13);
+  for (const t of before) assert.equal(t.off, false);
+  await page.click(".hero [data-bbc-switch]");
+  await page.waitForTimeout(800);
+  for (const t of await vis()) { assert.equal(t.off, true); assert.match(t.label, /^(No replacement|Partial replacement|Replacement exists)/); }
+  await page.close();
+});
+
+test("toggling three times leaves exactly 13 tiles", async () => {
+  const page = await open({});
+  for (let i = 0; i < 3; i++) await page.click(".hero [data-bbc-switch]");
+  assert.equal(await page.$$eval("#dark-grid .dtile", (t) => t.length), 13);
+  await page.close();
+});
+
+test("at 390px tiles are closed <details> that open with Enter", async () => {
+  const page = await open({ width: 390 });
+  assert.equal(await page.$$eval("#dark-grid details.dtile[open]", (t) => t.length), 0);
+  await page.focus("#dark-grid details.dtile summary");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.$eval("#dark-grid details.dtile", (d) => d.open), true);
+  await page.close();
+});

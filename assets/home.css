@@ -7,3 +7,28 @@
 .badge-legend{font-size:13px;margin:14px 0 0;color:#fff}
 .badge-legend .badge.conf{margin:2px 4px 2px 0}
 .hero .jump a{min-height:44px;display:inline-flex;align-items:center}
+
+/* What goes dark */
+.dark-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+.dtile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);transition:background .3s,color .3s}
+.dtile summary{list-style:none;cursor:pointer;padding:14px 16px 6px;display:flex;flex-direction:column-reverse;gap:4px;min-height:44px}
+.dtile summary::-webkit-details-marker{display:none}
+.dtile h3{margin:0;font-size:18px;line-height:1.25}
+.dtile .fig{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--red)}
+.dtile .body{padding:0 16px 14px;font-size:15px}
+.dtile .body p{margin:8px 0}
+.dtile .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.dtile .src{font-size:12.5px;color:var(--ink-3)}
+.dtile .off-line,.dtile .repl{display:none}
+.bbc-off .dtile .off-line,.bbc-off .dtile .repl{display:block}
+.bbc-off .dtile .on-text .badge{opacity:.8}
+.dtile .who{display:block;font-size:13.5px;color:inherit;opacity:.85;margin-top:4px}
+.dtile .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.dtile.dark.repl-none{background:#111;color:#eee;border-top-color:#444}
+.dtile.dark.repl-partial{background:#d6d6d6;color:#111;border-top-color:#777}
+.dtile.dark .fig{color:inherit;opacity:.6}
+.dtile.dark.repl-none a{color:#fff}
+.dtile.dark.repl-none .criticism{border-left-color:#fff;color:#ddd}
+.dtile.dark.repl-none .src{color:#ccc}
+.dark-summary{font-weight:800;font-size:18px;margin-top:18px}
+@media (max-width:600px){.dtile summary{flex-direction:row-reverse;justify-content:space-between;align-items:center}.dtile .fig{font-size:24px}.dtile summary::after{content:"+";font-weight:800;margin-left:8px}.dtile[open] summary::after{content:"−"}}
