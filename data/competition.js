@@ -52,7 +52,7 @@
       stat: { v: "15%", l: "of UK original TV hours in 2025 came from streaming services and pay channels combined", s: "pipeline" },
       stat2: { v: "18%", l: "of all in-home video viewing in 2025 went to the BBC (ITV: 11%)", s: "mn26" },
       inn: [
-        ["BBC commissions unlock streamer money. HBO's Industry was financed after a BBC greenlight.", "pipeline"],
+        ["BBC commissions help bring in streamer money. HBO's Industry was financed after a BBC greenlight.", "pipeline"],
         ["Ofcom found iPlayer was unlikely to affect investment by Netflix or Amazon. The pressure runs the other way.", "iplayer"]
       ],
       out: [
