@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/money.css">
+<link rel="stylesheet" href="assets/local.css">
 </head>
 <body>
 <header class="topbar">
@@ -16,6 +17,7 @@
     <nav class="nav" aria-label="Pages">
       <a href="index.html" data-keep-state>Landscape</a>
       <a href="money.html" aria-current="page" data-keep-state>The money</a>
+      <a href="local.html" data-keep-state>Local news</a>
       <a href="tv.html" data-keep-state>TV top 10s</a>
       <a href="news.html" data-keep-state>Journalism</a>
       <a href="studios.html" data-keep-state>Studios</a>
@@ -46,7 +48,7 @@
       <span class="off-only"><b>Funding off.</b> You keep £15 a month. Each line below shows what happens to the thing it paid for.</span>
     </p>
   </div>
-  <nav class="jump" aria-label="On this page"><a href="#receipt">Your £180</a><a href="#tv">Inside the TV budget</a><a href="#outside">Money that leaves the BBC</a><a href="#pot">What the pot pays for</a><a href="#trend">Then and now</a><a href="#sources">Sources</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#receipt">Your £180</a><a href="#tv">Inside the TV budget</a><a href="#outside">Money that leaves the BBC</a><a href="#pot">What the pot pays for</a><a href="#trend">Then and now</a><a href="#income">Where the money comes from</a><a href="#payers">Who pays</a><a href="#options">Funding options</a><a href="#sources">Sources</a></nav>
 </div></div>
 
 <section id="receipt"><div class="wrap">
@@ -118,6 +120,81 @@
   <p class="note src-list">Sources: <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/342261/bbc_annualreport_201314_overview_bbcataglance.pdf" target="_blank" rel="noopener">BBC Annual Report 2013/14, BBC at a glance</a>; <a href="https://tvlicensing.co.uk/check-if-you-need-one/topics/what-does-your-licence-fee-pay-for-top13" target="_blank" rel="noopener">TV Licensing, what does your licence fee pay for (2020/21 figures)</a>.</p>
 </div></section>
 
+<section id="income"><div class="wrap">
+  <h2>Where the BBC's money comes from</h2>
+  <p class="sub">The licence fee is about two thirds of the BBC's income. Most of the rest is BBC Studios selling and making programmes around the world. Much of that money is spent making those programmes, and only the profit flows back to pay for public services.</p>
+  <div class="twocol">
+    <div class="box">
+      <h3>BBC group income, 2025/26, £m</h3>
+      <p class="cap">Before removing £453m of sales between parts of the BBC, which brings the total to £5,962m.</p>
+      <div class="hbars" id="source-bars"></div>
+    </div>
+    <div class="stat-row stat-col">
+      <div class="st"><b>£263m</b><span>BBC Studios profit before interest, tax and depreciation (EBITDA), up from £225m, on sales of £2,128m</span><a href="https://www.nao.org.uk/wp-content/uploads/2026/12/dcms-bbc-2025-26.pdf" target="_blank" rel="noopener">NAO overview, Dec 2026, p.26</a></div>
+      <div class="st"><b>£1.4bn</b><span>returned from commercial work to the BBC since 2022/23, against a £1.5bn five-year target. Cash dividends since 2016 were about £860m</span><a href="https://assets.publishing.service.gov.uk/media/6940360b5cc812f50aa4221c/E03454201_BBC_Charter_Review_2025_Accessible.pdf" target="_blank" rel="noopener">NAO p.26; green paper p.13</a></div>
+      <div class="st"><b>−26%</b><span>fall in licence fee income after inflation since the Charter began in 2017: about £5.2bn then, in today's prices, against £3.9bn now</span><a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO, BBC savings and reinvestment (Nov 2026)</a></div>
+    </div>
+  </div>
+  <div class="off-msg-bar">Switched off: the licence fee goes, and so does the money that pays for the World Service's licence-fee share and S4C. BBC Studios could carry on as a commercial business or be sold, but its profits would no longer pay for UK programmes.</div>
+  <p class="note src-list">Other public service income includes the Foreign Office's £137m World Service grant. The BBC must also find savings: £602m a year delivered since 2022/23, £700m targeted by March 2027, and a further cut of at least £500m (about 10%) by March 2029, including over 1,100 roles. Sources: <a href="https://www.nao.org.uk/wp-content/uploads/2026/12/dcms-bbc-2025-26.pdf" target="_blank" rel="noopener">NAO, DCMS and the BBC 2025-26 overview (Dec 2026), pp.21–27</a>; <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a>.</p>
+</div></section>
+
+<section id="payers" class="band-black"><div class="wrap">
+  <h2>Who pays, and who doesn't</h2>
+  <p class="sub">Fewer homes buy a licence each year, as more people watch only streaming services, which don't need one unless they also watch live TV or iPlayer. About one home in eight that needs a licence doesn't have one.</p>
+  <div class="twocol">
+    <div class="box">
+      <h3>Licences in force, millions</h3>
+      <p class="cap">Down 1.56m in four years.</p>
+      <div class="vbars" id="licence-bars"></div>
+    </div>
+    <div class="box">
+      <h3>The colour licence fee, £ a year</h3>
+      <p class="cap">Cash. Frozen 2010–2017 and 2022–2024.</p>
+      <div class="vbars" id="fee-bars"></div>
+    </div>
+  </div>
+  <div class="outside" style="margin-top:24px">
+    <div class="o"><b>11.9%</b><h3>Evasion</h3><p>The estimated share of homes that need a licence but don't have one, in 2025/26, measured with the Barb viewing panel. 12.3% the year before.</p><div class="if-off">Off: no fee to evade.</div></div>
+    <div class="o"><b>3.7m</b><h3>Homes saying they need none</h3><p>Households that told TV Licensing in 2025/26 they don't need a licence because they don't watch live TV or use iPlayer.</p><div class="if-off">Off: the distinction stops mattering.</div></div>
+    <div class="o"><b>5%</b><h3>Cost of collecting</h3><p>£190.5m in 2025/26, 5% of the money collected. Capita's collection contract has been extended to 2030 at a higher cost.</p><div class="if-off">Off: saved, but any levy or tax has a collection cost too.</div></div>
+    <div class="o"><b>~70%</b><h3>Of those convicted are women</h3><p>Not paying is a criminal offence. In 2018, 121,203 people were convicted in England and Wales. Evasion was the most common non-motoring summary offence for women until 2025.</p><div class="if-off">Off: no more licence prosecutions.</div></div>
+  </div>
+  <p class="note src-list">Sources: <a href="https://www.nao.org.uk/wp-content/uploads/2026/12/dcms-bbc-2025-26.pdf" target="_blank" rel="noopener">NAO overview (Dec 2026), p.25 and p.32</a> (licences, evasion, collection); <a href="https://www.tvlicensing.co.uk/about/gender-disparity-AB23" target="_blank" rel="noopener">TV Licensing on collection costs and gender disparity</a>; <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru on the 2025/26 licence figures</a>; <a href="https://www.gov.uk/government/statistics/women-and-the-criminal-justice-system-2025/statistics-on-women-and-the-criminal-justice-system-2025-html" target="_blank" rel="noopener">Ministry of Justice, Women and the criminal justice system 2025</a>; <a href="https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom" target="_blank" rel="noopener">Wikipedia, Television licensing in the UK</a> (2018 convictions, the ~70% figure and fee history); <a href="https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627" target="_blank" rel="noopener">GOV.UK on the £180 fee</a>.</p>
+</div></section>
+
+<section id="options" class="band-grey"><div class="wrap">
+  <h2>How could the BBC be paid for after 2027?</h2>
+  <p class="sub">The Charter ends on 31 December 2027. The government's green paper (December 2025) set out options, and a White Paper with its decision is expected before Christmas 2026. This is where each option stood in early December 2026.</p>
+  <div class="tbl-scroll">
+  <table class="t opts-t">
+    <thead><tr><th>Option</th><th>What it means</th><th>Where it stands</th></tr></thead>
+    <tbody>
+      <tr><td><b>Keep the licence fee</b></td><td>£180 a year for homes that watch live TV or use iPlayer.</td><td><span class="ruled open">In the green paper</span> Guaranteed to the end of 2027.</td></tr>
+      <tr><td><b>Reform the licence fee</b></td><td>Change what needs a licence, charge different rates to different users, or update concessions. Over-75s policy not being revisited.</td><td><span class="ruled open">In the green paper</span> In December 2026 The Times reported a cut to £150, paid for by charging streaming-only homes. 70% opposed that (YouGov) and a petition passed 1.1m signatures. The Prime Minister has hinted at a cut.</td></tr>
+      <tr><td><b>Advertising</b></td><td>From ads on every BBC service, including live TV and radio, down to ads only online, such as iPlayer and the website.</td><td><span class="ruled open">In the green paper</span> ITV, Channel 4 and others would face a big new rival for the same advertisers (our judgement).</td></tr>
+      <tr><td><b>Top-up subscription</b></td><td>A paid premium tier on top of a universal service, starting with archive programmes on iPlayer.</td><td><span class="ruled open">In the green paper</span> As an add-on, not a replacement.</td></tr>
+      <tr><td><b>Household levy</b></td><td>Every home pays, whatever it watches, as in Germany, Austria and Switzerland.</td><td><span class="ruled">Ruled out, then back</span> The green paper ruled out a new household tax. The Commons Culture Committee urged an open mind in October 2026, and the levy is reportedly back under consideration.</td></tr>
+      <tr><td><b>General taxation</b></td><td>Pay for the BBC from the Treasury, as Finland and Norway do through ringfenced taxes.</td><td><span class="ruled">Ruled out</span> In the green paper, over the risk to independence. The Green Party backs it.</td></tr>
+      <tr><td><b>Levy on streamers</b></td><td>Charge services such as Netflix a share of UK revenue.</td><td><span class="ruled">Ruled out</span> In the green paper. The US government has also objected to charging streaming users.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="twocol" style="margin-top:24px">
+    <div class="box">
+      <h3>Yearly charge per household, £</h3>
+      <p class="cap">2025 figures converted to pounds. The UK figure is the 2026/27 licence fee.</p>
+      <div class="hbars" id="hh-bars"></div>
+    </div>
+    <div class="box">
+      <h3>Public media money per person, £ a year</h3>
+      <p class="cap">Fee income divided by population. The UK figure is our arithmetic.</p>
+      <div class="hbars" id="pc-bars"></div>
+    </div>
+  </div>
+  <p class="note src-list">The UK gets less licence fee money per person than these three countries collect, partly because it charges only homes that watch live TV or iPlayer, rather than every home. Sources: <a href="https://www.broadbandtvnews.com/2025/12/16/uk-government-launches-bbc-charter-review-consultation/" target="_blank" rel="noopener">Broadband TV News on the green paper's options (Dec 2025)</a>; <a href="https://www.c21media.net/news/uk-governments-green-paper-suggests-changes-to-bbc-funding-model/" target="_blank" rel="noopener">C21Media on the green paper</a>; <a href="https://www.gov.uk/government/consultations/britains-story-the-next-chapter-the-bbc-royal-charter-review-green-paper-and-public-consultation" target="_blank" rel="noopener">DCMS green paper</a>; <a href="https://www.itv.com/news/2026-12-03/burnham-hints-bbc-licence-fee-may-be-reduced-after-streaming-extension-backlash" target="_blank" rel="noopener">ITV News on the streaming plan and a cut (Dec 2026)</a>; <a href="https://www.itv.com/news/2026-12-04/trump-administration-concerned-streamers-could-be-charged-bbc-licence-fee" target="_blank" rel="noopener">ITV News on the US objection</a>; <a href="https://www.ispreview.co.uk/index.php/2026/10/cross-party-mps-tell-uk-gov-to-consider-household-levy-to-replace-bbc-tv-licence.html" target="_blank" rel="noopener">ISPreview on the Culture Committee report (Oct 2026)</a>; <a href="https://www.thebritishacademy.ac.uk/documents/6154/British_Academy_response_to_BBC_Charter_Review_green_paper.pdf" target="_blank" rel="noopener">British Academy response to the green paper, Table 1</a> (Germany, Austria, Switzerland); <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest" target="_blank" rel="noopener">ONS, UK population mid-2025 (69.48m)</a>. UK per person: £3,879m ÷ 69.48m ≈ £56.</p>
+</div></section>
+
 <section id="sources"><div class="wrap">
   <h2>Sources and method</h2>
   <p class="sub">Every figure on this page comes from one of these documents. "Estimate" marks our own arithmetic.</p>
@@ -131,6 +208,10 @@
     <li><a href="https://gov.uk/government/news/bbc-to-fund-provision-of-free-television-licences-for-over-75s" target="_blank" rel="noopener">GOV.UK, BBC to fund free licences for over-75s (2015)</a></li>
     <li><a href="https://www.nao.org.uk/wp-content/uploads/2021/01/The-BBCs-strategic-financial-management-Summary.pdf" target="_blank" rel="noopener">NAO, The BBC's strategic financial management (2021)</a></li>
     <li><a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/342261/bbc_annualreport_201314_overview_bbcataglance.pdf" target="_blank" rel="noopener">BBC Annual Report 2013/14, at a glance</a> and <a href="https://tvlicensing.co.uk/check-if-you-need-one/topics/what-does-your-licence-fee-pay-for-top13" target="_blank" rel="noopener">TV Licensing (2020/21 split)</a></li>
+    <li><a href="https://www.thebritishacademy.ac.uk/documents/6154/British_Academy_response_to_BBC_Charter_Review_green_paper.pdf" target="_blank" rel="noopener">British Academy, response to the Charter Review green paper</a>, for the European comparison</li>
+    <li><a href="https://www.broadbandtvnews.com/2025/12/16/uk-government-launches-bbc-charter-review-consultation/" target="_blank" rel="noopener">Broadband TV News, the green paper's funding options (Dec 2025)</a></li>
+    <li><a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO, BBC savings and reinvestment (Nov 2026)</a></li>
+    <li><a href="https://www.gov.uk/government/statistics/women-and-the-criminal-justice-system-2025/statistics-on-women-and-the-criminal-justice-system-2025-html" target="_blank" rel="noopener">Ministry of Justice, Women and the criminal justice system 2025</a></li>
   </ul>
   <p class="note">Method: the £180 split takes the BBC's 2025/26 public service spending (£4,515m), removes the £137m Foreign Office World Service grant and the £226m spent earning non-licence-fee income, and scales the remaining £4,152m to £180. Because about £0.27bn of that comes from sources other than the licence fee, the split shows how the BBC's public money is spent, not a ringfenced use of each licence. The "switched off" notes are illustrations, not forecasts.</p>
 </div></section>
@@ -150,5 +231,7 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/money.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/money-more.js"></script>
 </body>
 </html>

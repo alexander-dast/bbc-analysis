@@ -340,15 +340,12 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 /* keep the switched-off label clear of long titles */
 .poster .gone{justify-content:flex-start;padding-top:44px}
 @media (max-width:600px){.poster .gone{font-size:0;padding-top:40px}.poster .gone b{font-size:11px}}
-/* Six-page menu: give the nav room on mid-size screens */
-@media (max-width:1320px){.brand small,.brand .bt{display:none}.topbar .wrap{gap:16px}}
-@media (max-width:1100px) and (min-width:761px){.nav a{padding:0 10px;font-size:14px}}
-@media (max-width:760px){.topbar .wrap{overflow:hidden}.nav{min-width:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.brand,.topbar .switch{flex:none}}
-/* six-page menu: make room on mid-size screens, scroll sideways on phones */
-@media (max-width:1360px){.brand small{display:none}}
-@media (max-width:1180px){.brand .bt{display:none}}
-@media (max-width:900px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto}}
-@media (max-width:480px){.nav a{flex:1 0 auto;padding:0 10px}}
+/* nine-page menu: brand tag only; on narrower screens the menu moves to its own row and scrolls sideways */
+.brand small,.brand .bt{display:none}
+.topbar .wrap{gap:16px}
+.nav{min-width:0}
+.nav a{flex:0 0 auto;padding:0 11px;font-size:14px}
 .topbar .switch{flex:0 0 auto}.topbar .switch .label{white-space:nowrap}
-/* six-page menu: let it scroll sideways on small phones */
-@media (max-width:480px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;padding:0 10px}}
+@media (max-width:1300px){.topbar .switch .label{display:none}}
+@media (max-width:1140px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px;overflow:visible}.topbar .switch{margin-left:auto}.nav{order:3;width:calc(100% + 48px);margin:6px -24px 0;height:42px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;justify-content:center;border-left:0;border-top:1px solid #2a2a2a;padding:0 12px;font-size:13.5px}.nav a:last-child{border-right:0}}
+@media (max-width:760px){.nav{width:calc(100% + 32px);margin:6px -16px 0}}
