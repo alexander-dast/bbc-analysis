@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switch Off: UK media with and without the BBC (independent explainer)</title>
 <meta name="description" content="An interactive look at what BBC funding pays for across UK media, and what changes if it is switched off.">
+<!-- share-meta -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Switch Off: the BBC, explained (independent, unofficial)">
+<meta property="og:title" content="Switch Off: UK media with and without the BBC (independent explainer)">
+<meta property="og:description" content="An interactive look at what BBC funding pays for across UK media, and what changes if it is switched off.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Switch Off: UK media with and without the BBC (independent explainer)">
+<meta name="twitter:description" content="An interactive look at what BBC funding pays for across UK media, and what changes if it is switched off.">
+<!-- /share-meta -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -15,16 +24,31 @@
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-state><span class="tag">SWITCH OFF</span><span class="bt">the BBC, explained</span> <small>independent, unofficial</small></a>
     <nav class="nav" aria-label="Pages">
-      <a href="index.html" aria-current="page" data-keep-state>What we'd lose</a>
-      <a href="money.html" data-keep-state>The money</a>
-      <a href="local.html" data-keep-state>Local news</a>
-      <a href="tv.html" data-keep-state>TV top 10s</a>
-      <a href="news.html" data-keep-state>Journalism</a>
-      <a href="studios.html" data-keep-state>Studios</a>
-      <a href="locations.html" data-keep-state>Locations</a>
-      <a href="competition.html" data-keep-state>Competition</a>
-      <a href="music.html" data-keep-state>Music</a>
-      <a href="debate.html" data-keep-state>Who wants what</a>
+      <a class="nav-top" href="index.html" aria-current="page" data-keep-state><span class="long">What we'd lose</span><span class="short">Home</span></a>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-money"><span class="long">Money and power</span><span class="short">Money</span></button>
+        <div class="nav-panel" id="nav-money" hidden>
+          <a href="money.html" data-keep-state><b>The money</b><span>Where the £180 goes, and who pays</span></a>
+          <a href="competition.html" data-keep-state><b>Competition</b><span>Does the BBC help or squeeze its rivals?</span></a>
+          <a href="debate.html" data-keep-state><b>Who wants what</b><span>Who is pushing to change the BBC, and why</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-news"><span class="long">News</span><span class="short">News</span></button>
+        <div class="nav-panel" id="nav-news" hidden>
+          <a href="news.html" data-keep-state><b>Journalism</b><span>Landmark BBC reporting since 1984, and its failures</span></a>
+          <a href="local.html" data-keep-state><b>Local news</b><span>Who pays for local news, and the BBC's part</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-culture"><span class="long">TV, film and music</span><span class="short">Culture</span></button>
+        <div class="nav-panel" id="nav-culture" hidden>
+          <a href="tv.html" data-keep-state><b>TV top 10s</b><span>The UK's most-watched shows every year since 1981</span></a>
+          <a href="studios.html" data-keep-state><b>Studios</b><span>Companies that grew from BBC commissions</span></a>
+          <a href="locations.html" data-keep-state><b>Locations</b><span>Where the BBC films, and where Hollywood's studios are</span></a>
+          <a href="music.html" data-keep-state><b>Music</b><span>Orchestras, the Proms and new music</span></a>
+        </div>
+      </div>
     </nav>
     <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
@@ -77,6 +101,16 @@
     <div class="m missed"><b class="big">About 70%</b><p>of households who wanted to pay less or nothing changed their minds after nine days without the BBC. The things they missed most were the weather, CBeebies, recipes, local radio and having no adverts.</p><p class="criticism"><b>Fair criticism:</b> This was a BBC-commissioned study, so treat it with care. <span class="badge conf conf-bbc">BBC's own figure</span></p><p class="note src-list">Source: <a href="https://www.niemanlab.org/2022/05/the-bbc-commissions-a-study-to-show-what-life-without-the-bbc-would-be-like/" target="_blank" rel="noopener">Nieman Lab</a></p></div>
     <div class="m"><b class="big">About 10p</b><p>an hour. The average adult uses the BBC for more than two hours a day, so the licence fee works out at roughly 10p for each hour of use. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> Heavy users get the best deal. Some households use the BBC little or not at all, and they would rightly pay less, which is why reform matters.</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise, Political Quarterly (2024)</a></p></div>
     <div class="m"><b class="big">14%</b><p>of licence fee income goes on collection and lost evasion. Advertising carries hidden overheads of 20 to 25%, and subscription 20% or more, which would also need a price rise of at least 50%. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> The fee is cheap to collect partly because not paying is a criminal offence, which a former Culture Secretary called "morally reprehensible".</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise (2024)</a>; <a href="https://sg.news.yahoo.com/almost-two-thirds-britons-want-153348402.html" target="_blank" rel="noopener">Yahoo/PA</a></p></div>
+  </div>
+  <div class="calc" id="calc">
+    <h3>What does it cost you per hour?</h3>
+    <label for="calc-hours">Hours a week everyone in your household spends with the BBC, added up: TV, iPlayer, radio, Sounds and the website</label>
+    <div class="calc-row">
+      <input type="range" id="calc-hours" min="0" max="80" step="1" value="30" aria-describedby="calc-out">
+      <output id="calc-hours-v" for="calc-hours">30 hours</output>
+    </div>
+    <p class="calc-out" id="calc-out"></p>
+    <p class="note">£180 a year divided by 52 weeks and the hours you pick. The 10p mark is the average adult's figure from <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise (2024)</a>. You need a licence to watch live TV on any channel or to use iPlayer, so a household can pay the full fee and use the BBC very little.</p>
   </div>
 </div></section>
 

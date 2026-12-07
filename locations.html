@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On Location: where the BBC films, and where Hollywood's UK studios are (independent explainer)</title>
 <meta name="description" content="A map of BBC production bases across the UK next to the big US-owned and US-leased studios around London, with the spend and stage-space figures behind them.">
+<!-- share-meta -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Switch Off: the BBC, explained (independent, unofficial)">
+<meta property="og:title" content="On Location: where the BBC films, and where Hollywood's UK studios are (independent explainer)">
+<meta property="og:description" content="A map of BBC production bases across the UK next to the big US-owned and US-leased studios around London, with the spend and stage-space figures behind them.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="On Location: where the BBC films, and where Hollywood's UK studios are (independent explainer)">
+<meta name="twitter:description" content="A map of BBC production bases across the UK next to the big US-owned and US-leased studios around London, with the spend and stage-space figures behind them.">
+<!-- /share-meta -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/locations.css">
@@ -14,16 +23,31 @@
   <div class="wrap">
     <a class="brand" href="locations.html" data-keep-state><span class="tag">ON LOCATION</span><span class="bt">BBC and the studios</span> <small>independent, unofficial</small></a>
     <nav class="nav" aria-label="Pages">
-      <a href="index.html" data-keep-state>What we'd lose</a>
-      <a href="money.html" data-keep-state>The money</a>
-      <a href="local.html" data-keep-state>Local news</a>
-      <a href="tv.html" data-keep-state>TV top 10s</a>
-      <a href="news.html" data-keep-state>Journalism</a>
-      <a href="studios.html" data-keep-state>Studios</a>
-      <a href="locations.html" aria-current="page" data-keep-state>Locations</a>
-      <a href="competition.html" data-keep-state>Competition</a>
-      <a href="music.html" data-keep-state>Music</a>
-      <a href="debate.html" data-keep-state>Who wants what</a>
+      <a class="nav-top" href="index.html" data-keep-state><span class="long">What we'd lose</span><span class="short">Home</span></a>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-money"><span class="long">Money and power</span><span class="short">Money</span></button>
+        <div class="nav-panel" id="nav-money" hidden>
+          <a href="money.html" data-keep-state><b>The money</b><span>Where the £180 goes, and who pays</span></a>
+          <a href="competition.html" data-keep-state><b>Competition</b><span>Does the BBC help or squeeze its rivals?</span></a>
+          <a href="debate.html" data-keep-state><b>Who wants what</b><span>Who is pushing to change the BBC, and why</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-news"><span class="long">News</span><span class="short">News</span></button>
+        <div class="nav-panel" id="nav-news" hidden>
+          <a href="news.html" data-keep-state><b>Journalism</b><span>Landmark BBC reporting since 1984, and its failures</span></a>
+          <a href="local.html" data-keep-state><b>Local news</b><span>Who pays for local news, and the BBC's part</span></a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-culture"><span class="long">TV, film and music</span><span class="short">Culture</span></button>
+        <div class="nav-panel" id="nav-culture" hidden>
+          <a href="tv.html" data-keep-state><b>TV top 10s</b><span>The UK's most-watched shows every year since 1981</span></a>
+          <a href="studios.html" data-keep-state><b>Studios</b><span>Companies that grew from BBC commissions</span></a>
+          <a href="locations.html" aria-current="page" data-keep-state><b>Locations</b><span>Where the BBC films, and where Hollywood's studios are</span></a>
+          <a href="music.html" data-keep-state><b>Music</b><span>Orchestras, the Proms and new music</span></a>
+        </div>
+      </div>
     </nav>
     <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
@@ -50,8 +74,15 @@
 
 <section id="map"><div class="wrap">
   <h2>BBC bases and international studios</h2>
-  <p class="sub">Select a marker for what's made there, who owns it, and the source. <span class="off-only"><b>With BBC funding off,</b> BBC bases are hollow: the work there would shrink or stop.</span></p>
+  <p class="sub">Pick a nation, or select a marker for what's made there, who owns it, and the source. <span class="off-only"><b>With BBC funding off,</b> BBC bases are hollow: the work there would shrink or stop.</span></p>
   <div class="loc-controls" role="toolbar" aria-label="Show">
+    <span class="seg-ctl" role="group" aria-label="Which nation" id="nation-filter">
+      <button type="button" data-nation="uk" aria-pressed="true">Whole UK</button>
+      <button type="button" data-nation="england" aria-pressed="false">England</button>
+      <button type="button" data-nation="scotland" aria-pressed="false">Scotland</button>
+      <button type="button" data-nation="wales" aria-pressed="false">Wales</button>
+      <button type="button" data-nation="ni" aria-pressed="false">N. Ireland</button>
+    </span>
     <span class="seg-ctl" role="group" aria-label="Which sites" id="kind-filter">
       <button type="button" data-kind="all" aria-pressed="true">Both</button>
       <button type="button" data-kind="bbc" aria-pressed="false">BBC</button>
@@ -63,6 +94,7 @@
       <span><i class="k-closed"></i>Closed</span>
     </div>
   </div>
+  <div class="nation-card" id="nation-card" aria-live="polite" hidden></div>
   <div class="map-layout">
     <figure class="map-main">
       <svg id="uk-map" role="group" aria-label="Map of the UK with BBC and international studio sites"></svg>

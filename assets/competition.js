@@ -38,7 +38,7 @@
       '<div class="mk-out"><h4>Evidence it squeezes them</h4>' + bullets(m.out) + "</div>" +
       "</div>" +
       '<div class="mk-off"><h4>Without the BBC</h4><p>' + esc(m.without) + ' <span class="cite">' + link(m.withoutS, "source") + "</span></p></div>" +
-      '<p class="mk-src">Sources: ' + srcKeys.map(function (k) { return link(k); }).join(" · ") + "</p>" +
+      '<p class="mk-src">Sources: ' + srcKeys.map(function (k) { return link(k); }).join(" · ") + "</p>" + Share.button("mk-" + m.id, m.name, "mini") +
       "</div></article>";
   }
 
@@ -110,11 +110,17 @@
     $("mk-grid").innerHTML = M.map(card).join("");
     crowdChart();
     localChart();
-    studies("all");
+    function pickStudies(f) {
+      document.querySelectorAll("#study-filter button").forEach(function (o) { o.setAttribute("aria-pressed", String(o.getAttribute("data-f") === f)); });
+      studies(f);
+    }
+    var f0 = BBC.param("studies");
+    pickStudies(document.querySelector('#study-filter button[data-f="' + f0 + '"]') ? f0 : "all");
     document.querySelectorAll("#study-filter button").forEach(function (b) {
       b.addEventListener("click", function () {
-        document.querySelectorAll("#study-filter button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        studies(b.getAttribute("data-f"));
+        var f = b.getAttribute("data-f");
+        BBC.setParam("studies", f, "all");
+        pickStudies(f);
       });
     });
     stateLine(BBC.isOn());

@@ -23,21 +23,26 @@
     });
   }
   window.BBC = {
+    /* Small helpers so a filter or selection can live in the URL and be shared */
+    param: function (name) { return new URLSearchParams(location.search).get(name); },
+    setParam: function (name, value, dflt) {
+      var u = new URL(location.href);
+      if (value == null || value === dflt) u.searchParams.delete(name); else u.searchParams.set(name, value);
+      history.replaceState(null, "", u.pathname.split("/").pop() + u.search + u.hash);
+    },
     isOn: function () { return state; },
     set: function (v) {
       state = !!v;
       try { localStorage.setItem(KEY, state ? "on" : "off"); } catch (e) {}
       var u = new URL(location.href); u.searchParams.set("bbc", state ? "on" : "off");
-      history.replaceState(null, "", u.pathname.split("/").pop() + u.search);
+      history.replaceState(null, "", u.pathname.split("/").pop() + u.search + u.hash);
       apply(); listeners.forEach(function (f) { f(state); });
     },
     onChange: function (f) { listeners.push(f); }
   };
   document.addEventListener("DOMContentLoaded", function () {
     apply();
-    /* on narrow screens the menu scrolls sideways: bring the current page into view */
-    var cur = document.querySelector(".nav a[aria-current]");
-    if (cur && cur.parentNode.scrollWidth > cur.parentNode.clientWidth) cur.parentNode.scrollLeft = cur.offsetLeft - 24;
+    Menu.init();
     document.querySelectorAll("[data-bbc-switch]").forEach(function (b) {
       b.addEventListener("click", function () { BBC.set(!state); });
     });
@@ -55,4 +60,131 @@
     },
     hide: function () { if (this.el) this.el.style.display = "none"; }
   };
+
+  /* ---------- Grouped menu: four items, three of them open a short list ---------- */
+  var Menu = {
+    init: function () {
+      var nav = document.querySelector(".topbar .nav");
+      if (!nav) return;
+      var btns = nav.querySelectorAll(".nav-btn");
+      function close(except) {
+        btns.forEach(function (b) {
+          if (b === except) return;
+          b.setAttribute("aria-expanded", "false");
+          document.getElementById(b.getAttribute("aria-controls")).hidden = true;
+        });
+      }
+      btns.forEach(function (b) {
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        b.addEventListener("click", function () {
+          var open = b.getAttribute("aria-expanded") !== "true";
+          close(b);
+          b.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+          if (open) { var first = panel.querySelector("a"); if (first && b.dataset.kb) first.focus(); }
+          delete b.dataset.kb;
+        });
+        b.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") b.dataset.kb = "1";
+          if (e.key === "ArrowDown") { e.preventDefault(); if (panel.hidden) { b.dataset.kb = "1"; b.click(); } else panel.querySelector("a").focus(); }
+        });
+        panel.addEventListener("keydown", function (e) {
+          var links = Array.prototype.slice.call(panel.querySelectorAll("a")), i = links.indexOf(document.activeElement);
+          if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+          if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+        });
+      });
+      document.addEventListener("click", function (e) { if (!nav.contains(e.target)) close(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var open = nav.querySelector('.nav-btn[aria-expanded="true"]');
+        if (open) { close(); open.focus(); }
+      });
+      nav.addEventListener("focusout", function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) close(); });
+    }
+  };
+
+  /* ---------- Share: every section (and some single items) gets its own link ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = document.querySelector(".share-toast");
+    if (!t) { t = document.createElement("div"); t.className = "share-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? ok() : fail(); } catch (e) { fail(e); }
+      ta.remove();
+    });
+  }
+  var ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2a1 1 0 1 1-1.4-1.4l2-2a1 1 0 1 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0zM13.4 10.6a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2a1 1 0 0 1 1.4 1.4l-2 2a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z"/></svg>';
+  window.Share = {
+    /* A link to this page, in the current switch state and filters, opening at #id */
+    url: function (id) {
+      var u = new URL(location.href);
+      u.searchParams.set("bbc", state ? "on" : "off");
+      u.hash = id ? "#" + id : "";
+      return u.href;
+    },
+    button: function (id, title, cls) {
+      var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      return '<button type="button" class="share-btn' + (cls ? " " + cls : "") + '" data-share="' + e(id) + '" data-share-title="' + e(title) +
+        '" aria-label="Share a link to: ' + e(title) + '">' + ICON + '<span class="share-txt">Share</span></button>';
+    },
+    go: function (id, title) {
+      var url = Share.url(id), full = title + " | Switch Off (independent explainer)";
+      var touch = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+      if (navigator.share && touch) {
+        navigator.share({ title: full, url: url }).catch(function () {});
+        return;
+      }
+      copyText(url).then(function () { toast("Link copied" + (state ? "" : " (opens with BBC funding off)")); },
+        function () { window.prompt("Copy this link", url); });
+    },
+    /* Add a share button beside every section heading that has an id, including rows added later */
+    decorate: function (root) {
+      (root || document).querySelectorAll("main section[id] > .wrap > h2:first-of-type, main section.row[id] .row-head > h2").forEach(function (h) {
+        if (h.dataset.shareable) return;
+        h.dataset.shareable = "1";
+        var sec = h.closest("section[id]");
+        var title = h.textContent.trim();
+        h.insertAdjacentHTML("afterend", Share.button(sec.id, title));
+        var head = document.createElement("div"); head.className = "sec-head";
+        h.parentNode.insertBefore(head, h); head.appendChild(h); head.appendChild(head.nextSibling);
+      });
+    },
+    /* Content drawn by script can arrive after the browser tried to jump to #id: jump again, open it, and mark it */
+    reveal: function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      var t = document.getElementById(id);
+      if (!t) return;
+      if (t.tagName === "DETAILS") t.open = true;
+      t.scrollIntoView({ block: "start", behavior: "instant" });
+      t.classList.add("share-target");
+      setTimeout(function () { t.classList.remove("share-target"); }, 2600);
+    }
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-share]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    Share.go(b.getAttribute("data-share"), b.getAttribute("data-share-title"));
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    Share.decorate();
+    var main = document.querySelector("main");
+    if (main && window.MutationObserver) {
+      var pending = false;
+      new MutationObserver(function () {
+        if (pending) return; pending = true;
+        requestAnimationFrame(function () { pending = false; Share.decorate(main); });
+      }).observe(main, { childList: true, subtree: true });
+    }
+  });
+  window.addEventListener("load", function () { setTimeout(Share.reveal, 60); });
 })();

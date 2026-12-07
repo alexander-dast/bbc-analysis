@@ -9,19 +9,20 @@ let srv, browser;
 before(async () => { srv = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-const MENU = ["index.html", "money.html", "local.html", "tv.html", "news.html", "studios.html",
-  "locations.html", "competition.html", "music.html", "debate.html"];
+const MENU = ["index.html", "money.html", "competition.html", "debate.html", "news.html", "local.html",
+  "tv.html", "studios.html", "locations.html", "music.html"];
 
-test("every page has the same 10-link menu with one aria-current", async () => {
+test("every page has the same grouped menu (home + 3 groups) with one aria-current", async () => {
   assert.ok(PAGES.includes("debate.html") || fs.existsSync(path.join(ROOT, "debate.html")), "debate.html missing");
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
   for (const p of pages) {
     const page = await openPage(browser, srv.base, p);
     const r = await page.$$eval(".topbar .nav a", (as) => ({ hrefs: as.map((a) => a.getAttribute("href").split("?")[0]),
-      first: as[0].textContent.trim(), cur: as.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href").split("?")[0]) }));
+      first: as[0].querySelector(".long").textContent.trim(), cur: as.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href").split("?")[0]) }));
     assert.deepEqual(r.hrefs, MENU, p);
     assert.equal(r.first, "What we'd lose", p);
     assert.deepEqual(r.cur, [p], p);
+    assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), 4, p);
     await page.close();
   }
 });
