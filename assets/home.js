@@ -106,3 +106,12 @@
     done = true;
   };
 })();
+
+/* ---------- Who wants what (summary of debate.html) ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("debate-demands");
+  if (!box || !window.DEMANDS) return;
+  box.innerHTML = DEMANDS.map(function (d, i) {
+    return '<div class="demand"><span class="n">' + (i + 1) + "</span><h3>" + Home.esc(d.title) + "</h3><p>" + Home.esc(d.summary) + '</p><p class="who"><b>Who asks:</b> ' + Home.esc(d.who) + "</p></div>";
+  }).join("");
+});

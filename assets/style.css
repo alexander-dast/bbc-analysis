@@ -340,14 +340,14 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 /* keep the switched-off label clear of long titles */
 .poster .gone{justify-content:flex-start;padding-top:44px}
 @media (max-width:600px){.poster .gone{font-size:0;padding-top:40px}.poster .gone b{font-size:11px}}
-/* nine-page menu: brand tag only; on narrower screens the menu moves to its own row and scrolls sideways */
+/* ten-page menu: brand tag only; the menu sits on its own row at every width and scrolls sideways when it must */
 .brand small,.brand .bt{display:none}
 .topbar .wrap{gap:16px}
 .nav{min-width:0}
 .nav a{flex:0 0 auto;padding:0 11px;font-size:14px}
 .topbar .switch{flex:0 0 auto}.topbar .switch .label{white-space:nowrap}
 @media (max-width:1300px){.topbar .switch .label{display:none}}
-@media (max-width:1140px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px;overflow:visible}.topbar .switch{margin-left:auto}.nav{order:3;width:calc(100% + 48px);margin:6px -24px 0;height:42px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;justify-content:center;border-left:0;border-top:1px solid #2a2a2a;padding:0 12px;font-size:13.5px}.nav a:last-child{border-right:0}}
+@media (min-width:0px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px;overflow:visible}.topbar .switch{margin-left:auto}.nav{order:3;width:calc(100% + 48px);margin:6px -24px 0;height:42px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;justify-content:center;border-left:0;border-top:1px solid #2a2a2a;padding:0 12px;font-size:13.5px}.nav a:last-child{border-right:0}}
 @media (max-width:760px){.nav{width:calc(100% + 32px);margin:6px -16px 0}}
 /* layout and accessibility fixes (Dec 2026): wide tables scroll inside themselves on phones,
    jump links clear the two-row sticky header, off-state text meets AA contrast */
