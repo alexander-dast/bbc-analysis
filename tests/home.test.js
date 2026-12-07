@@ -95,3 +95,45 @@ test("at 390px tiles are closed <details> that open with Enter", async () => {
   assert.equal(await page.$eval("#dark-grid details.dtile", (d) => d.open), true);
   await page.close();
 });
+
+/* ---------- Task 5: A day with the BBC, What people miss ---------- */
+test("day is an <ol> of 10 items with time, service and badge", async () => {
+  const page = await open({});
+  const items = await page.$$eval("#day ol.day > li", (ls) => ls.map((l) => ({
+    time: (l.querySelector(".time") || {}).textContent, svc: (l.querySelector("h3") || {}).textContent,
+    badge: !!l.querySelector(".badge.conf") })));
+  assert.equal(items.length, 10);
+  for (const i of items) assert.ok(i.time && i.svc && i.badge, JSON.stringify(i));
+  await page.close();
+});
+
+test("day tally is computed and announced", async () => {
+  const page = await open({ bbc: "off" });
+  const r = await page.evaluate(() => ({ n: TOUCHPOINTS.filter((t) => t.replacement !== "yes").length,
+    el: document.getElementById("day-tally") }));
+  const t = await page.$eval("#day-tally", (e) => ({ text: e.textContent.trim(), live: e.getAttribute("aria-live"), shown: e.offsetParent !== null }));
+  assert.equal(t.text, `${r.n} of 10 moments have no free, ad-free replacement`);
+  assert.equal(t.live, "polite");
+  assert.ok(t.shown);
+  await page.close();
+});
+
+test("OFF day items show a text replacement label, never colour alone", async () => {
+  const page = await open({ bbc: "off" });
+  const labels = await page.$$eval("#day ol.day > li .repl", (ls) => ls.map((l) => l.offsetParent !== null ? l.textContent : ""));
+  assert.equal(labels.length, 10);
+  for (const l of labels) assert.match(l, /^(No replacement|Partial replacement|Replacement exists)/);
+  await page.close();
+});
+
+test("day footer reads 'Cost of today: about 49p'", async () => {
+  const page = await open({});
+  assert.match(await visibleText(page, "#day .day-cost"), /^Cost of today: about 49p/);
+  await page.close();
+});
+
+test("#miss names the study as BBC-commissioned", async () => {
+  const page = await open({});
+  assert.match(await visibleText(page, "#miss"), /BBC-commissioned study/);
+  await page.close();
+});

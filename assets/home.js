@@ -61,3 +61,29 @@
     if (sum) sum.textContent = n + " of " + DOMAINS.length + " areas have no commercial replacement";
   };
 })();
+
+/* ---------- A day with the BBC ---------- */
+(function () {
+  var REPL = { none: "No replacement", partial: "Partial replacement", yes: "Replacement exists" };
+  var built = false;
+  Home.renderDay = function (on) {
+    var ol = document.querySelector("#day ol.day");
+    if (!ol || !window.TOUCHPOINTS) return;
+    if (!built) {
+      ol.innerHTML = TOUCHPOINTS.map(function (t) {
+        return '<li class="moment repl-' + t.replacement + '">' +
+          '<span class="time">' + Home.esc(t.time) + "</span>" +
+          '<div class="m-body"><h3>' + Home.esc(t.service) + "</h3>" +
+          '<p class="on-text">' + Home.esc(t.on_text) + "</p>" +
+          '<p class="fig-line">' + Home.esc(t.figure) + " " + Badge.html(t.confidence) + "</p>" +
+          '<p class="repl">' + REPL[t.replacement] + "</p>" +
+          '<p class="off-text">' + Home.esc(t.off_text) + " " + Badge.html("judgement") + "</p>" +
+          '<p class="src">Source: ' + Home.srcLinks(t.sources) + "</p></div></li>";
+      }).join("");
+      built = true;
+    }
+    var n = TOUCHPOINTS.filter(function (t) { return t.replacement !== "yes"; }).length;
+    var tally = document.getElementById("day-tally");
+    if (tally) tally.textContent = n + " of " + TOUCHPOINTS.length + " moments have no free, ad-free replacement";
+  };
+})();
