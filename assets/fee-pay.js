@@ -1,51 +1,8 @@
-(function () {
-  // Ofcom Media Nations 2026, share of in-home viewing, 2025 (%)
-  var SHARE = [
-    { name: "BBC", v: 18, g: "bbc" },
-    { name: "ITV", v: 11, g: "psb" },
-    { name: "Channel 4", v: 4, g: "psb" },
-    { name: "YouTube", v: 15, g: "global" },
-    { name: "Netflix", v: 9, g: "global" },
-    { name: "Disney+", v: 3, g: "global" },
-    { name: "Amazon Prime Video", v: 3, g: "global" },
-    { name: "Everything else", v: 37, g: "other" }
-  ];
-  var COL = { bbc: "var(--bbc)", psb: "var(--psb)", global: "var(--global)", other: "var(--other)" };
-  var rest = 100 - 18;
-  var OFF = SHARE.map(function (s) { return { name: s.name, g: s.g, v: s.g === "bbc" ? 0 : s.v * 100 / rest }; });
-
-  function fmt(v) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, "") + "%"; }
-  function draw(el, data, ghost) {
-    el.innerHTML = "";
-    data.forEach(function (s) {
-      var d = document.createElement("div");
-      d.className = "seg" + (s.g === "other" ? " other" : "");
-      d.style.background = COL[s.g];
-      d.style.flex = "0 0 calc(" + s.v + "% - 2px)";
-      if (s.v === 0) { d.style.flex = "0 0 0"; d.style.padding = "0"; }
-      d.textContent = s.v >= 6 ? s.name + " " + fmt(s.v) : "";
-      if (ghost) d.style.opacity = ".35";
-      d.addEventListener("mousemove", function (e) { Tip.show("<b>" + s.name + "</b>" + fmt(s.v) + " of viewing", e.clientX, e.clientY); });
-      d.addEventListener("mouseleave", function () { Tip.hide(); });
-      el.appendChild(d);
-    });
-  }
-  function sum(data, g) { return data.filter(function (s) { return s.g === g || (g === "uk" && (s.g === "bbc" || s.g === "psb")); }).reduce(function (a, s) { return a + s.v; }, 0); }
-  function render(on) {
-    draw(document.getElementById("bar-now"), SHARE, false);
-    draw(document.getElementById("bar-off"), OFF, on);
-    var c = document.getElementById("callouts");
-    c.innerHTML =
-      '<div class="callout"><b>' + fmt(sum(SHARE, "uk")) + " → " + fmt(sum(OFF, "uk")) + '</b><span>UK public service broadcasters’ share of viewing</span></div>' +
-      '<div class="callout"><b>' + fmt(sum(SHARE, "global")) + " → " + fmt(sum(OFF, "global")) + '</b><span>share for the four global platforms</span></div>' +
-      '<div class="callout"><b>26% vs 25%</b><span>Viewers are now as likely to pick Netflix as the BBC when looking for something to watch</span></div>';
-  }
-  render(BBC.isOn());
-  BBC.onChange(render);
-})();
-
+/* Licence fee and licence count line charts, and presenter pay bars (money.html#fee, #pay).
+   Moved from landscape.js in Dec 2026. */
 /* ---------- licence fee + licences line charts ---------- */
 (function () {
+  if (!document.getElementById("ch-fee")) return;
   var FEE = [[2010,145.5],[2011,145.5],[2012,145.5],[2013,145.5],[2014,145.5],[2015,145.5],[2016,145.5],[2017,147],[2018,150.5],[2019,154.5],[2020,157.5],[2021,159],[2022,159],[2023,159],[2024,169.5],[2025,174.5],[2026,180]];
   var LIC = [[2014,25.48],[2015,25.56],[2018,26.2],[2020,25.9],[2024,23.9],[2025,23.8],[2026,23.3]];
   var NS = "http://www.w3.org/2000/svg";
@@ -55,7 +12,7 @@
     var x0 = data[0][0], x1 = data[data.length - 1][0];
     var X = function (v) { return m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r); };
     var Y = function (v) { return m.t + (1 - (v - yMin) / (yMax - yMin)) * (H - m.t - m.b); };
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": document.getElementById(id).previousElementSibling.previousElementSibling.textContent });
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": document.getElementById(id).parentNode.querySelector("h3").textContent });
     ticks.forEach(function (t) { el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg); var tx = el("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, svg); tx.textContent = fmt(t); });
     [x0, Math.round((x0 + x1) / 2), x1].forEach(function (yr) { var tx = el("text", { x: X(yr), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = yr; });
     var d = data.map(function (p, i) { return (i ? "L" : "M") + X(p[0]) + " " + Y(p[1]); }).join("");
@@ -78,6 +35,7 @@
 
 /* ---------- presenter pay bars ---------- */
 (function () {
+  if (!document.getElementById("pay-bars")) return;
   var PAY = [
     { who: "Carolyn McCall", role: "ITV chief executive, 2024", k: 4100, kind: "itv" },
     { who: "Ant & Dec", role: "ITV hosts, press reports, not confirmed by ITV", k: 3300, kind: "unver" },
