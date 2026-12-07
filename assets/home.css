@@ -71,3 +71,35 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 #honest details.scandals{margin-top:28px}
 #honest details.scandals summary{cursor:pointer;font-size:20px;font-weight:800;min-height:44px;display:flex;align-items:center}
 @media (max-width:760px){.reform{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* What other countries learned */
+.precs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin:20px 0 28px}
+.prec{border:1px solid var(--line);border-top:4px solid #000;padding:14px 16px;background:#fff;font-size:14.5px}
+.prec h3{margin:0;font-size:19px}.prec .yrs{font-weight:600;color:var(--ink-3);font-size:14px}
+.prec .bc{margin:2px 0 8px;color:var(--ink-3)}
+.prec p{margin:6px 0}
+.prec .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.prec .lesson{font-weight:700}
+.prec .src{font-size:12.5px;color:var(--ink-3)}
+.prec .uk-eq{display:none;background:#111;color:#fff;padding:8px 10px}
+.prec .uk-eq .lbl{color:#bbb}
+.bbc-off .prec .uk-eq{display:block}
+@media (max-width:600px){
+  #precedents table.t,#precedents table.t tbody,#precedents table.t tr,#precedents table.t td{display:block;overflow:visible}
+  #precedents table.t thead{display:none}
+  #precedents table.t tr{border-bottom:2px solid #000;padding:8px 0}
+  #precedents table.t td{border:0;padding:4px 0}
+  #precedents table.t td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+}
+/* Funding futures */
+#future .o .takes{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+#future .o .takes b{display:inline;font-size:inherit}
+#future .scen .s.d{display:none;background:#111;color:#fff}
+.bbc-off #future .scen .s.d{display:block}
+/* Explore */
+.explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
+.explore a.x{display:block;background:var(--red);color:#fff;text-decoration:none;padding:16px;min-height:44px}
+.explore a.x b{display:block;font-size:19px;margin-bottom:4px}
+.explore a.x span{font-size:14.5px}
+.explore a.x:hover,.explore a.x:focus-visible{background:#000}
+.bbc-off .explore a.x{background:#555}

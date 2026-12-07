@@ -90,7 +90,7 @@
 
 /* ---------- What needs fixing (identical in both switch states) ---------- */
 (function () {
-  var KIND = { independent: "counted", bbc: "bbc", advocacy: "advocacy", this_site: "judgement" };
+  var KIND = { independent: ["counted", "Independent"], bbc: ["bbc", "The BBC"], advocacy: ["advocacy", "Campaign group"], this_site: ["judgement", "This site"] };
   var done = false;
   Home.renderReforms = function () {
     var box = document.getElementById("reforms");
@@ -100,7 +100,7 @@
         '<div class="cell prob" role="cell"><span class="lbl">Problem</span><b>' + Home.esc(r.problem) + "</b></div>" +
         '<div class="cell fig" role="cell"><span class="lbl">The figure</span>' + Home.esc(r.figure) + " " + Badge.html(r.confidence) + "</div>" +
         '<div class="cell fix" role="cell"><span class="lbl">Proposed fix</span>' + Home.esc(r.fix) +
-          '<span class="by">Proposed by: ' + Home.esc(r.proposed_by) + " " + Badge.html(KIND[r.proposer_kind]) + "</span>" +
+          '<span class="by">Proposed by: ' + Home.esc(r.proposed_by) + ' <span class="badge conf conf-' + KIND[r.proposer_kind][0] + '">' + KIND[r.proposer_kind][1] + "</span></span>" +
           '<span class="src">Source: ' + Home.srcLinks(r.sources) + "</span></div></div>";
     }).join("");
     done = true;
@@ -115,3 +115,23 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<div class="demand"><span class="n">' + (i + 1) + "</span><h3>" + Home.esc(d.title) + "</h3><p>" + Home.esc(d.summary) + '</p><p class="who"><b>Who asks:</b> ' + Home.esc(d.who) + "</p></div>";
   }).join("");
 });
+
+/* ---------- What other countries learned ---------- */
+(function () {
+  var built = false;
+  Home.renderPrecedents = function () {
+    var box = document.getElementById("prec-cards");
+    if (built || !box || !window.PRECEDENTS) return;
+    box.innerHTML = PRECEDENTS.map(function (p) {
+      return '<article class="prec"><h3>' + Home.esc(p.country) + ' <span class="yrs">' + Home.esc(p.years) + "</span></h3>" +
+        '<p class="bc">' + Home.esc(p.broadcaster) + "</p>" +
+        '<p><span class="lbl">Presented as</span>' + Home.esc(p.framed_as) + "</p>" +
+        '<p><span class="lbl">What happened</span>' + Home.esc(p.what_happened) + " " + Badge.html(p.confidence) + "</p>" +
+        '<p><span class="lbl">Reversed?</span>' + Home.esc(p.reversed_note) + "</p>" +
+        '<p class="lesson"><span class="lbl">Lesson</span>' + Home.esc(p.lesson) + " " + Badge.html("judgement") + "</p>" +
+        '<p class="uk-eq"><span class="lbl">UK equivalent</span>' + Home.esc(p.uk_equivalent) + "</p>" +
+        '<p class="src">Sources: ' + Home.srcLinks(p.sources) + "</p></article>";
+    }).join("");
+    built = true;
+  };
+})();

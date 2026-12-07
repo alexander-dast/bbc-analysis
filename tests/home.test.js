@@ -174,3 +174,59 @@ test("scandals are inside a closed <details>", async () => {
   assert.deepEqual(d, { open: false, items: 8 });
   await page.close();
 });
+
+/* ---------- Task 9: context, precedents, futures, explore ---------- */
+test("#context has 4 cards and a 'Checked' date", async () => {
+  const page = await open({});
+  const r = await page.$eval("#context", (s) => ({ n: s.querySelectorAll(".ctx .c").length, t: s.innerText }));
+  assert.equal(r.n, 4);
+  assert.match(r.t, /Checked 7 December 2026/);
+  await page.close();
+});
+
+test("5 precedent cards, each badged; OFF shows a UK equivalent on each", async () => {
+  const page = await open({ bbc: "on" });
+  const get = () => page.$$eval("#precedents .prec", (ps) => ps.map((p) => ({ badge: !!p.querySelector(".badge.conf"),
+    uk: p.querySelector(".uk-eq").offsetParent !== null })));
+  const on = await get();
+  assert.equal(on.length, 5);
+  assert.ok(on.every((p) => p.badge && !p.uk));
+  await page.click(".hero [data-bbc-switch]");
+  assert.ok((await get()).every((p) => p.uk));
+  await page.close();
+});
+
+test("at 390px the Europe table rows stack with no sideways scroll", async () => {
+  const page = await open({ width: 390 });
+  const r = await page.$eval("#precedents table.t", (t) => ({ sw: t.scrollWidth, cw: t.clientWidth,
+    display: getComputedStyle(t.querySelector("tbody tr")).display }));
+  assert.equal(r.display, "block");
+  assert.ok(r.sw <= r.cw + 1, JSON.stringify(r));
+  await page.close();
+});
+
+test("scenario D is visible only when OFF", async () => {
+  const page = await open({ bbc: "on" });
+  const vis = () => page.$eval("#future .scen .s.d", (e) => e.offsetParent !== null);
+  assert.equal(await vis(), false);
+  await page.click(".hero [data-bbc-switch]");
+  assert.equal(await vis(), true);
+  assert.equal(await page.$$eval("#future .opts .o .takes", (t) => t.length), 4);
+  await page.close();
+});
+
+test("explore hub links to all 9 other pages and keeps ?bbc state", async () => {
+  const page = await open({ bbc: "off" });
+  const hrefs = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href")));
+  const pages = ["money.html", "local.html", "tv.html", "news.html", "studios.html", "locations.html", "competition.html", "music.html", "debate.html"];
+  assert.deepEqual(hrefs.map((h) => h.split("?")[0]).sort(), pages.sort());
+  for (const h of hrefs) assert.match(h, /\?bbc=off$/);
+  await page.close();
+});
+
+test("section order", async () => {
+  const page = await open({});
+  const ids = await page.$$eval("main > section[id]", (s) => s.map((e) => e.id));
+  assert.deepEqual(ids, ["day", "dark", "miss", "honest", "debate", "context", "precedents", "future", "explore"]);
+  await page.close();
+});
