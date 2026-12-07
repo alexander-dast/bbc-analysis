@@ -12,8 +12,11 @@
   S.forEach(function (s) {
     window.CardSpecs["st-" + s.id] = function (on) {
       var o = O[s.ownerGroup] || {};
+      var facts = [["Big break", s.brk], ["Owned by", s.owner + (o.where ? " (" + o.where + ")" : "")]];
+      if (s.founded) facts.unshift(["Founded", String(s.founded) + (s.city ? ", " + s.city : "")]);
       return { kicker: "Studios that grew from the BBC", title: s.name, figure: "",
-        body: "Big break: " + s.brk + ". " + (on ? "Owned today by " + s.owner + (o.where ? " (" + o.where + ")" : "") + "." : "Without the BBC: " + s.without),
+        viz: { type: "facts", items: facts },
+        body: on ? s.who : "Without the BBC: " + s.without,
         criticism: "", source: (s.src || []).slice(0, 2).map(function (l) { return l[0]; }).join("; ") + ". Dependence label is our judgement" };
     };
   });

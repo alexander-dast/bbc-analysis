@@ -235,4 +235,50 @@
     }
   });
   window.addEventListener("load", function () { setTimeout(Share.reveal, 60); });
+
+  /* ---------- Reading progress, and big numbers that count up when they come into view ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.createElement("div"); bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true");
+    var top = document.querySelector(".topbar");
+    if (top) top.appendChild(bar);
+    var ticking = false;
+    function prog() {
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+    prog();
+
+    if (!window.IntersectionObserver || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var RE = /^([^\d]*?)(\d{1,3}(?:,\d{3})*|\d+)(\.\d+)?([^\d]*)$/;
+    function count(el) {
+      var final = el.textContent, m = RE.exec(final.trim());
+      if (!m || el.dataset.counted) return;
+      el.dataset.counted = "1";
+      var whole = +m[2].replace(/,/g, ""), dec = m[3] ? m[3].length - 1 : 0, target = whole + (m[3] ? +m[3] : 0);
+      if (target < 2 || /^\d{4}$/.test(m[2]) && !m[1] && !m[4]) return; /* skip years and tiny numbers */
+      var t0 = null, dur = 900;
+      el.setAttribute("aria-label", final);
+      function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = target * e;
+        var s = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-GB");
+        el.textContent = k < 1 ? m[1] + s + m[4] : final;
+        if (k < 1) requestAnimationFrame(step); else el.removeAttribute("aria-label");
+      }
+      requestAnimationFrame(step);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); count(e.target); } });
+    }, { threshold: 0.6 });
+    function watch() {
+      document.querySelectorAll("main .big, main .callout > b, main .nc-s > b, main .mk-stat > b, main .fig, main .stat b").forEach(function (el) {
+        if (el.dataset.watched || el.children.length) return;
+        el.dataset.watched = "1"; io.observe(el);
+      });
+    }
+    watch();
+    setTimeout(watch, 500);
+  });
 })();
