@@ -87,3 +87,22 @@
     if (tally) tally.textContent = n + " of " + TOUCHPOINTS.length + " moments have no free, ad-free replacement";
   };
 })();
+
+/* ---------- What needs fixing (identical in both switch states) ---------- */
+(function () {
+  var KIND = { independent: "counted", bbc: "bbc", advocacy: "advocacy", this_site: "judgement" };
+  var done = false;
+  Home.renderReforms = function () {
+    var box = document.getElementById("reforms");
+    if (done || !box || !window.REFORMS) return;
+    box.innerHTML = REFORMS.map(function (r) {
+      return '<div class="reform" role="row">' +
+        '<div class="cell prob" role="cell"><span class="lbl">Problem</span><b>' + Home.esc(r.problem) + "</b></div>" +
+        '<div class="cell fig" role="cell"><span class="lbl">The figure</span>' + Home.esc(r.figure) + " " + Badge.html(r.confidence) + "</div>" +
+        '<div class="cell fix" role="cell"><span class="lbl">Proposed fix</span>' + Home.esc(r.fix) +
+          '<span class="by">Proposed by: ' + Home.esc(r.proposed_by) + " " + Badge.html(KIND[r.proposer_kind]) + "</span>" +
+          '<span class="src">Source: ' + Home.srcLinks(r.sources) + "</span></div></div>";
+    }).join("");
+    done = true;
+  };
+})();

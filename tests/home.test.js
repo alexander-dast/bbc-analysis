@@ -137,3 +137,40 @@ test("#miss names the study as BBC-commissioned", async () => {
   assert.match(await visibleText(page, "#miss"), /BBC-commissioned study/);
   await page.close();
 });
+
+/* ---------- Task 6: What needs fixing ---------- */
+test("#honest is identical ON and OFF", async () => {
+  const page = await open({ bbc: "on" });
+  const a = await page.$eval("#honest", (e) => e.innerText);
+  await page.click(".hero [data-bbc-switch]");
+  await page.waitForTimeout(100);
+  const b = await page.$eval("#honest", (e) => e.innerText);
+  assert.equal(a, b);
+  assert.match(a, /These problems exist either way\./);
+  await page.close();
+});
+
+test("reform table has 8 rows, each with proposer and kind label", async () => {
+  const page = await open({});
+  const rows = await page.$$eval("#reforms .reform", (rs) => rs.map((r) => ({
+    by: (r.querySelector(".by") || {}).textContent || "", kind: !!r.querySelector(".badge.conf") })));
+  assert.equal(rows.length, 8);
+  for (const r of rows) assert.ok(r.by.length > 3 && r.kind, JSON.stringify(r));
+  await page.close();
+});
+
+test("rows proposed by this site say 'This site's proposal'", async () => {
+  const page = await open({});
+  const r = await page.evaluate(() => ({ n: REFORMS.filter((x) => x.proposer_kind === "this_site").length,
+    shown: [...document.querySelectorAll("#reforms .reform")].filter((e) => /This site's proposal/.test(e.textContent)).length }));
+  assert.ok(r.n > 0);
+  assert.equal(r.shown, r.n);
+  await page.close();
+});
+
+test("scandals are inside a closed <details>", async () => {
+  const page = await open({});
+  const d = await page.$eval("#honest details.scandals", (e) => ({ open: e.open, items: e.querySelectorAll("ol.tl li").length }));
+  assert.deepEqual(d, { open: false, items: 8 });
+  await page.close();
+});
