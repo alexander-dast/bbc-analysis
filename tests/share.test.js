@@ -167,6 +167,7 @@ test("image cards draw spec.image as a photo banner when a page provides one", a
   await page.evaluate(() => { window.CardSpecs = window.CardSpecs || {}; window.CardSpecs.day = () => ({ kicker: "Test", title: "Photo card", body: "", source: "", image: { src: "assets/art/derry-girls.jpg", credit: "Photo credit" } }); });
   await page.click("#day .sec-head .share-btn");
   await page.click('.share-menu [data-act="card"]');
+  await page.waitForSelector(".card-dlg[open]");
   await page.waitForFunction(() => /^blob:/.test(document.querySelector('.card-dlg [data-act="download"]').href));
   /* the banner under the masthead is the photo, so it isn't the flat red of the background */
   const px = await page.$eval(".card-dlg canvas", (c) => Array.from(c.getContext("2d").getImageData(540, 200, 1, 1).data));
