@@ -2,7 +2,8 @@
 
 A static website with several pages that share one **BBC funding ON/OFF switch**:
 
-- `index.html` (**Landscape**): what BBC funding pays for across UK media, and what is lost or changes when it is switched off. It also shows a viewing-share chart and an "it isn't working perfectly either" section.
+- `index.html` (**What we'd lose**): the landing page. It leads with the message "Fix the BBC. Don't switch off what you'd miss by breakfast.", then: a day with the BBC (10 everyday moments), what goes dark (13 areas of national life, each with a fair criticism), what people miss, what needs fixing (identical in both switch states, with a table of problems and proposed fixes), who wants what, where things stand (date-stamped), what other countries learned, funding futures, and links to every page. Content lives in `data/touchpoints.js`, `data/domains.js`, `data/reforms.js`, `data/actors.js` and `data/precedents.js`, rendered by `assets/home.js`.
+- `debate.html` (**Who wants what**): the three different demands behind "end the BBC", eleven groups pushing for change with what each actually asks for and how much influence it has, who would gain from a smaller BBC, the pressure from Washington, who funds the campaigns, and what is still unknown. Switching the BBC off shows whether that goes further than each group asks. Data: `data/actors.js`.
 - `news.html` (**On the Record**): landmark BBC journalism from 1984 to 2025, grouped by decade, with the BBC's own failures alongside. Each story has what happened next, a "without the BBC" judgement and source links. Switching the BBC off greys out or hides the stories.
 - `money.html` (**The money**): where the £180 licence fee goes, line by line, from the BBC Annual Report 2025/26 (via the NAO), with a TV genre split, money passed outside the BBC (World Service, S4C, local democracy reporters), what each licence fee deal since 2010 added, and the BBC's older per-month splits. It also covers where the BBC's money comes from (licence fee, BBC Studios, the Foreign Office grant), who pays and who doesn't (licences, evasion, collection, prosecutions), and the funding options for the next Charter with a European comparison. Every figure is linked to its source on the page. Figures live in `assets/money.js` and `assets/money-more.js`.
 - `local.html` (**Close to Home**): how UK local news is funded and how fast it has shrunk, the BBC-funded Local Democracy Reporting Service (165 reporters, who employs them, its history), the BBC's own local radio, TV and online news, the argument that the BBC crowds local publishers out, the evidence on why local news matters, and the proposals for the next Charter. Figures live in `assets/local.js`; `assets/charts.js` holds the small bar-chart helpers it shares with `money.html`.
@@ -25,6 +26,12 @@ Open `index.html` directly in a browser. Or serve the folder:
 Any static host works. Upload the whole folder.
 - **GitHub Pages**: push the folder to a repository, then go to Settings → Pages → deploy from branch.
 - **Netlify or Cloudflare Pages**: drag and drop the folder, or connect the repository. There is no build command, and the publish directory is the folder root.
+
+## Confidence badges
+Every figure on the landing page and `debate.html` carries a badge saying where it comes from: **Independent** (regulators, official statistics, independent research), **BBC's own figure**, **Campaign group**, **Industry-funded**, or **Our judgement**. `assets/badges.js` renders them. Claims the research flagged for checking, and the verdict on each, are in `docs/research/claims-check.md`.
+
+## Tests
+Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
 ## How the switch works
 `assets/common.js` stores the state in `localStorage`, so it carries between pages, and in the URL (`?bbc=off`), so a link opens in the same state.
@@ -53,7 +60,7 @@ The involvement labels are this project's own research:
 
 Producer notes and genres are in `tools/make_data.py`. To correct a show's label, edit that file or `barb_raw.txt` and rerun the script.
 
-Landscape figures are written into `index.html`, with their sources on each card. Anything marked "estimate" is modelled or self-reported. The "without the BBC" view is an illustration, not a forecast.
+Landing-page figures live in the `data/` files named above, each with its sources and a confidence badge. The "without the BBC" lines and replacement ratings are this site's own judgement, not a forecast. The licence fee and presenter pay charts now live on `money.html` (`assets/fee-pay.js`) and the viewing-share chart on `competition.html` (`assets/viewing.js`).
 
 ## Not affiliated
 

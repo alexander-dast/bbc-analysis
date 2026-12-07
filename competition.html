@@ -14,7 +14,7 @@
   <div class="wrap">
     <a class="brand" href="competition.html" data-keep-state><span class="tag">FAIR PLAY</span><span class="bt">The BBC and its rivals</span> <small>independent, unofficial</small></a>
     <nav class="nav" aria-label="Pages">
-      <a href="index.html" data-keep-state>Landscape</a>
+      <a href="index.html" data-keep-state>What we'd lose</a>
       <a href="money.html" data-keep-state>The money</a>
       <a href="local.html" data-keep-state>Local news</a>
       <a href="tv.html" data-keep-state>TV top 10s</a>
@@ -23,6 +23,7 @@
       <a href="locations.html" data-keep-state>Locations</a>
       <a href="competition.html" aria-current="page" data-keep-state>Competition</a>
       <a href="music.html" data-keep-state>Music</a>
+      <a href="debate.html" data-keep-state>Who wants what</a>
     </nav>
     <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
@@ -87,6 +88,23 @@
   <p class="note">Sources: <a href="https://assets.publishing.service.gov.uk/media/5a80a6a840f0b62305b8c5f6/FINAL_-_BBC_market_impact_assessment.pdf">Oliver &amp; Ohlbaum and Oxera for DCMS (2016)</a>, p.8 and pp.17–22; <a href="https://researchonline.lse.ac.uk/id/eprint/80911/1/What%20if%20there%20were%20no%20BBC%20TV_%20_%20LSE%20Media%20Policy%20Project.pdf">Enders and Barwise (2015)</a>, citing PwC and Reuters Institute modelling. These figures are ten years old: no newer study covers every market at once. They are estimates, not measurements.</p>
 </div></section>
 
+<section id="viewing"><div class="wrap">
+  <h2>Where the nation's viewing goes</h2>
+  <p class="sub">Share of all in-home TV and video viewing in 2025. <span class="off-only">With the BBC off, its 18% is shared out between everyone else in proportion to their current size.</span></p>
+  <div class="share-wrap">
+    <div class="share-row"><div class="rl">2025</div><div class="bar" id="bar-now" aria-label="Viewing share in 2025"></div></div>
+    <div class="share-row"><div class="rl"><span class="on-only">With the BBC off</span><span class="off-only">Without the BBC</span></div><div class="bar" id="bar-off" aria-label="Viewing share without the BBC"></div></div>
+    <div class="legend">
+      <span><i style="background:var(--bbc)"></i>BBC</span>
+      <span><i style="background:var(--psb)"></i>Other UK public service (ITV, Channel 4)</span>
+      <span><i style="background:var(--global)"></i>Global platforms (YouTube, Netflix, Disney+, Amazon)</span>
+      <span><i style="background:var(--other)"></i>Everything else</span>
+    </div>
+    <div class="callouts" id="callouts"></div>
+    <p class="note src-list">Source: <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-uk-report.pdf" target="_blank" rel="noopener">Ofcom Media Nations 2026</a>, share of in-home video viewing. The "without" bar is an assumption, not a forecast. In reality, global platforms would probably gain more than their share, because they are where younger viewers already go.</p>
+  </div>
+</div></section>
+
 <section id="local" class="band-black"><div class="wrap">
   <h2>Local news: the sharpest argument</h2>
   <p class="sub">Local papers have lost most of their print readers and many of their journalists. Over the same years the BBC's local websites grew. Publishers say that's no coincidence. Ofcom looked and couldn't prove it either way.</p>
@@ -145,5 +163,6 @@
 <script src="data/competition.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/competition.js"></script>
+<script src="assets/viewing.js"></script>
 </body>
 </html>

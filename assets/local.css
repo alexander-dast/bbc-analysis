@@ -1,6 +1,6 @@
 /* Close to Home (local.html) and shared stat rows. Builds on style.css and money.css. */
 .brand .bt{color:#fff}
-.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:#000;border:2px solid #000}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;background:#000;border:2px solid #000}
 .stat-row .st{background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px}
 .stat-row .st b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--red)}
 .stat-row .st span{font-size:14.5px;color:var(--ink-2)}

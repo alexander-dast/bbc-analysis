@@ -1,0 +1,120 @@
+/* Landing page sections (index.html) */
+.badge.conf{margin-left:6px;font-size:10.5px;text-transform:none;letter-spacing:.02em;background:#fff}
+.badge.conf-counted{color:#000;border:1px solid #000}
+.badge.conf-bbc{color:#444;border:1px solid #777;background:#f1f1f1}
+.badge.conf-advocacy,.badge.conf-industry{color:#333;border:1px dashed #333}
+.badge.conf-judgement{color:#333;border:1px dotted #555;font-style:italic}
+.badge-legend{font-size:13px;margin:14px 0 0;color:#fff}
+.badge-legend .badge.conf{margin:2px 4px 2px 0}
+.hero .jump a{min-height:44px;display:inline-flex;align-items:center}
+
+/* What goes dark */
+.dark-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+.dtile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);transition:background .3s,color .3s}
+.dtile summary{list-style:none;cursor:pointer;padding:14px 16px 6px;display:flex;flex-direction:column-reverse;gap:4px;min-height:44px}
+.dtile summary::-webkit-details-marker{display:none}
+.dtile h3{margin:0;font-size:18px;line-height:1.25}
+.dtile .fig{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--red)}
+.dtile .body{padding:0 16px 14px;font-size:15px}
+.dtile .body p{margin:8px 0}
+.dtile .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.dtile .src{font-size:12.5px;color:var(--ink-3)}
+.dtile .off-line,.dtile .repl{display:none}
+.bbc-off .dtile .off-line,.bbc-off .dtile .repl{display:block}
+.bbc-off .dtile .on-text .badge{opacity:.8}
+.dtile .who{display:block;font-size:13.5px;color:inherit;opacity:.85;margin-top:4px}
+.dtile .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.dtile.dark.repl-none{background:#111;color:#eee;border-top-color:#444}
+.dtile.dark.repl-partial{background:#d6d6d6;color:#111;border-top-color:#777}
+.dtile.dark .fig{color:inherit;opacity:.6}
+.dtile.dark.repl-none a{color:#fff}
+.dtile.dark.repl-none .criticism{border-left-color:#fff;color:#ddd}
+.dtile.dark.repl-none .src{color:#ccc}
+.dark-summary{font-weight:800;font-size:18px;margin-top:18px}
+@media (max-width:600px){.dtile summary{flex-direction:row-reverse;justify-content:space-between;align-items:center}.dtile .fig{font-size:24px}.dtile summary::after{content:"+";font-weight:800;margin-left:8px}.dtile[open] summary::after{content:"−"}}
+
+/* A day with the BBC */
+ol.day{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--red)}
+ol.day .moment{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0 14px 16px;border-bottom:1px solid var(--line);position:relative}
+ol.day .moment::before{content:"";position:absolute;left:-8px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #fff}
+ol.day .time{font-weight:800;font-size:20px;letter-spacing:-.01em}
+ol.day h3{margin:0 0 4px;font-size:18px}
+ol.day p{margin:4px 0;font-size:15px}
+ol.day .src{font-size:12.5px;color:var(--ink-3)}
+ol.day .repl,ol.day .off-text{display:none}
+.bbc-off ol.day .repl,.bbc-off ol.day .off-text{display:block}
+.bbc-off ol.day .on-text{text-decoration:line-through;color:var(--ink-3)}
+.bbc-off ol.day .moment::before{background:#888}
+.bbc-off ol.day .moment.repl-none{background:#111;color:#eee}
+.bbc-off ol.day .moment.repl-none .src,.bbc-off ol.day .moment.repl-none .on-text{color:#bbb}
+.bbc-off ol.day .moment.repl-none a{color:#fff}
+.bbc-off ol.day .moment.repl-partial{background:#e4e4e4}
+ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.day-tally{font-weight:800;font-size:18px;margin-top:16px}
+.day-cost{font-weight:800;margin-top:14px}
+@media (max-width:600px){ol.day .moment{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* What people miss */
+.miss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-top:20px}
+.miss-grid .m{background:#fff;border-top:4px solid #000;padding:16px}
+.miss-grid .m b.big{display:block;font-size:40px;line-height:1;font-weight:800;color:var(--red);margin-bottom:8px}
+.miss-grid .m p{margin:6px 0;font-size:15px}
+.bbc-off .miss-grid .missed{background:#fff6c8;outline:2px solid #000}
+
+/* What needs fixing */
+#honest .either{font-weight:800;font-size:16px;color:#fff;border-left:4px solid var(--red-hot);padding-left:10px}
+.reforms{margin-top:20px;border-top:1px solid #333}
+.reform{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #333;font-size:15px}
+.reform .lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#aaa;margin-bottom:4px}
+.reform .by,.reform .src{display:block;margin-top:6px;font-size:13px;color:#ccc}
+.reform .src a{color:#fff}
+#honest .badge.conf{background:#fff}
+#honest details.scandals{margin-top:28px}
+#honest details.scandals summary{cursor:pointer;font-size:20px;font-weight:800;min-height:44px;display:flex;align-items:center}
+@media (max-width:760px){.reform{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* What other countries learned */
+.precs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin:20px 0 28px}
+.prec{border:1px solid var(--line);border-top:4px solid #000;padding:14px 16px;background:#fff;font-size:14.5px}
+.prec h3{margin:0;font-size:19px}.prec .yrs{font-weight:600;color:var(--ink-3);font-size:14px}
+.prec .bc{margin:2px 0 8px;color:var(--ink-3)}
+.prec p{margin:6px 0}
+.prec .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.prec .lesson{font-weight:700}
+.prec .src{font-size:12.5px;color:var(--ink-3)}
+.prec .uk-eq{display:none;background:#111;color:#fff;padding:8px 10px}
+.prec .uk-eq .lbl{color:#bbb}
+.bbc-off .prec .uk-eq{display:block}
+@media (max-width:600px){
+  #precedents table.t,#precedents table.t tbody,#precedents table.t tr,#precedents table.t td{display:block;overflow:visible}
+  #precedents table.t thead{display:none}
+  #precedents table.t tr{border-bottom:2px solid #000;padding:8px 0}
+  #precedents table.t td{border:0;padding:4px 0}
+  #precedents table.t td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+}
+/* Funding futures */
+#future .o .takes{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+#future .o .takes b{display:inline;font-size:inherit}
+#future .scen .s.d{display:none;background:#111;color:#fff}
+.bbc-off #future .scen .s.d{display:block}
+/* Explore */
+.explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
+.explore a.x{display:block;background:var(--red);color:#fff;text-decoration:none;padding:16px;min-height:44px}
+.explore a.x b{display:block;font-size:19px;margin-bottom:4px}
+.explore a.x span{font-size:14.5px}
+.explore a.x:hover,.explore a.x:focus-visible{background:#000}
+.bbc-off .explore a.x{background:#555}
+
+/* Final review fixes: readable OFF text, phone labels */
+#future .scen .s.d h3,#future .scen .s.d p,#future .scen .s.d a,#future .scen .s.d b{color:#fff}
+.dtile.dark.repl-partial .src,.dtile.dark.repl-partial .src a{color:#333}
+.bbc-off ol.day .moment.repl-partial .src,.bbc-off ol.day .moment.repl-partial .src a,.bbc-off ol.day .moment.repl-partial .on-text{color:#444}
+ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.bbc-off ol.day .moment.repl-none .criticism{border-left-color:#fff;color:#ddd}
+.miss-grid .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2)}
+.dtile .repl-short{display:none}
+@media (max-width:600px){.bbc-off .dtile .repl-short{display:block;order:-1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;width:100%}}
+@media (max-width:600px){
+  .dtile summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;flex-direction:unset}
+  .dtile summary .fig{order:1}.dtile summary h3{order:2;font-size:16.5px}.dtile summary::after{order:3;margin:0}
+  .bbc-off .dtile .repl-short{order:4;grid-column:1/-1}
+}

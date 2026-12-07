@@ -7,13 +7,15 @@
 <meta name="description" content="An interactive look at what BBC funding pays for across UK media, and what changes if it is switched off.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/debate.css">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-state><span class="tag">SWITCH OFF</span><span class="bt">the BBC, explained</span> <small>independent, unofficial</small></a>
     <nav class="nav" aria-label="Pages">
-      <a href="index.html" aria-current="page" data-keep-state>Landscape</a>
+      <a href="index.html" aria-current="page" data-keep-state>What we'd lose</a>
       <a href="money.html" data-keep-state>The money</a>
       <a href="local.html" data-keep-state>Local news</a>
       <a href="tv.html" data-keep-state>TV top 10s</a>
@@ -22,6 +24,7 @@
       <a href="locations.html" data-keep-state>Locations</a>
       <a href="competition.html" data-keep-state>Competition</a>
       <a href="music.html" data-keep-state>Music</a>
+      <a href="debate.html" data-keep-state>Who wants what</a>
     </nav>
     <button class="switch" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
@@ -34,209 +37,71 @@
 <main>
 <div class="hero band-red"><div class="wrap">
   <div class="kicker"><span class="on-only">UK media today</span><span class="off-only">UK media with BBC funding cut</span></div>
-  <h1>What happens if you switch off the BBC?</h1>
-  <p class="lede">The licence fee pays for far more than BBC One. It trains crews, funds local reporters, backs new production companies and keeps a share of UK drama British-made. Flip the switch to see what goes with it.</p>
+  <h1>Fix the BBC. Don't switch off what you'd miss by breakfast.</h1>
+  <p class="lede">For about 49p a day, the BBC is the weather you check, the children's TV with no adverts, the radio that stays on when the power goes, and the news most of the country still turns to when something big happens. It has made serious mistakes, its funding is unfair to some households and its trust is slipping, so it needs real reform: fairer funding, tougher standards, and part of the money opened up to independent local journalism and creative media. Reform it and trim what others already do well, but don't switch off the things nobody else would replace.</p>
   <div class="hero-row">
     <button class="switch big" role="switch" aria-checked="true" data-bbc-switch aria-label="BBC funding">
       <span class="track"><span class="knob"></span></span>
       <span class="label">BBC funding<span class="switch-state">ON</span></span>
     </button>
     <p class="state-line" aria-live="polite">
-      <span class="on-only"><b>Funding on.</b> 23.3 million households pay £180 a year, which raised £3.88bn in 2025/26.</span>
-      <span class="off-only"><b>Funding off.</b> No licence fee, and no £3.88bn. Figures marked <span class="badge est">estimate</span> come from modelling, not counts.</span>
+      <span class="on-only"><b>Funding on.</b> About 49p a day per household. 81% of adults use it every week. <span class="badge conf conf-bbc">BBC's own figure</span></span>
+      <span class="off-only"><b>Funding off.</b> You keep 49p a day. Here's what goes with it.</span>
     </p>
   </div>
-  <nav class="jump" aria-label="On this page"><a href="#context">Where things stand</a><a href="#landscape">What the money pays for</a><a href="#spend">Where the money goes</a><a href="#fee">The licence fee</a><a href="#journalism">Journalism</a><a href="#viewing">Viewing</a><a href="#pay">Presenter pay</a><a href="#europe">Europe</a><a href="#honest">Failures</a><a href="#future">Funding futures</a><a href="tv.html" data-keep-state>TV top 10s</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#day">A day with the BBC</a><a href="#dark">What goes dark</a><a href="#miss">What people miss</a><a href="#honest">What needs fixing</a><a href="#debate">Who wants what</a><a href="#precedents">Other countries</a><a href="#future">Funding futures</a><a href="#explore">Explore</a></nav>
+  <p class="badge-legend" id="badge-legend"></p>
 </div></div>
 
-<section id="context" class="band-black"><div class="wrap">
-  <h2>Where things stand</h2>
-  <p class="sub">The BBC's Royal Charter runs out at the end of 2027. The government is deciding how to pay for it from 2028, and the first option it floated has gone down badly.</p>
-  <div class="ctx">
-    <div class="c"><div class="d">31 Dec 2027</div><b>The Charter ends</b><p>The Charter sets what the BBC must do and how it's funded. The next one starts on 1 January 2028.</p></div>
-    <div class="c"><div class="d">Before Christmas 2026</div><b>White Paper due</b><p>It will set out governance, regulation and funding from 2028. Ministers say no decision has been made.</p></div>
-    <div class="c"><div class="d">Dec 2026</div><b>Streaming fee backlash</b><p>Reports say the fee could fall to £150 if it's extended to people who only use streaming services. About 70% of the public oppose that extension (YouGov), and the US government has objected. A household levy is reportedly back under consideration.</p></div>
-    <div class="c"><div class="d">2025/26</div><b>Fewer payers</b><p>Licences fell by 540,000 in a year, to 23.3m. 3.7m households say they don't need one.</p></div>
-    <div class="c"><div class="d">By March 2029</div><b>£500m more savings</b><p>The BBC plans up to 2,000 job cuts, about one in ten jobs. Director-General Matt Brittin says no programme or channel can be guaranteed to exist forever.</p></div>
-    <div class="c"><div class="d">Nov 2025</div><b>Leadership resigns</b><p>Tim Davie and Deborah Turness quit after a Panorama edit of a Trump speech. Trust has been a problem since long before that.</p></div>
-  </div>
-  <p class="note src-list">Sources: <a href="https://www.gov.uk/government/consultations/britains-story-the-next-chapter-the-bbc-royal-charter-review-green-paper-and-public-consultation" target="_blank" rel="noopener">DCMS Charter Review green paper</a>, <a href="https://www.itv.com/news/2026-12-03/bbc-licence-fee-could-be-reduced-over-proposal-to-cover-streaming-reports-claim" target="_blank" rel="noopener">ITV News, 3 Dec 2026</a>, <a href="https://www.itv.com/news/2026-12-03/burnham-hints-bbc-licence-fee-may-be-reduced-after-streaming-extension-backlash" target="_blank" rel="noopener">ITV News on the backlash</a>, <a href="https://www.itv.com/news/2026-12-04/trump-administration-concerned-streamers-could-be-charged-bbc-licence-fee" target="_blank" rel="noopener">ITV News on the US objection and household levy, 4 Dec 2026</a>, <a href="https://www.techradar.com/entertainment/should-the-bbc-licence-fee-include-streaming-services-the-youtube-tax-debate-explained-as-critics-call-it-orwellian-and-backers-say-its-vital" target="_blank" rel="noopener">TechRadar on YouGov polling</a>, <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru on licence numbers</a>, <a href="https://www.irishtimes.com/business/2026/04/15/bbc-to-cut-one-in-10-jobs-in-radical-downsizing/" target="_blank" rel="noopener">Irish Times on job cuts</a>, <a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO on the savings timetable</a>, <a href="https://www.expressandstar.com/uk-news/matt-brittin-bbc-cannot-guarantee-any-programme-or-channel-will-exist-forever-9179298" target="_blank" rel="noopener">PA via Express &amp; Star on Brittin</a>, <a href="https://www.aljazeera.com/news/2025/11/10/why-have-bbc-bosses-resigned-over-a-trump-speech-edit" target="_blank" rel="noopener">Al Jazeera on the resignations</a>.</p>
+
+<section id="day" class="band-grey"><div class="wrap">
+  <h2>A day with the BBC</h2>
+  <p class="sub">Ten everyday moments, from the morning forecast to the World Service abroad. <span class="off-only">With the funding off, each moment shows what would replace it, if anything.</span></p>
+  <p class="day-tally off-only" id="day-tally"></p>
+  <ol class="day"></ol>
+  <p class="day-cost">Cost of today: about 49p. <span class="note">£180 a year divided by 365 days.</span></p>
 </div></section>
 
-<section id="landscape"><div class="wrap">
-  <h2>What the money pays for</h2>
-  <p class="sub">Each card shows today's figure. With the switch off, it shows what is lost or what changes.</p>
-  <div class="cards">
+<section id="dark"><div class="wrap">
+  <h2>What goes dark</h2>
+  <p class="sub">Thirteen parts of national life where the BBC is the main funder. Each tile gives today's figure and where it comes from, and a fair criticism. Switch the BBC off to see what goes and who notices first.</p>
+  <p class="dark-summary off-only" id="dark-summary"></p>
+  <div class="dark-grid" id="dark-grid"></div>
+  <p class="note">Whether something has a replacement is our judgement, based on the sources on each tile. "Partial" means a commercial or other service covers some of it, usually with adverts or a subscription.</p>
+</div></section>
 
-    <article class="card">
-      <div class="cat">The bill</div>
-      <div class="v-on"><div class="big">£180</div><div class="what">a year per household, about £15 a month. 23.3m licences raised £3.88bn in 2025/26.</div></div>
-      <div class="v-off"><div class="big">£0</div><div class="what">You keep £15 a month. Everything below loses its main funder.</div></div>
-      <div class="src">Sources: <a href="https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627" target="_blank" rel="noopener">GOV.UK, 2026/27 fee</a>; <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a> (PDF p.66)</div>
-    </article>
-    <article class="card">
-      <div class="cat">Reach</div>
-      <div class="v-on"><div class="big">81%</div><div class="what">of UK adults use BBC TV, iPlayer, radio or online each week, free at the point of use. That is down from 90% in 2021/22.</div></div>
-      <div class="v-off"><div class="big">30%</div><div class="what">of homes have no subscription streamer. They would rely on ad-funded channels and YouTube.</div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a>; <a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO, BBC savings and reinvestment (Nov 2026)</a>; <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-uk-report.pdf" target="_blank" rel="noopener">Ofcom Media Nations 2026</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">UK-made TV</div>
-      <div class="v-on"><div class="big">£2.55bn</div><div class="what">spent by the BBC on content in 2025/26. Public service broadcasters account for 71% of investment in original UK content.</div></div>
-      <div class="v-off"><div class="big">−49p</div><div class="what">or more, lost from new UK-made programmes for every £1 cut from BBC TV, because commercial channels don't fill the gap. Based on 2015 PwC modelling, which its authors call a rough guide. <span class="badge est">estimate</span></div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a> (PDF p.66); <a href="https://www.everyonetv.co.uk/sites/default/files/2026-08/PSBs%20and%20the%20Production%20Pipeline.pdf" target="_blank" rel="noopener">Oliver &amp; Ohlbaum for Everyone TV (2026)</a>; <a href="https://researchonline.lse.ac.uk/id/eprint/80911" target="_blank" rel="noopener">Enders Analysis, What if there were no BBC TV? (2015)</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">High-end drama</div>
-      <div class="v-on"><div class="big">81%</div><div class="what">of the £4.03bn spent making high-end TV in the UK in 2025 came from overseas productions (£3.26bn), mostly US studios and streamers. UK shows spent £688m.</div></div>
-      <div class="v-off"><div class="big">&gt;81%</div><div class="what">The inward money stays, but the UK-commissioned share shrinks. More UK crews work on shows decided abroad. <span class="badge est">estimate</span></div></div>
-      <div class="src">Source: <a href="https://www.bfi.org.uk/news/official-bfi-statistics-2025" target="_blank" rel="noopener">BFI official statistics 2025</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Local news</div>
-      <div class="v-on"><div class="big">165</div><div class="what">local democracy reporters, funded by the BBC and employed by local news publishers to cover councils. Their stories are free to the BBC and more than 1,000 other titles. There are also 39 BBC local radio stations in England.</div></div>
-      <div class="v-off"><div class="big">0</div><div class="what">BBC-funded council reporters. The scheme passed 500,000 published stories in August 2025.</div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a> (PDF p.26); <a href="https://pressgazette.co.uk/publishers/regional-newspapers/local-democracy-reporter-contracts-ldr-cost-profit/" target="_blank" rel="noopener">Press Gazette</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Children</div>
-      <div class="v-on"><div class="big">3.4m</div><div class="what">7 to 11 year olds watch Newsround in school. 70% of under-16s use the BBC each week.</div></div>
-      <div class="v-off"><div class="big">None</div><div class="what">No ad-free, UK-made children's news. Children's viewing shifts further to YouTube and global apps.</div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6940360b5cc812f50aa4221c/E03454201_BBC_Charter_Review_2025_Accessible.pdf" target="_blank" rel="noopener">DCMS Charter Review green paper (Dec 2025)</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">World Service</div>
-      <div class="v-on"><div class="big">313m</div><div class="what">people a week in 2024/25, in English and 42 other languages. Its funding has fallen 21% in real terms since 2021/22, mainly because the licence fee share was cut.</div></div>
-      <div class="v-off"><div class="big">At risk</div><div class="what">The licence fee was due to pay £221m of its 2025/26 budget. Without it, the World Service would rely on the Foreign Office grant (£137m).</div></div>
-      <div class="src">Sources: <a href="https://www.nao.org.uk/reports/the-bbc-world-services-savings-programme/" target="_blank" rel="noopener">NAO, BBC World Service savings (Nov 2025)</a>; <a href="https://assets.publishing.service.gov.uk/media/6940360b5cc812f50aa4221c/E03454201_BBC_Charter_Review_2025_Accessible.pdf" target="_blank" rel="noopener">DCMS Charter Review green paper</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Training</div>
-      <div class="v-on"><div class="big">1,000</div><div class="what">BBC apprentices trained by 2026, 80% of them outside London. Public service broadcasters commissioned 602 new independent production companies in the past decade.</div></div>
-      <div class="v-off"><div class="big">Narrower</div><div class="what">Fewer entry-level routes in. Global streamers mostly hire crews that someone else has already trained. <span class="badge est">estimate</span></div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a>; <a href="https://www.everyonetv.co.uk/sites/default/files/2026-08/PSBs%20and%20the%20Production%20Pipeline.pdf" target="_blank" rel="noopener">Oliver &amp; Ohlbaum for Everyone TV (2026)</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Nations and regions</div>
-      <div class="v-on"><div class="big">59%</div><div class="what">of BBC network TV spend is outside London, with production centres in Glasgow, Cardiff, Belfast, Salford, Bristol and Birmingham.</div></div>
-      <div class="v-off"><div class="big">London-first</div><div class="what">No quota for spending outside London. Hubs depend on whichever streamer is filming that year. <span class="badge est">estimate</span></div></div>
-      <div class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a> (PDF p.53)</div>
-    </article>
-    <article class="card">
-      <div class="cat">Economy</div>
-      <div class="v-on"><div class="big">£6.7bn</div><div class="what">economic output linked to the BBC in 2024/25, supporting about 79,000 jobs. <span class="badge est">BBC estimate</span></div></div>
-      <div class="v-off"><div class="big">Much lost</div><div class="what">Some would be replaced by commercial spending, but modelling suggests about half of the cut would not be. <span class="badge est">estimate</span></div></div>
-      <div class="src">Sources: <a href="https://northeastscreen.org/wp-content/uploads/2026/07/bbc-and-creative-industries-growth-economic-impact-report.pdf" target="_blank" rel="noopener">BBC economic impact report (BBC's own analysis, with help from EY)</a>; <a href="https://www.bcu.ac.uk/research/media-and-journalism/sir-lenny-henry-centre-for-media-diversity/blog/growth-for-whom-the-question-the-bbcs-economic-case-never-asks" target="_blank" rel="noopener">a critique from Birmingham City University</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Radio</div>
-      <div class="v-on"><div class="big">42.6%</div><div class="what">of UK radio listening is to the BBC, which reaches 30.9m people a week.</div></div>
-      <div class="v-off"><div class="big">Ads only</div><div class="what">Commercial radio (55.1% today) takes most listening. Ad-free speech, classical and specialist music stations lose their funding.</div></div>
-      <div class="src">Sources: <a href="https://www.rajar.co.uk/docs/2026_06/Q2%202026%20Chart%203%20BBC%20Comm%20Reach%20Share.pdf" target="_blank" rel="noopener">RAJAR, Q2 2026</a>; <a href="https://radiotoday.co.uk/2026/08/commercial-radio-passes-40m-as-bbc-falls-to-30-9m/" target="_blank" rel="noopener">RadioToday</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">News</div>
-      <div class="v-on"><div class="big">77%</div><div class="what">of adults use BBC News each month, or 80% counting social media. 65% of its users rate it highly for accuracy.</div></div>
-      <div class="v-off"><div class="big">Gone</div><div class="what">No universal, ad-free national news service. News reaches people mostly through commercial outlets and social feeds.</div></div>
-      <div class="src">Sources: <a href="https://www.ofcom.org.uk/siteassets/resources/documents/tv-radio-and-on-demand/bbc/bbc-annual-report/2026/bbc-annual-report-2025-26.pdf" target="_blank" rel="noopener">Ofcom Annual Report on the BBC 2025/26</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Music</div>
-      <div class="v-on"><div class="big">300,000</div><div class="what">artists registered with BBC Introducing, which plays 1,400 new tracks a week. The 2025 Proms reached 12m people on TV and drew over 7m streams.</div></div>
-      <div class="v-off"><div class="big">Silent</div><div class="what">No Introducing, no Proms as we know them, and no BBC orchestras. The BBC is one of the UK's biggest employers of musicians.</div></div>
-      <div class="src">Sources: <a href="https://www.bbc.co.uk/mediacentre/articles/2026/impact-of-the-bbc-music" target="_blank" rel="noopener">BBC Media Centre, Impact of the BBC: Music (2026)</a>; <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a> (PDF p.48)</div>
-    </article>
-    <article class="card">
-      <div class="cat">Languages</div>
-      <div class="v-on"><div class="big">£100.7m</div><div class="what">from the licence fee goes to the Welsh-language channel S4C in 2026/27. The BBC also runs BBC ALBA in Gaelic with MG Alba.</div></div>
-      <div class="v-off"><div class="big">Unfunded</div><div class="what">Minority-language TV would depend on separate grants from government.</div></div>
-      <div class="src">Sources: <a href="https://nation.cymru/news/s4c-seeks-above-inflation-funding-as-bbc-cuts-jobs-in-wales/" target="_blank" rel="noopener">Nation.Cymru</a>; <a href="https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627" target="_blank" rel="noopener">GOV.UK</a></div>
-    </article>
-    <article class="card">
-      <div class="cat">Exports</div>
-      <div class="v-on"><div class="big">£2.2bn</div><div class="what">revenue for BBC Commercial, which includes BBC Studios, in 2025/26, from Bluey to Strictly formats. It returned £377m to the BBC.</div></div>
-      <div class="v-off"><div class="big">Sold off?</div><div class="what">The commercial arm could survive and be sold, but the licence-fee shows it sells abroad would stop being made.</div></div>
-      <div class="src">Sources: <a href="https://www.broadcastnow.co.uk/broadcast-international/bbc-studios-revenues-stable-as-profits-rise/5218601.article" target="_blank" rel="noopener">Broadcast (Jul 2026)</a>; <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a></div>
-    </article>
-
+<section id="miss" class="band-grey"><div class="wrap">
+  <h2>What people miss</h2>
+  <p class="sub">Most people don't notice the BBC until it isn't there. The evidence on what they miss is about everyday things, not big ideas.</p>
+  <div class="miss-grid">
+    <div class="m missed"><b class="big">About 70%</b><p>of households who wanted to pay less or nothing changed their minds after nine days without the BBC. The things they missed most were the weather, CBeebies, recipes, local radio and having no adverts.</p><p class="criticism"><b>Fair criticism:</b> This was a BBC-commissioned study, so treat it with care. <span class="badge conf conf-bbc">BBC's own figure</span></p><p class="note src-list">Source: <a href="https://www.niemanlab.org/2022/05/the-bbc-commissions-a-study-to-show-what-life-without-the-bbc-would-be-like/" target="_blank" rel="noopener">Nieman Lab</a></p></div>
+    <div class="m"><b class="big">About 10p</b><p>an hour. The average adult uses the BBC for more than two hours a day, so the licence fee works out at roughly 10p for each hour of use. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> Heavy users get the best deal. Some households use the BBC little or not at all, and they would rightly pay less, which is why reform matters.</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise, Political Quarterly (2024)</a></p></div>
+    <div class="m"><b class="big">14%</b><p>of licence fee income goes on collection and lost evasion. Advertising carries hidden overheads of 20 to 25%, and subscription 20% or more, which would also need a price rise of at least 50%. <span class="badge conf conf-counted">Independent</span></p><p class="criticism"><b>Fair criticism:</b> The fee is cheap to collect partly because not paying is a criminal offence, which a former Culture Secretary called "morally reprehensible".</p><p class="note src-list">Source: <a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise (2024)</a>; <a href="https://sg.news.yahoo.com/almost-two-thirds-britons-want-153348402.html" target="_blank" rel="noopener">Yahoo/PA</a></p></div>
   </div>
 </div></section>
 
-<section id="spend" class="band-black"><div class="wrap">
-  <h2>Where the licence fee goes</h2>
-  <p class="sub">Most of the £180 pays for TV, radio and online programmes. Part of it also funds S4C, the World Service and local democracy reporters, and part pays for collecting the fee itself.</p>
-  <p><a class="btn" style="background:var(--red)" href="money.html" data-keep-state>See the full breakdown →</a></p>
-</div></section>
 
-<section id="fee" class="band-grey"><div class="wrap">
-  <h2>The licence fee in numbers</h2>
-  <p class="sub">The fee has risen, but fewer households pay it and inflation has eaten its value. Adjusted for inflation, the BBC's licence fee income fell by 26%, or £1.3bn, between 2016/17 and 2025/26.</p>
-  <div class="twocol">
-    <div class="chart"><h3>Annual licence fee, £</h3><p class="cap">Cash price each year, not adjusted for inflation</p><div id="ch-fee"></div></div>
-    <div class="chart"><h3>Licences in force, millions</h3><p class="cap">Peak of 26.2m in 2018, 23.3m now</p><div id="ch-lic"></div></div>
-  </div>
-  <p class="note src-list">Sources: <a href="https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627" target="_blank" rel="noopener">GOV.UK</a>; <a href="https://www.tvlicensing.co.uk/about/foi-licences-facts-and-figures-AB18" target="_blank" rel="noopener">TV Licensing</a>; <a href="https://en.wikipedia.org/wiki/TV_Licensing" target="_blank" rel="noopener">Wikipedia, TV Licensing</a> for the fee history and earlier licence counts; <a href="https://fullfact.org/culture-and-society/2-point-4-million-households-cancelled-licence-fee-claim/" target="_blank" rel="noopener">Full Fact</a>; <a href="https://assets.publishing.service.gov.uk/media/6a578e479e63154454413739/Licence_Fee_Trust_Statement_Accessible.pdf" target="_blank" rel="noopener">Licence Fee Trust Statement 2025/26</a>; <a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">National Audit Office, BBC savings and reinvestment (Nov 2026)</a>.</p>
-</div></section>
 
-<section id="viewing"><div class="wrap">
-  <h2>Where the nation's viewing goes</h2>
-  <p class="sub">Share of all in-home TV and video viewing in 2025. <span class="off-only">With the BBC off, its 18% is shared out between everyone else in proportion to their current size.</span></p>
-  <div class="share-wrap">
-    <div class="share-row"><div class="rl">2025</div><div class="bar" id="bar-now" aria-label="Viewing share in 2025"></div></div>
-    <div class="share-row"><div class="rl"><span class="on-only">With the BBC off</span><span class="off-only">Without the BBC</span></div><div class="bar" id="bar-off" aria-label="Viewing share without the BBC"></div></div>
-    <div class="legend">
-      <span><i style="background:var(--bbc)"></i>BBC</span>
-      <span><i style="background:var(--psb)"></i>Other UK public service (ITV, Channel 4)</span>
-      <span><i style="background:var(--global)"></i>Global platforms (YouTube, Netflix, Disney+, Amazon)</span>
-      <span><i style="background:var(--other)"></i>Everything else</span>
-    </div>
-    <div class="callouts" id="callouts"></div>
-    <p class="note src-list">Source: <a href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-uk-report.pdf" target="_blank" rel="noopener">Ofcom Media Nations 2026</a>, share of in-home video viewing. The "without" bar is an assumption, not a forecast. In reality, global platforms would probably gain more than their share, because they are where younger viewers already go.</p>
-  </div>
-</div></section>
 
-<section id="journalism" class="band-grey"><div class="wrap">
-  <h2>Journalism that changed things</h2>
-  <p class="sub">Undercover investigations take months, need lawyers and often make no money. The licence fee pays for many of them, from Winterbourne View to the Al Fayed investigation. The BBC has also got big stories badly wrong, which is covered <a href="#honest">further down</a>.</p>
-  <p><a class="btn" href="news.html" data-keep-state>See the stories →</a></p>
-</div></section>
 
-<section id="pay"><div class="wrap">
-  <h2>Presenter pay, in context</h2>
-  <p class="sub">The BBC is the only UK broadcaster that publishes everyone paid over £178,000 from the licence fee. In 2025/26 the list included 51 journalists. The BBC says its spending on stars paid over £500,000 has roughly halved in seven years. Commercial rivals publish no list, so their side depends on annual reports and press estimates.</p>
-  <div class="pay" id="pay-bars"></div>
-  <div class="legend" style="margin-top:12px"><span><i style="background:var(--red)"></i>BBC, published pay band</span><span><i style="background:#1c1c1c"></i>ITV, annual report</span><span><i style="background:repeating-linear-gradient(135deg,#7a7a7a 0 5px,#b3b3b3 5px 9px)"></i>Press report, unverified</span></div>
-  <p class="note src-list">BBC figures are the lower end of each published £5,000 band. Gary Lineker's figure is from his final full BBC year. The list excludes pay through independent producers or BBC Studios. Sources: <a href="https://assets.publishing.service.gov.uk/media/6a55f7fca4890e65cce64ea2/BBC_Annual_Report___Accounts_25_26_accessible__3_.pdf" target="_blank" rel="noopener">BBC Annual Report 2025/26</a>; <a href="https://www.itv.com/news/2026-07-14/scott-mills-was-bbcs-highest-earner-until-he-was-sacked" target="_blank" rel="noopener">ITV News</a>; <a href="https://pressgazette.co.uk/media-audience-and-business-data/highest-paid-bbc-journalists-2026-stephen-nolan/" target="_blank" rel="noopener">Press Gazette</a>; <a href="https://www.cityam.com/?p=2318567" target="_blank" rel="noopener">City AM on ITV plc's 2024 annual report</a>; <a href="https://www.nationalworld.com/culture/television/im-a-celebrity-ant-dec-paid-net-worth-3916521" target="_blank" rel="noopener">NationalWorld</a> for the Ant &amp; Dec figure, which ITV has never confirmed.</p>
-</div></section>
 
-<section id="europe"><div class="wrap">
-  <h2>How other countries pay</h2>
-  <p class="sub">Most of Europe still funds public broadcasting from a compulsory charge, and several have moved from a TV licence to a household levy that everyone pays, whatever they watch.</p>
-  <table class="t">
-    <thead><tr><th>Country</th><th>Broadcaster</th><th>How it's paid</th><th>Cost</th></tr></thead>
-    <tbody>
-      <tr class="uk"><td>UK</td><td>BBC</td><td>TV licence, needed only for live TV or iPlayer</td><td>£180 a year</td></tr>
-      <tr><td>Germany</td><td>ARD, ZDF</td><td>Household levy, paid by every home</td><td>€18.36 a month (€220 a year); €18.64 recommended from 2027 if the states agree</td></tr>
-      <tr><td>Switzerland</td><td>SRG SSR</td><td>Household levy. Voters rejected halving it in March 2026</td><td>CHF 335 a year, with a cut to CHF 312 planned from 2027</td></tr>
-      <tr><td>Italy</td><td>RAI</td><td>Charge added to electricity bills</td><td>€90 a year</td></tr>
-      <tr><td>France</td><td>France Télévisions</td><td>Licence scrapped in 2022, now paid from the state budget</td><td>No separate charge</td></tr>
-      <tr><td>Finland, Sweden</td><td>Yle, SVT</td><td>Income-linked public service tax</td><td>Varies with income</td></tr>
-    </tbody>
-  </table>
-  <p class="note src-list">Sources: <a href="https://www.zdfheute.de/politik/deutschland/rundfunkbeitrag-kef-empfehlung-anhebung-ard-zdf-100.html" target="_blank" rel="noopener">ZDF on the Rundfunkbeitrag</a>; <a href="https://www.srf.ch/news/schweiz/abstimmungen-8-3-2026/abstimmungen-vom-8-maerz-srg-initiative-scheitert-am-staendemehr" target="_blank" rel="noopener">SRF on the Swiss vote</a>; <a href="https://www.italiaoggi.it/economia-e-politica/attualita/canone-rai-2026-scadenza-del-30-aprile-e-regole-per-il-pagamento-ygazaxpr" target="_blank" rel="noopener">ItaliaOggi on the canone Rai</a>; <a href="https://en.wikipedia.org/wiki/Television_licence" target="_blank" rel="noopener">Wikipedia, Television licence</a> for France, Finland and Sweden. Amounts are for 2026 and change regularly.</p>
-</div></section>
+
 
 <section id="honest" class="band-black"><div class="wrap">
-  <h2>It isn't working perfectly either</h2>
-  <p class="sub">Keeping the BBC doesn't mean keeping it as it is. These numbers are why reform is needed whatever the switch says.</p>
+  <h2>What needs fixing</h2>
+  <p class="sub">Keeping the BBC doesn't mean keeping it as it is. These are the real problems, the evidence for each, and a fix someone has put forward.</p>
+  <p class="either">These problems exist either way. This section looks the same whether the switch is on or off.</p>
   <div class="honest">
-    <div class="item"><b>−26%</b><p>real-terms fall in licence fee income since 2016/17. The BBC is finishing a £700m savings programme and needs at least £500m more a year by March 2029.</p></div>
-    <div class="item"><b>73% → 61%</b><p>of 16 to 34 year olds who trust BBC TV news, 2018 to 2026. Older viewers' trust has held at about 70%.</p></div>
-    <div class="item"><b>−540,000</b><p>licences in a single year. 3.7m households now say they don't need one.</p></div>
-    <div class="item"><b>90% → 81%</b><p>of adults using the BBC each week, 2021/22 to 2025/26. Among 16 to 34s it fell from 81% to 63%.</p></div>
+    <div class="item"><b>−26%</b><p>real-terms fall in licence fee income since 2016/17. The BBC is finishing a £700m savings programme and needs at least £500m more a year by March 2029. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>73% → 61%</b><p>of 16 to 34 year olds who trust BBC TV news, 2018 to 2026. Older viewers' trust has held at about 70%. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>−540,000</b><p>licences in a single year. 3.7m households now say they don't need one. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="item"><b>90% → 81%</b><p>of adults using the BBC each week, 2021/22 to 2025/26. Among 16 to 34s it fell from 81% to 63%. <span class="badge conf conf-bbc">BBC's own figure</span></p></div>
   </div>
   <p class="note src-list">Sources: <a href="https://www.nao.org.uk/wp-content/uploads/2026/11/BBC-savings-and-reinvestment.pdf" target="_blank" rel="noopener">NAO (Nov 2026)</a>; <a href="https://www.ofcom.org.uk/siteassets/resources/documents/tv-radio-and-on-demand/bbc/bbc-annual-report/2026/trust-in-bbc-news-report.pdf" target="_blank" rel="noopener">Ofcom, Trust in BBC News (Nov 2026)</a>; <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru</a>.</p>
-  <h3 class="h3">Scandals that shaped the BBC</h3>
+  <p class="sub" style="margin-top:14px">The licence fee is worth 26% less in real terms than in 2016/17: see the full charts on <a href="money.html#fee" data-keep-state>The money</a>. The BBC is the only UK broadcaster that publishes what it pays its best-paid presenters: see <a href="money.html#pay" data-keep-state>presenter pay</a>.</p>
+  <h3 class="h3">Problems and proposed fixes</h3>
+  <div class="reforms" id="reforms" role="table" aria-label="Problems and proposed fixes"></div>
+  <details class="scandals"><summary>Scandals that shaped the BBC (8)</summary>
   <ol class="tl">
     <li><span class="y">2025</span><b>Panorama edit of Trump's 6 January speech</b><p>Panorama spliced together two parts of a speech made 50 minutes apart. The Director-General and the head of BBC News both resigned. <a class="more" href="https://www.aljazeera.com/news/2025/11/10/why-have-bbc-bosses-resigned-over-a-trump-speech-edit" target="_blank" rel="noopener">Read more</a></p></li>
     <li><span class="y">2025</span><b>Gaza documentary narrated by an official's son</b><p>The film didn't disclose that its child narrator's father was a Hamas-run ministry official. Ofcom found it materially misled viewers and made the BBC broadcast its finding. <a class="more" href="https://www.ofcom.org.uk/tv-radio-and-on-demand/broadcast-standards/ofcom-investigation-finds-bbc-gaza-documentary-in-breach-of-broadcasting-code" target="_blank" rel="noopener">Read more</a></p></li>
@@ -247,31 +112,85 @@
     <li><span class="y">2012</span><b>Jimmy Savile abuse and Newsnight's false McAlpine report</b><p>Abuse by the presenter was ignored for decades, and Newsnight then wrongly linked Lord McAlpine to child abuse. The Director-General resigned, and the Smith review followed in 2016. <a class="more" href="https://en.wikipedia.org/wiki/Jimmy_Savile_sexual_abuse_scandal" target="_blank" rel="noopener">Read more</a></p></li>
     <li><span class="y">2004</span><b>Hutton Inquiry into reporting on Iraq weapons claims</b><p>Lord Hutton criticised the BBC's report that the government had "sexed up" its Iraq dossier. The chair and the Director-General both resigned. <a class="more" href="https://en.wikipedia.org/wiki/Hutton_Inquiry" target="_blank" rel="noopener">Read more</a></p></li>
   </ol>
+  </details>
+</div></section>
+
+<section id="debate"><div class="wrap">
+  <h2>Few want the BBC gone. Many want it smaller.</h2>
+  <p class="sub">Calls to "end the BBC" usually mean one of three different things. Almost nobody with real power is asking for the first.</p>
+  <div class="demands" id="debate-demands"></div>
+  <p>The government, which writes the next Charter, wants to widen the funding base, not shrink it (reported). The BBC's commercial rivals mostly want it fenced in, not closed: commercial radio's trade body says the licence fee is "the only viable mechanism" for BBC radio.</p>
+  <p><a class="btn" href="debate.html" data-keep-state>See who wants what →</a></p>
+</div></section>
+
+<section id="context" class="band-black"><div class="wrap">
+  <h2>Where things stand</h2>
+  <p class="sub">Checked 7 December 2026. The BBC's Royal Charter runs out at the end of 2027, and the government is deciding how to pay for it from 2028. These are reports and proposals, not decisions.</p>
+  <div class="ctx">
+    <div class="c"><div class="d">31 Dec 2027</div><b>The Charter ends</b><p>The Charter sets what the BBC must do and how it's funded. The next one starts on 1 January 2028. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">Expected</div><b>White Paper not yet published</b><p>A White Paper on governance, regulation and funding from 2028 is expected. It had not been published on 7 December 2026. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">Dec 2026</div><b>Streaming fee backlash</b><p>Ministers reportedly plan to charge the fee to homes that subscribe to Netflix and similar services. 65 to 70% of the public oppose that in YouGov polling, and the US government has objected. Prime Minister Andy Burnham has hinted the fee could be cut, and a household levy is reportedly being reconsidered. <span class="badge conf conf-counted">Independent</span></p></div>
+    <div class="c"><div class="d">2025/26</div><b>Fewer payers</b><p>Licences fell by more than 500,000 in a year, to 23.3m. Director-General Matt Brittin says no programme or channel can be guaranteed to exist forever. <span class="badge conf conf-counted">Independent</span></p></div>
+  </div>
+  <p class="note src-list">Sources: <a href="https://www.gov.uk/government/collections/bbc-charter-review-2025-to-2027" target="_blank" rel="noopener">GOV.UK Charter Review</a>; <a href="https://www.broadbandtvnews.com/2026/11/30/netflix-viewers-could-face-bbc-licence-fee-under-charter-review-plans/" target="_blank" rel="noopener">Broadband TV News, 30 Nov 2026</a>; <a href="https://yougov.com/en-gb/daily-results/20261016-7f880-3" target="_blank" rel="noopener">YouGov</a>; <a href="https://www.itv.com/news/2026-12-03/burnham-hints-bbc-licence-fee-may-be-reduced-after-streaming-extension-backlash" target="_blank" rel="noopener">ITV News, 3 Dec 2026</a>; <a href="https://www.itv.com/news/2026-12-04/trump-administration-concerned-streamers-could-be-charged-bbc-licence-fee" target="_blank" rel="noopener">ITV News, 4 Dec 2026</a>; <a href="https://nation.cymru/news/bbc-tv-licence-numbers-fall-by-almost-540000-in-single-year/" target="_blank" rel="noopener">Nation.Cymru on licence numbers</a>; <a href="https://www.expressandstar.com/uk-news/matt-brittin-bbc-cannot-guarantee-any-programme-or-channel-will-exist-forever-9179298" target="_blank" rel="noopener">PA via Express &amp; Star</a>.</p>
+</div></section>
+
+
+<section id="precedents"><div class="wrap">
+  <h2>What other countries learned</h2>
+  <p class="sub">Elsewhere, cuts to public broadcasters usually arrive described as reform, and the losses land first on remote areas, minority languages and emergency information, not on the flagship. <span class="off-only">With the switch off, each card shows the nearest UK equivalent.</span></p>
+  <div class="precs" id="prec-cards"></div>
+  <h3 class="h3">How other countries pay</h3>
+  <p class="sub">Most of Europe still funds public broadcasting from a compulsory charge, and several have moved from a TV licence to a household levy that everyone pays, whatever they watch.</p>
+  <table class="t">
+    <thead><tr><th>Country</th><th>Broadcaster</th><th>How it's paid</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr class="uk"><td data-label="Country">UK</td><td data-label="Broadcaster">BBC</td><td data-label="How it's paid">TV licence, needed only for live TV or iPlayer</td><td data-label="Cost">£180 a year</td></tr>
+      <tr><td data-label="Country">Germany</td><td data-label="Broadcaster">ARD, ZDF</td><td data-label="How it's paid">Household levy, paid by every home</td><td data-label="Cost">€18.36 a month (€220 a year); €18.64 recommended from 2027 if the states agree</td></tr>
+      <tr><td data-label="Country">Switzerland</td><td data-label="Broadcaster">SRG SSR</td><td data-label="How it's paid">Household levy. Voters rejected halving it in March 2026</td><td data-label="Cost">CHF 335 a year, with a cut to CHF 312 planned from 2027</td></tr>
+      <tr><td data-label="Country">Italy</td><td data-label="Broadcaster">RAI</td><td data-label="How it's paid">Charge added to electricity bills</td><td data-label="Cost">€90 a year</td></tr>
+      <tr><td data-label="Country">France</td><td data-label="Broadcaster">France Télévisions</td><td data-label="How it's paid">Licence scrapped in 2022, now paid from the state budget</td><td data-label="Cost">No separate charge</td></tr>
+      <tr><td data-label="Country">Finland, Sweden</td><td data-label="Broadcaster">Yle, SVT</td><td data-label="How it's paid">Income-linked public service tax</td><td data-label="Cost">Varies with income</td></tr>
+    </tbody>
+  </table>
+  <p class="note src-list">Sources: <a href="https://www.zdfheute.de/politik/deutschland/rundfunkbeitrag-kef-empfehlung-anhebung-ard-zdf-100.html" target="_blank" rel="noopener">ZDF on the Rundfunkbeitrag</a>; <a href="https://www.srf.ch/news/schweiz/abstimmungen-8-3-2026/abstimmungen-vom-8-maerz-srg-initiative-scheitert-am-staendemehr" target="_blank" rel="noopener">SRF on the Swiss vote</a>; <a href="https://www.italiaoggi.it/economia-e-politica/attualita/canone-rai-2026-scadenza-del-30-aprile-e-regole-per-il-pagamento-ygazaxpr" target="_blank" rel="noopener">ItaliaOggi on the canone Rai</a>; <a href="https://en.wikipedia.org/wiki/Television_licence" target="_blank" rel="noopener">Wikipedia, Television licence</a> for France, Finland and Sweden. Amounts are for 2026 and change regularly.</p>
 </div></section>
 
 <section id="future"><div class="wrap">
   <h2>Funding futures</h2>
   <p class="sub">Switching the BBC off isn't on the table, but how it is paid for is. These are the options under discussion, and three ways the money could be split between a core BBC and an independent fund for journalism and creative media.</p>
   <div class="opts">
-    <div class="o"><b>Keep the licence</b>£180 for homes that watch live TV or iPlayer. The number of payers keeps falling.</div>
-    <div class="o"><b>Extend it to streaming</b>Reported to cut the fee to about £150. About 70% of the public oppose it in YouGov polling, and the US government has objected.</div>
-    <div class="o"><b>Household levy</b>Every home pays, as in Germany. In October 2026 the Commons Culture, Media and Sport Committee said ministers should keep an open mind on it, and it is reportedly back under consideration.</div>
-    <div class="o"><b>General taxation</b>Paid by the Treasury, as in France. This puts the BBC's funding in ministers' hands every year.</div>
+    <div class="o"><b>Keep the licence</b>£180 for homes that watch live TV or iPlayer. The number of payers keeps falling.<span class="takes"><b>What it would take away:</b> The payer base keeps shrinking, so the money does too. <span class="badge conf conf-judgement">Our judgement</span></span></div>
+    <div class="o"><b>Extend it to streaming</b>Reported to cut the fee to about £150. About 70% of the public oppose it in YouGov polling, and the US government has objected.<span class="takes"><b>What it would take away:</b> Public goodwill, and it adds trade friction with the US. <span class="badge conf conf-judgement">Our judgement</span></span></div>
+    <div class="o"><b>Household levy</b>Every home pays, as in Germany. In October 2026 the Commons Culture, Media and Sport Committee said ministers should keep an open mind on it, and it is reportedly back under consideration.<span class="takes"><b>What it would take away:</b> The choice not to pay, for homes that never use the BBC. <span class="badge conf conf-judgement">Our judgement</span></span></div>
+    <div class="o"><b>General taxation</b>Paid by the Treasury, as in France. This puts the BBC's funding in ministers' hands every year.<span class="takes"><b>What it would take away:</b> Distance from ministers, who would set the budget every year. <span class="badge conf conf-judgement">Our judgement</span></span></div>
   </div>
-  <h3 class="h3">Three ways to split £3.88bn</h3>
+  <h3 class="h3">Three ways to split £3.88bn<span class="off-only">, and switching it off</span></h3>
   <div class="scen">
     <div class="s"><h3>A. Status quo</h3><div class="split"><i style="flex:3.86;background:var(--red)"></i><i style="flex:.05;background:#1c1c1c"></i></div><p><b>£3.88bn</b> to the BBC, apart from S4C's share. Local democracy reporting, about £8m a year (estimate), is the main BBC money that goes to outside journalism.</p></div>
     <div class="s"><h3>B. Core plus 10% fund</h3><div class="split"><i style="flex:3.49;background:var(--red)"></i><i style="flex:.39;background:#1c1c1c"></i></div><p><b>£3.49bn</b> to a core BBC. <b>£390m</b> a year goes through an independent board to local journalism, indie TV, music and audio. Services that overlap most with commercial ones shrink.</p></div>
     <div class="s"><h3>C. Lean core plus 25% fund</h3><div class="split"><i style="flex:2.91;background:var(--red)"></i><i style="flex:.97;background:#1c1c1c"></i></div><p><b>£2.91bn</b> to a smaller BBC. <b>£970m</b> a year goes to the fund. Some channels and stations close.</p></div>
+  
+    <div class="s d"><h3>D. Switched off</h3><div class="split"><i style="flex:1;background:#555"></i></div><p><b>£0</b> to the BBC and <b>£0</b> to any fund. Everything in <a href="#dark">What goes dark</a> loses its main funder. Households keep £180 a year, and pay instead through adverts and subscriptions, which cost more to run: advertising carries 20 to 25% in hidden overheads against about 14% for the licence fee (<a href="https://lbsresearch.london.edu/id/eprint/3675/1/Political%20Quarterly%20-%202024%20-%20Barwise%20-%20BBC%20Funding%20%20Much%20Ado%20about%20the%20Cost%20of%20a%20Coffee%20a%20Week.pdf" target="_blank" rel="noopener">Barwise, 2024</a>).</p></div>
   </div>
   <div class="legend" style="margin-top:12px"><span><i style="background:var(--red)"></i>Core BBC</span><span><i style="background:#1c1c1c"></i>Independent fund</span></div>
   <p class="note src-list"><a href="https://www.ispreview.co.uk/index.php/2026/10/cross-party-mps-tell-uk-gov-to-consider-household-levy-to-replace-bbc-tv-licence.html" target="_blank" rel="noopener">ISPreview on the MPs' report</a>; <a href="https://www.itv.com/news/2026-12-03/bbc-licence-fee-could-be-reduced-over-proposal-to-cover-streaming-reports-claim" target="_blank" rel="noopener">ITV News on the £150 option</a>. These scenarios are illustrative sums, not proposals. Precedents for an independent fund include the UK's <a href="https://www.bfi.org.uk/news/final-evaluation-findings-young-audiences-content-fund" target="_blank" rel="noopener">Young Audiences Content Fund</a> (£44.1m, 2019–22), Canada's <a href="https://www.niemanlab.org/?p=255088" target="_blank" rel="noopener">Local Journalism Initiative</a> (about 470 reporting posts) and Ireland's <a href="https://www.irishtimes.com/media/2025/02/07/media-regulator-announces-57m-in-new-funding-for-local-news-and-court-reporting" target="_blank" rel="noopener">regulator-run local news grants</a>. The £8m local democracy reporting figure is the scheme's launch-era cost; the BBC doesn't publish a current one.</p>
 </div></section>
 
-<section class="band-red cta-band"><div class="wrap">
-  <div class="cta">
-    <div><h3>45 years of the UK's top 10 shows</h3><p>Browse every year's most-watched programmes since 1981, then switch the BBC off to see which ones disappear.</p></div>
-    <a class="btn" href="tv.html" data-keep-state>Open the TV page →</a>
+
+<section id="explore" class="band-grey"><div class="wrap">
+  <h2>Explore the evidence</h2>
+  <p class="sub">Each page goes deeper into one part of the story, with sources beside every figure. The switch carries across.</p>
+  <div class="explore">
+    <a class="x" href="money.html" data-keep-state><b>The money</b><span>Where your £180 goes, line by line, plus the licence fee and presenter pay charts.</span></a>
+    <a class="x" href="local.html" data-keep-state><b>Local news</b><span>165 BBC-funded local democracy reporters, and the crowding-out argument.</span></a>
+    <a class="x" href="tv.html" data-keep-state><b>TV top 10s</b><span>Every year's most-watched shows since 1981. Switch off to see which disappear.</span></a>
+    <a class="x" href="news.html" data-keep-state><b>Journalism</b><span>Landmark BBC investigations since 1984, with its failures alongside.</span></a>
+    <a class="x" href="studios.html" data-keep-state><b>Studios</b><span>18 UK production companies that grew from BBC commissions.</span></a>
+    <a class="x" href="locations.html" data-keep-state><b>Locations</b><span>BBC production bases next to the big international studios.</span></a>
+    <a class="x" href="competition.html" data-keep-state><b>Competition</b><span>Does the BBC help its rivals or squeeze them? Market by market, plus viewing share.</span></a>
+    <a class="x" href="music.html" data-keep-state><b>Music</b><span>Five orchestras, the BBC Singers, the Proms and BBC Introducing.</span></a>
+    <a class="x" href="debate.html" data-keep-state><b>Who wants what</b><span>Few want the BBC gone; many want it smaller. Who is pushing, and for what.</span></a>
   </div>
 </div></section>
 </main>
@@ -282,6 +201,12 @@
 </footer>
 
 <script src="assets/common.js"></script>
-<script src="assets/landscape.js"></script>
+<script src="assets/badges.js"></script>
+<script src="data/domains.js"></script>
+<script src="data/touchpoints.js"></script>
+<script src="data/reforms.js"></script>
+<script src="data/actors.js"></script>
+<script src="data/precedents.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>
