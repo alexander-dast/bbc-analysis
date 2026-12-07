@@ -344,3 +344,11 @@ body.tv .src a:hover,body.tv .src-list a:hover{text-decoration-color:currentColo
 @media (max-width:1320px){.brand small,.brand .bt{display:none}.topbar .wrap{gap:16px}}
 @media (max-width:1100px) and (min-width:761px){.nav a{padding:0 10px;font-size:14px}}
 @media (max-width:760px){.topbar .wrap{overflow:hidden}.nav{min-width:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.brand,.topbar .switch{flex:none}}
+/* six-page menu: make room on mid-size screens, scroll sideways on phones */
+@media (max-width:1360px){.brand small{display:none}}
+@media (max-width:1180px){.brand .bt{display:none}}
+@media (max-width:900px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto}}
+@media (max-width:480px){.nav a{flex:1 0 auto;padding:0 10px}}
+.topbar .switch{flex:0 0 auto}.topbar .switch .label{white-space:nowrap}
+/* six-page menu: let it scroll sideways on small phones */
+@media (max-width:480px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:1 0 auto;padding:0 10px}}
