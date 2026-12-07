@@ -65,12 +65,13 @@
       <div id="hero-pills" style="margin-bottom:12px"></div>
       <p id="hero-note"></p>
       <div class="gone-banner" id="hero-gone"></div>
+      <div class="hero-share" id="hero-share"></div>
       <p class="credit" id="hero-credit"></p>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="summary">
+    <div class="summary" id="summary">
       <div class="num" id="sum-num" aria-live="polite"></div>
       <div>
         <div class="strip" id="strip" role="img" aria-label="BBC involvement in each year's top 10, 1981 to 2025"></div>
@@ -80,6 +81,7 @@
           <span><i style="background:#ff8f8a"></i>Shared broadcast, or started at the BBC</span>
           <span><i style="background:#3a3a3a"></i>No BBC involvement</span>
         </div>
+        <div class="summary-share" id="summary-share"></div>
       </div>
     </div>
 
@@ -118,13 +120,18 @@
     <div class="meta" id="d-meta"></div>
     <div class="inv-box" id="d-inv"></div>
     <p id="d-note" style="font-size:14px;color:#c9ccd3"></p>
+    <div class="d-share" id="d-share" role="group" aria-label="Share this show">
+      <button type="button" class="share-btn mini" data-d-act="link">Copy link</button>
+      <button type="button" class="share-btn mini" data-d-act="card">Image card</button>
+      <span class="d-share-msg" id="d-share-msg" role="status"></span>
+    </div>
     <p class="credit" id="d-credit"></p>
   </div>
 </dialog>
 
 <section class="credits-box"><div class="wrap">
   <h2 class="cr-h">Image credits</h2>
-  <p class="cr-sub">Photos come from Wikimedia Commons under open licences (Creative Commons or public domain), found through each programme's Wikidata entry. They often show a cast member, set or filming location rather than official artwork, which stays under copyright. Programmes without a suitable free photo keep a generated pattern.</p>
+  <p class="cr-sub">Photos come from Wikimedia Commons under open licences (Creative Commons, public domain or the UK Open Government Licence), found through each programme's Wikidata entry and checked by hand. Official posters and artwork stay under copyright, so most show a cast member, presenter, set or filming location instead, and each caption says which. Programmes without a suitable free photo keep a generated pattern.</p>
   <ul id="credits" class="cr-list"></ul>
 </div></section>
 

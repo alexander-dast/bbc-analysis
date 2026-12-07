@@ -42,7 +42,7 @@ The menu has four items: **What we'd lose** (the landing page) and three groups 
 The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page. The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
 
 ## Sharing
-Every section heading gets a **Share** button (an icon on phones), added by `assets/common.js`. On phones it opens the system share sheet; elsewhere it copies a link. The link keeps the BBC switch state and opens at that section (`money.html?bbc=off#receipt`). Single items have their own share buttons and links too: the "What goes dark" tiles (`index.html#dark-weather`), each studio (`studios.html#st-…`), each competition market (`competition.html#mk-…`), each year of the TV top 10s (`tv.html#y1990`) and each decade of journalism.
+Every section heading gets a **Share** button (an icon on phones), added by `assets/common.js`. On phones it opens the system share sheet; elsewhere it copies a link. The link keeps the BBC switch state and opens at that section (`money.html?bbc=off#receipt`). Single items have their own share buttons and links too: the "What goes dark" tiles (`index.html#dark-weather`), each studio (`studios.html#st-…`), each competition market (`competition.html#mk-…`), each year of the TV top 10s (`tv.html#y1990`), each show in the TV top 10s (`tv.html#show-1996-only-fools-and-horses`, which opens that show's panel, with its own Copy link and Image card buttons), the TV page's 45-year summary, and each decade of journalism.
 
 Filters and selections stay in the URL, so a shared link opens the same view:
 - `locations.html?nation=scotland&site=pq` picks a nation (whole UK, England, Scotland, Wales or Northern Ireland) and a site. Picking a nation dims the other sites and shows a card with that nation's sites, its share of UK stage space and, for Scotland, Wales and Northern Ireland, its share of BBC and all public service broadcasters' network spend.
@@ -75,13 +75,13 @@ Social previews are per page: link previews can't show a single section, because
 | `data/top10.js`, `data/top10.csv` | Generated from the file above with `python3 tools/make_data.py` |
 | `data/screens_data.py` → `data/screens.js` | All-screens top 10s for 2022–2025 from Ofcom Media Nations (best episode per title, counted over 28 days or the whole year, including catch-up, iPlayer and, from 2024, Netflix and Disney+), plus BBC iPlayer stream totals for 2018–2022 |
 | `data/notable_bbc.py` → `data/notable.js` | Hand-picked landmark shows for each year: BBC ones (`NOTABLE`) and ones from ITV, Channel 4, Sky and streamers (`OTHERS`). A selection, not a ranking |
-| `data/art.js`, `assets/art/` | Photos from Wikimedia Commons and their credits, made by `python3 tools/fetch_art.py` |
+| `data/art.js`, `assets/art/` | Photos from Wikimedia Commons and their credits, made by `python3 tools/build_art.py` from the hand-checked list in `tools/art_picks.json` |
 
 ### Rankings
 Barb's yearly lists rank **single broadcasts**, so series watched mostly on catch-up or streaming (Peaky Blinders, Bridgerton, Normal People) never appear. The TV page defaults to **all screens** where Ofcom publishes it (2022 onwards) and falls back to single broadcasts before that, saying which on each row. No source publishes whole-series totals across every service for every year.
 
 ### Images
-`tools/fetch_art.py` looks each title up on Wikidata and English Wikipedia, keeps only Commons files under CC0, CC BY, CC BY-SA or public domain, and rejects logos, title cards, posters and files credited to broadcasters. Most free images are cast, location or set photos, so only some titles get one; the rest keep the generated pattern. Every photo is credited on its tile, in the programme dialog and in the "Image credits" list at the foot of the page, as the licences require. To drop a bad match, add the title to `OVERRIDES` in the script and rerun it.
+`tools/art_picks.json` is a hand-checked list of about 195 Commons photos, one per show: cast, presenters, judges, performers or filming locations, each under CC0, CC BY, CC BY-SA, public domain or the Open Government Licence. Logos, title cards, posters and broadcaster publicity photos are left out. `python3 tools/build_art.py` turns it into `data/art.js`; photos load from Wikimedia only when their tile scrolls into view. Run `python3 tools/build_art.py --download` to save copies to `assets/art/` and serve them from the site instead. Every photo is credited on its tile, in the programme panel (which says who or what is pictured) and in the "Image credits" list at the foot of the page, as the licences require. To change a photo, edit its row in `art_picks.json` and rerun the script. `tools/fetch_art.py` is the older automatic search that found the first 17.
 
 The involvement labels are this project's own research:
 - `bbc`: made or commissioned for the BBC

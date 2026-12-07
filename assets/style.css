@@ -438,3 +438,12 @@ section,[id]{scroll-margin-top:120px}
 .topbar{position:sticky}
 .read-progress{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--red-hot);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 .bbc-off .read-progress{background:#fff}
+
+/* ---------- TV page: sharing a show, a year or the whole view ---------- */
+.tv-hero .hero-share{position:relative;margin:10px 0 0}
+.tv-hero .hero-share .share-btn{color:#fff;opacity:.9}
+.summary-share{margin-top:12px}
+.summary-share .share-btn{color:#ddd}
+dialog .d-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+dialog .d-share .share-btn{color:#fff}
+dialog .d-share-msg{font-size:13px;font-weight:700;color:#fca5a5}
