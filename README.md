@@ -22,6 +22,11 @@ A static website with several pages that share one **BBC funding ON/OFF switch**
 
 These three pages share one renderer, `assets/topic.js`, and one stylesheet, `assets/topic.css`. Each data file lists its sources once and gives every figure a badge.
 
+- `nations.html` (**Every Corner**): what the licence fee pays for in Welsh, Gaelic, Irish and Ulster-Scots (S4C, BBC ALBA, Radio Cymru, Radio nan Gàidheal, BBC NI's Irish output), the Welsh-Gaelic funding gap, what Scotland, Wales and Northern Ireland each get, and what each wants from the next Charter. A fair criticism sits beside each service.
+- `appeals.html` (**Appeal Night**): Children in Need's night totals since 2018, where the money goes and what it costs to run, its history since 1927, the BBC's part in Comic Relief and disaster appeals, and the criticisms.
+- `history.html` (**By Royal Charter**): how the BBC began, every Charter and what it changed, the inquiries that shaped it, the licence fee over time, clashes with government, and where the current Charter review stands.
+- Charts for these three pages are in `assets/depth.js`, styles in `assets/depth.css`, and research notes in `docs/research/notes/`.
+
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Run it locally

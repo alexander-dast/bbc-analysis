@@ -19,6 +19,8 @@ GROUPS = [
         ("money.html", "The money", "Where the £180 goes, and who pays"),
         ("competition.html", "Competition", "Does the BBC help or squeeze its rivals?"),
         ("debate.html", "Who wants what", "Who is pushing to change the BBC, and why"),
+        ("history.html", "A short history", "From 1922 to the next Charter, and the fights along the way"),
+        ("nations.html", "Nations and languages", "Scotland, Wales, Northern Ireland, and Welsh, Gaelic and Irish"),
     ]),
     ("news", "News", "News", [
         ("news.html", "Journalism", "Landmark BBC reporting since 1984, and its failures"),
@@ -39,6 +41,7 @@ GROUPS = [
     ]),
     ("everyone", "For everyone", "Everyone", [
         ("learning.html", "Children and learning", "Bitesize, CBeebies, and who else makes children's TV"),
+        ("appeals.html", "Children in Need", "What the BBC's charity appeals raise, and where it goes"),
     ]),
 ]
 
