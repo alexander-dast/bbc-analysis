@@ -107,7 +107,7 @@ def main():
         new = re.sub(r'<nav class="nav" aria-label="Pages">.*?</nav>', lambda m: nav_html(p.name), text, count=1, flags=re.S)
         new = re.sub(r"<!-- share-meta -->.*?<!-- /share-meta -->\n", "", new, flags=re.S)
         new = re.sub(r'(<meta name="description" content=".*?">\n)', lambda m: m.group(1) + meta_html(new) + "\n", new, count=1, flags=re.S)
-        new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n", "", new, flags=re.S)
+        new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n\n", "", new, flags=re.S)
         if p.name in NEXT:
             new = new.replace("<footer>", next_html(p.name) + "\n\n<footer>", 1)
         if new != text:
