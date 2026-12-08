@@ -1,0 +1,62 @@
+/* Held to Account (accountability.html). Builds on style.css. */
+
+/* Source badges (same look as the landing page) */
+.badge.conf{margin-left:6px;font-size:10.5px;text-transform:none;letter-spacing:.02em;background:#fff}
+.badge.conf-counted{color:#000;border:1px solid #000}
+.badge.conf-bbc{color:#444;border:1px solid #777;background:#f1f1f1}
+.badge.conf-advocacy{color:#333;border:1px dashed #333}
+.badge.conf-judgement{color:#333;border:1px dotted #555;font-style:italic}
+
+/* Complaint stages */
+.ctx.steps{margin-bottom:24px}
+
+/* Figure tiles */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#2a2a2a;border:2px solid #2a2a2a;margin-top:24px}
+.facts .f{background:#0d0d0d;padding:18px}
+.facts .f b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--red-hot);line-height:1.05}
+.bbc-off .facts .f b{color:#fff}
+.facts .f span{display:block;font-size:14px;color:#c8c8c8;margin-top:6px}
+.facts .f .badge{display:inline-block;margin:6px 0 0}
+
+.callouts + .ctx{margin-top:24px}
+.callout .badge{display:inline-block;margin:6px 0 0}
+
+.verdict-box{margin-top:24px;border-left:8px solid #777;background:#141414;padding:18px 22px}
+.verdict-box b{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.verdict-box p{margin:8px 0 0;font-size:16px;color:#ddd;max-width:90ch}
+.verdict-box.off-only{display:none}
+.bbc-off .verdict-box.off-only{display:block}
+
+/* Failures and studies tables */
+.tbl-wrap{overflow-x:auto}
+table.fails td:first-child,table.studies td:first-child{font-weight:800;white-space:nowrap}
+table.fails td:nth-child(3){font-size:14px;color:var(--ink-2)}
+table.fails b{display:block;margin-bottom:2px}
+.band-grey table.t td{background:#fff}
+.st-filter{display:inline-flex;flex-wrap:wrap;border:1px solid #000;margin-bottom:16px}
+.st-filter button{border:0;border-right:1px solid #000;background:#fff;color:#141414;font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;cursor:pointer}
+.st-filter button:last-child{border-right:0}
+.st-filter button[aria-pressed=true]{background:#000;color:#fff}
+.st-filter button:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
+table.studies tr[hidden]{display:none}
+
+/* Both sides, on black */
+.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
+.honest-grid div{border-top:6px solid var(--red-hot);padding-top:12px}
+.bbc-off .honest-grid div{border-top-color:#777}
+.honest-grid b{font-size:18px}
+.honest-grid p{margin:6px 0 0;font-size:15px;color:#c8c8c8}
+.honest-grid a,.band-black .note a{color:#fff}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr}
+  table.studies,table.fails{font-size:14px}
+  table.fails td:first-child,table.studies td:first-child{white-space:normal}
+}
+
+/* Fixes: titles on white sections, badges inside grey text, four-up grids */
+.ctx .c b{color:#fff}
+.facts .f span.badge.conf-counted,.callout span.badge.conf-counted{color:#000}
+.facts .f span.badge.conf-bbc,.callout span.badge.conf-bbc{color:#444}
+.facts .f span.badge.conf-judgement{color:#333}
+@media (min-width:900px){.ctx.four{grid-template-columns:repeat(4,1fr)}}
