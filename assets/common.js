@@ -315,6 +315,90 @@
     });
   });
 
+  /* ---------- Glossary: the first use of a term on each page gets a dotted underline; a tap explains it.
+     Terms live in data/glossary.js, loaded only after the page has drawn. ---------- */
+  var Gloss = {
+    SKIP: "h1,h2,h3,h4,a,button,label,summary,nav,script,style,svg,.src,.src-list,.note,.badge,.big,.fig,.lbl,.kicker,.eyebrow,.yr,.ch,.tile,.poster,.gl,.tip,dialog,.share-menu,#gloss-list",
+    pop: null, open: null,
+    load: function () {
+      if (/about\.html$/.test(location.pathname) || !document.querySelector("main")) return;
+      if (window.GLOSSARY) return Gloss.mark();
+      var sc = document.createElement("script"), me = document.querySelector('script[src$="common.js"]');
+      sc.src = me ? me.getAttribute("src").replace(/assets\/common\.js$/, "data/glossary.js") : "data/glossary.js";
+      sc.onload = Gloss.mark;
+      document.head.appendChild(sc);
+    },
+    mark: function () {
+      var main = document.querySelector("main"), done = {};
+      var list = window.GLOSSARY || [];
+      var alts = [];
+      list.forEach(function (g) { g.match.forEach(function (m) { alts.push({ m: m, g: g }); }); });
+      alts.sort(function (a, b) { return b.m.length - a.m.length; });
+      var re = new RegExp("(^|[^A-Za-z])(" + alts.map(function (a) { return a.m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![A-Za-z])", "g");
+      var byText = {}; alts.forEach(function (a) { byText[a.m] = a.g; });
+      var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var el = n.parentElement;
+          if (!el || el.closest(Gloss.SKIP) || el.closest("[hidden]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var cur = n;
+        while (cur) {
+          var t = cur.nodeValue, m, hit = null;
+          re.lastIndex = 0;
+          while ((m = re.exec(t))) {
+            var g = byText[m[2]];
+            if (!done[g.id]) { hit = { i: m.index + m[1].length, s: m[2], g: g }; break; }
+          }
+          if (!hit) break;
+          done[hit.g.id] = true;
+          var word = cur.splitText(hit.i), after = word.splitText(hit.s.length);
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "gl"; b.textContent = hit.s;
+          b.setAttribute("data-gl", hit.g.id); b.setAttribute("aria-expanded", "false");
+          b.setAttribute("aria-label", hit.s + ": what does this mean?");
+          word.parentNode.replaceChild(b, word);
+          cur = after;
+        }
+      });
+    },
+    show: function (b) {
+      var g = (window.GLOSSARY || []).filter(function (x) { return x.id === b.getAttribute("data-gl"); })[0];
+      if (!g) return;
+      if (!Gloss.pop) {
+        Gloss.pop = document.createElement("div"); Gloss.pop.className = "gl-pop"; Gloss.pop.id = "gl-pop";
+        Gloss.pop.setAttribute("role", "status"); document.body.appendChild(Gloss.pop);
+      }
+      if (Gloss.open) Gloss.open.setAttribute("aria-expanded", "false");
+      var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      Gloss.pop.innerHTML = "<b>" + e(g.term) + "</b> " + e(g.text) + ' <a href="about.html#g-' + g.id + '" data-keep-state>All terms</a>';
+      Gloss.pop.hidden = false;
+      b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-controls", "gl-pop"); Gloss.open = b;
+      var r = b.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 16);
+      Gloss.pop.style.width = w + "px";
+      Gloss.pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + window.scrollX + "px";
+      Gloss.pop.style.top = r.bottom + 8 + window.scrollY + "px";
+    },
+    hide: function (focusBack) {
+      if (!Gloss.pop || Gloss.pop.hidden) return;
+      Gloss.pop.hidden = true;
+      if (Gloss.open) { Gloss.open.setAttribute("aria-expanded", "false"); if (focusBack) Gloss.open.focus(); }
+      Gloss.open = null;
+    }
+  };
+  window.Gloss = Gloss;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.gl");
+    if (b) { e.preventDefault(); if (Gloss.open === b) Gloss.hide(false); else Gloss.show(b); return; }
+    if (Gloss.pop && !Gloss.pop.contains(e.target)) Gloss.hide(false);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") Gloss.hide(true); });
+  window.addEventListener("resize", function () { Gloss.hide(false); });
+  window.addEventListener("load", function () { setTimeout(Gloss.load, 400); });
+
   /* ---------- Reading progress, and big numbers that count up when they come into view ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var bar = document.createElement("div"); bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true");
