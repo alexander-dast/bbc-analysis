@@ -29,6 +29,7 @@ GROUPS = [
         ("studios.html", "Studios", "Companies that grew from BBC commissions"),
         ("locations.html", "Locations", "Where the BBC films, and where Hollywood's studios are"),
         ("music.html", "Music", "Orchestras, the Proms and new music"),
+        ("engineering.html", "Engineering", "Teletext, digital radio, HDR: what BBC engineers built"),
     ]),
 ]
 

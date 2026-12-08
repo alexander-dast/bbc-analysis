@@ -81,3 +81,8 @@
 .receipt .unit-ctl button{flex:1 1 auto;min-height:40px}
 .receipt .unit-ctl button[aria-pressed=true]{background:var(--red-hot);color:#fff}
 .receipt .unit-total{font-size:18px}
+/* BBC Studios list (Dec 2026) */
+.com-sells{margin-top:24px;background:#fff;padding:18px 20px;border-top:6px solid #000}
+.com-sells h3{margin:0 0 8px;font-size:18px}
+.com-sells ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink-2)}
+.com-sells li{margin-bottom:6px}

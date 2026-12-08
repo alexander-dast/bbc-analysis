@@ -1,0 +1,43 @@
+/* Signal: engineering page. Builds on style.css and the .outside/.callouts blocks. */
+.eng-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:var(--ink-2);margin-bottom:18px}
+.eng-key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.eng-key .k-bbc{background:var(--red-hot)}
+.eng-key .k-shared{background:#fff;box-shadow:inset 0 0 0 3px var(--red-hot)}
+.eng-key .k-asked{background:#fff;box-shadow:inset 0 0 0 3px #000}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;align-items:stretch}
+.eng{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:filter .45s,opacity .45s,background .3s}
+.eng-h{background:#000;color:#fff;padding:14px 16px;position:relative;border-top:8px solid var(--red-hot)}
+.eng.k-shared .eng-h{border-top-color:#fff;box-shadow:inset 0 0 0 3px var(--red-hot)}
+.eng.k-asked .eng-h{border-top-color:#8a8a8a}
+.eng-role{position:absolute;top:12px;right:14px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:var(--red-hot);color:#fff;padding:3px 7px}
+.eng.k-shared .eng-role{background:#fff;color:var(--red)}
+.eng.k-asked .eng-role{background:#fff;color:#000}
+.eng-y{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#a9a9a9;margin-bottom:6px}
+.eng-h h3{margin:0;font-size:21px;line-height:1.15;font-weight:800;padding-right:8px}
+.eng-b{padding:14px 16px 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.eng-fig{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.eng-does{margin:0;font-size:14.5px;color:var(--ink-2)}
+.eng-credit,.eng-without{margin:0;font-size:14px;padding:10px 12px;background:#f6f6f6;border-left:4px solid #000}
+.eng-credit b,.eng-without b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.eng-without{background:#fff;border-left-color:#000;font-size:15px}
+.eng-src{font-size:12px;color:var(--ink-3);margin:auto 0 0;padding:10px 0 12px;border-top:1px solid #ececec}
+.eng-src a{color:var(--ink-2)}
+.bbc-off .eng{background:#f0f0f0}
+.bbc-off .eng-h{border-top-color:#666;background:#3a3a3a}
+.bbc-off .eng-role{background:#fff;color:#000}
+.bbc-off .eng.k-bbc,.bbc-off .eng.k-shared{filter:grayscale(1)}
+.bbc-off .eng.k-bbc .eng-fig{color:#8a8a8a;text-decoration:line-through;text-decoration-thickness:2px}
+.bbc-off .eng-fig{color:#1a1a1a}
+.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
+.honest-grid div{border-top:6px solid #000;padding-top:12px}
+.honest-grid b{font-size:18px}
+.honest-grid p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
+.engineering .band-black .note a{color:#e8e8e8}
+@media (prefers-reduced-motion:reduce){.eng{transition:none}}
+/* dark figure tiles, same look as money.css .outside */
+.outside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.outside .o{background:#0d0d0d;padding:20px}
+.outside .o b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--red-hot);line-height:1.05}
+.bbc-off .outside .o b{color:#fff}
+.outside .o h3{margin:8px 0 4px;font-size:17px;color:#fff}
+.outside .o p{margin:0;font-size:14px;color:#c8c8c8}
