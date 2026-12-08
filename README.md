@@ -47,6 +47,11 @@ Every figure on the landing page and `debate.html` carries a badge saying where 
 ## Tests
 Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
+## About page and glossary
+`about.html` says who made the site and why, what the switch does, what each source label means, how figures are checked, the photo rules, and the glossary. Every footer links to it (written by `tools/make_nav.py`).
+
+`data/glossary.js` holds about 20 terms (Charter, Ofcom, Terms of Trade, real terms and so on), each with the exact phrases to look for. After a page loads, `assets/common.js` gives the first use of each term on that page a dotted underline; tapping it shows the explanation with a link to the full list. Headings, links, buttons, source lines and figures are skipped.
+
 ## Menu
 The menu has five items: **What we'd lose** (the landing page) and four groups, ordered to put what people would miss first, each link with a one-line description:
 - **What you get**: TV top 10s, Children and learning, Emergencies and elections, Radio, Sport, Music, Nations and languages, Children in Need

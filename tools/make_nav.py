@@ -71,6 +71,7 @@ NEXT = {
     "debate.html": ["money.html", "accountability.html", "history.html"],
     "online.html": ["tv.html", "accountability.html", "money.html"],
     "history.html": ["debate.html", "money.html", "news.html"],
+    "about.html": ["learning.html", "news.html", "money.html"],
 }
 
 
@@ -169,6 +170,11 @@ def main():
         new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n\n", "", new, flags=re.S)
         new = re.sub(r"<!-- topics -->.*?<!-- /topics -->", lambda m: topics_html(), new, flags=re.S)
         new = re.sub(r"<!-- explore -->.*?<!-- /explore -->", lambda m: explore_html(), new, flags=re.S)
+        about = ('<!-- about -->\n  <p class="about-link"><a href="about.html" data-keep-state>'
+                 'About this site: who made it, how figures are checked, and what the words mean</a></p>\n<!-- /about -->')
+        new = re.sub(r"\n?<!-- about -->.*?<!-- /about -->", "", new, flags=re.S)
+        if p.name != "about.html":
+            new = new.replace('<footer><div class="wrap">', '<footer><div class="wrap">\n' + about, 1)
         if p.name in NEXT:
             new = new.replace("<footer>", next_html(p.name) + "\n\n<footer>", 1)
         if new != text:

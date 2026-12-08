@@ -23,7 +23,7 @@ test("every page has the same grouped menu (home + groups) with one aria-current
       first: as[0].querySelector(".long").textContent.trim(), cur: as.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href").split("?")[0]) }));
     assert.deepEqual(r.hrefs, MENU, p);
     assert.equal(r.first, "What we'd lose", p);
-    assert.deepEqual(r.cur, [p], p);
+    assert.deepEqual(r.cur, MENU.includes(p) ? [p] : [], p);
     assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), GROUPS + 1, p);
     await page.close();
   }

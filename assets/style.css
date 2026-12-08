@@ -505,3 +505,16 @@ section,[id]{scroll-margin-top:var(--head-h,120px)}
 /* five menu items on the narrowest phones */
 @media (max-width:400px){.nav-top,.nav-btn{padding:0 3px;gap:4px;font-size:13.5px}.nav-btn::after{border-left-width:4px;border-right-width:4px;border-top-width:5px}}
 @media (max-width:360px){.nav-btn::after{display:none}}
+
+/* ---------- glossary terms (data/glossary.js) ---------- */
+button.gl{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;display:inline;line-height:inherit;letter-spacing:inherit}
+button.gl:hover,button.gl[aria-expanded="true"]{text-decoration-style:solid}
+button.gl:focus-visible{outline:2px solid var(--red-hot);outline-offset:2px}
+.gl-pop{position:absolute;z-index:65;background:#000;color:#fff;font-size:14.5px;line-height:1.45;padding:12px 14px;border-top:4px solid var(--red-hot);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.gl-pop[hidden]{display:none}
+.gl-pop b{display:block;margin-bottom:2px}
+.gl-pop a{color:#fff;font-weight:700}
+.bbc-off .gl-pop{border-top-color:#fff}
+.about-link{margin:0 0 10px}
+.about-link a{color:inherit;font-weight:700}
+@media print{button.gl{text-decoration:none}.gl-pop{display:none}}
