@@ -215,6 +215,13 @@
     sc.onload = function () { window.Cards.open(id, title, from); };
     document.head.appendChild(sc);
   };
+  /* "Share this page" at the foot of each page: the whole page, in the current switch state */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-share-page]");
+    if (!b) return;
+    var h1 = document.querySelector("main h1");
+    Share.go("", h1 ? h1.textContent.trim() : document.title);
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-share]");
     if (!b) { if (menu && !menu.contains(e.target)) closeMenu(false); return; }
@@ -235,6 +242,78 @@
     }
   });
   window.addEventListener("load", function () { setTimeout(Share.reveal, 60); });
+
+  /* ---------- Wayfinding: the "On this page" links stay in the header once the page's own list
+     scrolls away, with the section you are reading marked; a back-to-top button; reading time ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var top = document.querySelector(".topbar");
+    var jump = document.querySelector("main nav.jump");
+    var bar = null, links = [], targets = [];
+    if (top && jump) {
+      bar = document.createElement("nav");
+      bar.className = "onpage"; bar.setAttribute("aria-label", "On this page (shortcut)");
+      var w = document.createElement("div"); w.className = "wrap";
+      w.innerHTML = '<span class="op-label">On this page</span>';
+      jump.querySelectorAll("a[href^='#']").forEach(function (a) {
+        var c = document.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent;
+        w.appendChild(c); links.push(c);
+      });
+      bar.appendChild(w); top.appendChild(bar);
+    }
+    function headH() {
+      var h = top ? top.getBoundingClientRect().height : 0;
+      if (bar) h += 41; /* the bar hangs below the header once you scroll, so leave room for it */
+      document.documentElement.style.setProperty("--head-h", Math.round(h + 12) + "px");
+    }
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "to-top"; btn.setAttribute("aria-label", "Back to top");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg><span class="tt-txt">Top</span>';
+    btn.addEventListener("click", function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      var h1 = document.querySelector("main h1");
+      if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    });
+    document.body.appendChild(btn);
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var hb = top ? top.getBoundingClientRect().bottom : 0;
+      btn.classList.toggle("show", window.scrollY > window.innerHeight * 2);
+      if (!bar) return;
+      var show = jump.getBoundingClientRect().bottom < hb;
+      bar.classList.toggle("show", show);
+      if (!show) return;
+      hb += bar.offsetHeight;
+      if (!targets.length || targets.some(function (t) { return !t.el || !t.el.isConnected; })) {
+        targets = links.map(function (a) { return { a: a, el: document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))) }; });
+      }
+      var cur = null;
+      targets.forEach(function (t) { if (t.el && t.el.offsetParent !== null && t.el.getBoundingClientRect().top <= hb + 40) cur = t; });
+      links.forEach(function (a) { if (!cur || a !== cur.a) a.removeAttribute("aria-current"); });
+      if (cur && !cur.a.hasAttribute("aria-current")) {
+        cur.a.setAttribute("aria-current", "location");
+        var wr = bar.firstChild, l = cur.a.offsetLeft, r = l + cur.a.offsetWidth;
+        if (l < wr.scrollLeft || r > wr.scrollLeft + wr.clientWidth) wr.scrollLeft = Math.max(0, l - 24);
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", function () { headH(); update(); });
+    headH(); update();
+
+    /* Reading time, under the page heading. Browse pages (TV top 10s) opt out with data-readtime="off". */
+    window.addEventListener("load", function () {
+      var h1 = document.querySelector("main h1"), main = document.querySelector("main");
+      if (!h1 || !main || document.body.getAttribute("data-readtime") === "off" || document.querySelector(".read-time")) return;
+      var words = (main.innerText || "").split(/\s+/).filter(Boolean).length;
+      var mins = Math.max(1, Math.round(words / 230));
+      var p = document.createElement("p"); p.className = "read-time";
+      p.textContent = "About " + mins + " minute" + (mins === 1 ? "" : "s") + " to read";
+      var sub = h1.parentNode.querySelector(".ph-sub");
+      (sub || h1).insertAdjacentElement("afterend", p);
+    });
+  });
 
   /* ---------- Reading progress, and big numbers that count up when they come into view ---------- */
   document.addEventListener("DOMContentLoaded", function () {

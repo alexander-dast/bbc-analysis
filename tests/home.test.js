@@ -198,8 +198,8 @@ test("5 precedent cards, each badged; OFF shows a UK equivalent on each", async 
 });
 
 test("at 390px the Europe table rows stack with no sideways scroll", async () => {
-  const page = await open({ width: 390 });
-  const r = await page.$eval("#precedents table.t", (t) => ({ sw: t.scrollWidth, cw: t.clientWidth,
+  const page = await openPage(browser, srv.base, "index.html#paying", { width: 390 });
+  const r = await page.$eval("#paying table.t", (t) => ({ sw: t.scrollWidth, cw: t.clientWidth,
     display: getComputedStyle(t.querySelector("tbody tr")).display }));
   assert.equal(r.display, "block");
   assert.ok(r.sw <= r.cw + 1, JSON.stringify(r));
@@ -208,6 +208,7 @@ test("at 390px the Europe table rows stack with no sideways scroll", async () =>
 
 test("scenario D is visible only when OFF", async () => {
   const page = await open({ bbc: "on" });
+  await page.click("#tab-future");
   const vis = () => page.$eval("#future .scen .s.d", (e) => e.offsetParent !== null);
   assert.equal(await vis(), false);
   await page.click(".hero [data-bbc-switch]");
@@ -216,10 +217,11 @@ test("scenario D is visible only when OFF", async () => {
   await page.close();
 });
 
-test("explore hub links to all 9 other pages and keeps ?bbc state", async () => {
+test("explore hub links to every other page in the menu and keeps ?bbc state", async () => {
   const page = await open({ bbc: "off" });
   const hrefs = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href")));
-  const pages = ["money.html", "local.html", "tv.html", "news.html", "studios.html", "locations.html", "competition.html", "music.html", "debate.html"];
+  const pages = [...require("fs").readFileSync(require("path").join(__dirname, "../tools/make_nav.py"), "utf8")
+    .matchAll(/\("([a-z0-9-]+\.html)", "/g)].map((m) => m[1]).filter((f) => f !== "index.html");
   assert.deepEqual(hrefs.map((h) => h.split("?")[0]).sort(), pages.sort());
   for (const h of hrefs) assert.match(h, /\?bbc=off$/);
   await page.close();
@@ -228,7 +230,7 @@ test("explore hub links to all 9 other pages and keeps ?bbc state", async () => 
 test("section order", async () => {
   const page = await open({});
   const ids = await page.$$eval("main > section[id]", (s) => s.map((e) => e.id));
-  assert.deepEqual(ids, ["day", "dark", "miss", "honest", "debate", "context", "precedents", "future", "explore"]);
+  assert.deepEqual(ids, ["day", "dark", "miss", "honest", "debate", "context", "next", "explore"]);
   await page.close();
 });
 
@@ -247,7 +249,7 @@ function contrastIn(page, sel) {
 }
 
 test("scenario D text is readable when OFF", async () => {
-  const page = await open({ bbc: "off" });
+  const page = await openPage(browser, srv.base, "index.html#future", { bbc: "off" });
   for (const c of await contrastIn(page, "#future .scen .s.d p, #future .scen .s.d a")) assert.ok(c >= 4.5, `contrast ${c.toFixed(2)}`);
   await page.close();
 });
@@ -288,5 +290,52 @@ test("every day moment and every #miss block has a fair criticism", async () => 
   const r = await page.$$eval("ol.day .moment, #miss .m", (e) => e.map((x) => ((x.querySelector(".criticism") || {}).textContent || "").length));
   assert.equal(r.length, 13);
   for (const n of r) assert.ok(n > 20);
+  await page.close();
+});
+
+/* ---------- Shorter landing page (Dec 2026) ---------- */
+test("hero is short and the In short strip links into the page", async () => {
+  const page = await open({});
+  const words = (await visibleText(page, ".hero .lede")).split(" ").length;
+  assert.ok(words <= 45, `hero lede is ${words} words`);
+  const hrefs = await page.$$eval(".in-short a", (as) => as.map((a) => a.getAttribute("href")));
+  assert.deepEqual(hrefs, ["#dark", "#honest", "#next"]);
+  for (const h of hrefs) assert.ok(await page.$(h), `${h} exists`);
+  await page.close();
+});
+
+test("What happens next has three tabs, one panel showing at a time, with arrow keys", async () => {
+  const page = await open({});
+  const shown = () => page.$$eval("#next .tab-panel", (ps) => ps.filter((p) => !p.hidden).map((p) => p.id));
+  assert.deepEqual(await shown(), ["precedents"]);
+  await page.focus("#tab-precedents");
+  await page.keyboard.press("ArrowRight");
+  assert.deepEqual(await shown(), ["paying"]);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "tab-paying");
+  await page.click("#tab-future");
+  assert.deepEqual(await shown(), ["future"]);
+  assert.match(page.url(), /tab=future/);
+  await page.close();
+});
+
+test("old links to #future and a ?tab= link open the right tab", async () => {
+  for (const [path, want] of [["index.html#future", "future"], ["index.html#prec-cards", "precedents"]]) {
+    const page = await openPage(browser, srv.base, path);
+    assert.deepEqual(await page.$$eval("#next .tab-panel", (ps) => ps.filter((p) => !p.hidden).map((p) => p.id)), [want]);
+    await page.close();
+  }
+  const page = await browser.newPage();
+  await page.goto(srv.base + "/index.html?tab=paying");
+  assert.equal(await page.getAttribute("#tab-paying", "aria-selected"), "true");
+  await page.close();
+});
+
+test("the landing page offers the strongest pages part way down, and every page at the end", async () => {
+  const page = await open({ bbc: "off" });
+  const hrefs = await page.$$eval("#dark nav.topics a:not(.tp-all)", (as) => as.map((a) => a.getAttribute("href")));
+  const explore = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href").split("?")[0]));
+  assert.ok(hrefs.length >= 4 && hrefs.length <= 8, `${hrefs.length} starter links`);
+  for (const h of hrefs) { assert.match(h, /\?bbc=off$/); assert.ok(explore.includes(h.split("?")[0]), h); }
+  assert.equal(await page.$$eval("#explore .x-h", (h) => h.length), await page.$$eval(".topbar .nav-group", (g) => g.length));
   await page.close();
 });
