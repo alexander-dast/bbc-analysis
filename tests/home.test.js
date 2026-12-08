@@ -217,10 +217,10 @@ test("scenario D is visible only when OFF", async () => {
   await page.close();
 });
 
-test("explore hub links to all 9 other pages and keeps ?bbc state", async () => {
+test("explore hub links to all 10 other pages and keeps ?bbc state", async () => {
   const page = await open({ bbc: "off" });
   const hrefs = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href")));
-  const pages = ["money.html", "local.html", "tv.html", "news.html", "studios.html", "locations.html", "competition.html", "music.html", "debate.html"];
+  const pages = ["money.html", "local.html", "tv.html", "news.html", "studios.html", "locations.html", "competition.html", "music.html", "debate.html", "accountability.html"];
   assert.deepEqual(hrefs.map((h) => h.split("?")[0]).sort(), pages.sort());
   for (const h of hrefs) assert.match(h, /\?bbc=off$/);
   await page.close();

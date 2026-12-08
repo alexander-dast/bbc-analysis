@@ -22,6 +22,7 @@ GROUPS = [
     ]),
     ("news", "News", "News", [
         ("news.html", "Journalism", "Landmark BBC reporting since 1984, and its failures"),
+        ("accountability.html", "Bias and complaints", "Is the BBC biased, and who checks?"),
         ("local.html", "Local news", "Who pays for local news, and the BBC's part"),
     ]),
     ("culture", "TV, film and music", "Culture", [
