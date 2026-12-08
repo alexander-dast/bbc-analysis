@@ -19,6 +19,8 @@ GROUPS = [
         ("money.html", "The money", "Where the £180 goes, and who pays"),
         ("competition.html", "Competition", "Does the BBC help or squeeze its rivals?"),
         ("debate.html", "Who wants what", "Who is pushing to change the BBC, and why"),
+        ("history.html", "A short history", "From 1922 to the next Charter, and the fights along the way"),
+        ("nations.html", "Nations and languages", "Scotland, Wales, Northern Ireland, and Welsh, Gaelic and Irish"),
     ]),
     ("news", "News", "News", [
         ("news.html", "Journalism", "Landmark BBC reporting since 1984, and its failures"),
@@ -29,6 +31,7 @@ GROUPS = [
         ("studios.html", "Studios", "Companies that grew from BBC commissions"),
         ("locations.html", "Locations", "Where the BBC films, and where Hollywood's studios are"),
         ("music.html", "Music", "Orchestras, the Proms and new music"),
+        ("appeals.html", "Children in Need", "What the BBC's charity appeals raise, and where it goes"),
     ]),
 ]
 

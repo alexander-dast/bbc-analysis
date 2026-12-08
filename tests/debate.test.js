@@ -9,8 +9,8 @@ let srv, browser;
 before(async () => { srv = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-const MENU = ["index.html", "money.html", "competition.html", "debate.html", "news.html", "local.html",
-  "tv.html", "studios.html", "locations.html", "music.html"];
+const MENU = ["index.html", "money.html", "competition.html", "debate.html", "history.html", "nations.html",
+  "news.html", "local.html", "tv.html", "studios.html", "locations.html", "music.html", "appeals.html"];
 
 test("every page has the same grouped menu (home + 3 groups) with one aria-current", async () => {
   assert.ok(PAGES.includes("debate.html") || fs.existsSync(path.join(ROOT, "debate.html")), "debate.html missing");

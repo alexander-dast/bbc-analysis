@@ -13,6 +13,11 @@ A static website with several pages that share one **BBC funding ON/OFF switch**
 - `music.html` (**Encore**): the BBC's five orchestras and the BBC Singers, its support for the Ulster Orchestra, what it spends next to other UK orchestras' public funding, the Proms, how much more varied BBC radio is than commercial radio, BBC Introducing, local orchestra funding and past BBC music cuts. Switching the BBC off greys out the BBC groups and shows what each would lose. Data: `data/music.js` (sources on each entry; "without" lines are our judgement).
 - `competition.html` (**Fair Play**): how the BBC is kept from squeezing commercial media (independent quota, Terms of Trade, Ofcom's public interest tests), the evidence for crowding in and crowding out in six markets (independent producers, streamers, ITV/Channel 4/5, national news online, commercial radio, local news), a chart of the estimated ad revenue rivals lose, local news page-view shares, and a table of the studies with who paid for each. Switching the BBC off shows what the research suggests would change in each market. Data: `data/competition.js` (sources on every figure; the dial positions, verdicts and "without" lines are our judgement).
 
+- `nations.html` (**Every Corner**): what the licence fee pays for in Welsh, Gaelic, Irish and Ulster-Scots (S4C, BBC ALBA, Radio Cymru, Radio nan Gàidheal, BBC NI's Irish output), the Welsh-Gaelic funding gap, what Scotland, Wales and Northern Ireland each get, and what each wants from the next Charter. A fair criticism sits beside each service.
+- `appeals.html` (**Appeal Night**): Children in Need's night totals since 2018, where the money goes and what it costs to run, its history since 1927, the BBC's part in Comic Relief and disaster appeals, and the criticisms.
+- `history.html` (**By Royal Charter**): how the BBC began, every Charter and what it changed, the inquiries that shaped it, the licence fee over time, clashes with government, and where the current Charter review stands.
+- Charts for these three pages are in `assets/depth.js`, styles in `assets/depth.css`, and research notes in `docs/research/notes/`.
+
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Run it locally
@@ -35,9 +40,9 @@ Run `node --test` from the repo root. The tests use Node's built-in test runner 
 
 ## Menu
 The menu has four items: **What we'd lose** (the landing page) and three groups that open a short list, each link with a one-line description:
-- **Money and power**: The money, Competition, Who wants what
+- **Money and power**: The money, Competition, Who wants what, A short history, Nations and languages
 - **News**: Journalism, Local news
-- **TV, film and music**: TV top 10s, Studios, Locations, Music
+- **TV, film and music**: TV top 10s, Studios, Locations, Music, Children in Need
 
 The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page. The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
 
