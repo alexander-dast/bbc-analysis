@@ -49,7 +49,7 @@
     { k: "content", name: "Programmes and content", col: "var(--red)" },
     { k: "outside", name: "World Service and S4C", col: "var(--red-deep)" },
     { k: "delivery", name: "Delivery and audience support", col: "#141414" },
-    { k: "running", name: "Overheads and collection", col: "#8a8a8a" }
+    { k: "running", name: "Overheads and collection", col: "#6a6a6a" }
   ];
   var TOTAL = LINES.reduce(function (a, l) { return a + l.m; }, 0); // 4,152
   var FEE = 180;

@@ -58,6 +58,12 @@ Every page heading has a Share button. Its image card uses the heading and the s
 ## Keeping figures consistent
 `tests/figures.test.js` reads every page and checks that figures used in more than one place (local democracy reporters, 49p a day, the World Service budget and Foreign Office grant, the £180 fee) say the same thing everywhere. When a figure starts appearing on a second page, add a rule there.
 
+## Checks to run before publishing
+These aren't part of `node --test` because they need extra software or the network:
+- `node tools/check_a11y.js`: runs axe-core over every page, switch on and off, at desktop and phone widths. Install axe-core first (`npm install --no-save axe-core`). On 8 December 2026 it found no serious or critical issues.
+- `python3 tools/check_links.py`: checks every source link and lists broken ones. Run it on a normal internet connection; locked-down networks make most links show as "couldn't check".
+- `node tools/check_readability.js`: lists sentences over 30 words and paragraphs over 80 words, to review by hand.
+
 ## Menu
 The menu has five items: **What we'd lose** (the landing page) and four groups, ordered to put what people would miss first, each link with a one-line description:
 - **What you get**: TV top 10s, Children and learning, Emergencies and elections, Radio, Sport, Music, Nations and languages, Children in Need

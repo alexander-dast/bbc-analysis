@@ -1,8 +1,8 @@
 /* Nations and languages, Appeals, and History pages. Builds on style.css, money.css and local.css. */
-.crit{margin:10px 0 0;padding-top:10px;border-top:1px dashed currentColor;font-size:13.5px;opacity:.9}
+.crit{margin:10px 0 0;padding-top:10px;border-top:1px dashed currentColor;font-size:13.5px}
 .crit b{display:inline!important;font-size:inherit!important;margin:0!important;color:inherit!important;font-weight:800}
 .outside .o .crit{color:#cfcfcf}
-.opts .o .crit{color:var(--ink-3)}
+.opts .o .crit{color:var(--ink-2)}
 .stat-row .st .crit{color:var(--ink-3);font-size:13px}
 .stat-row .st em{font-style:normal;font-weight:700;color:var(--ink)}
 table.ch-t td:first-child{white-space:nowrap;font-weight:700}

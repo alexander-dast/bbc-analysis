@@ -1,10 +1,10 @@
 /* Switch Off — red, black and white. Independent, unofficial. */
 :root{
   --red:#bb1919; --red-deep:#8f0e0e; --red-hot:#e3201b; --red-soft:#ffd7d5;
-  --black:#000; --ink:#141414; --ink-2:#3a3a3a; --ink-3:#6e6e6e;
+  --black:#000; --ink:#141414; --ink-2:#3a3a3a; --ink-3:#646464;
   --line:#dcdcdc; --paper:#fff; --grey:#f2f2f2; --off:#2b2b2b;
   --accent:var(--red);
-  --bbc:var(--red); --psb:#141414; --global:#7a7a7a; --other:#cfcfcf;
+  --bbc:var(--red); --psb:#141414; --global:#6b6b6b; --other:#cfcfcf;
   --max:1180px;
   --font:Helvetica Neue,Helvetica,Arial,system-ui,sans-serif;
   --serif:var(--font);
@@ -524,3 +524,5 @@ button.gl:focus-visible{outline:2px solid var(--red-hot);outline-offset:2px}
 .page-share .share-btn{opacity:1;min-height:40px;padding:0 16px;font-size:14px;color:#fff;border-color:rgba(255,255,255,.8)}
 .page-share .share-btn:hover{background:rgba(0,0,0,.25)}
 .page-head .page-share{margin:16px 0 0}
+.poster .pv{display:contents}
+.band-red .share-btn,.hero .share-btn{opacity:1}

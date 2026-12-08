@@ -91,3 +91,33 @@ test("article pages show a reading time; the TV browser does not", async () => {
   assert.equal(await tv.$(".read-time"), null);
   await tv.close();
 });
+
+test("on phones the TV page opens at the latest decade, and a year link still opens everything", async () => {
+  const page = await openPage(browser, srv.base, "tv.html", { width: 390 });
+  assert.equal(await page.$("#y1999"), null, "older years start hidden on phones");
+  assert.equal(await page.getAttribute('#decades button[aria-pressed="true"]', "aria-pressed"), "true");
+  assert.match(await page.textContent('#decades button[aria-pressed="true"]'), /2020s/);
+  await page.close();
+  const linked = await openPage(browser, srv.base, "tv.html#y1990", { width: 390 });
+  assert.ok(await linked.$("#y1990"), "a shared year link shows all years");
+  await linked.close();
+});
+
+test("on phones each studio shows its big break, with its history one tap away", async () => {
+  const page = await openPage(browser, srv.base, "studios.html", { width: 390 });
+  const card = page.locator(".st").first();
+  assert.equal(await card.locator(".st-shows").isVisible(), false);
+  assert.ok(await card.locator(".st-brk").isVisible());
+  await card.locator(".st-more").click();
+  assert.ok(await card.locator(".st-shows").isVisible());
+  await page.close();
+});
+
+test("tile buttons on the TV and Journalism pages are named by their text, not a mismatched label", async () => {
+  for (const p of ["tv.html", "news.html"]) {
+    const page = await openPage(browser, srv.base, p);
+    assert.equal(await page.$$eval("button.poster[aria-label]", (b) => b.length), 0, p);
+    assert.ok(await page.$$eval("button.poster .sr", (b) => b.length) > 0, p);
+    await page.close();
+  }
+});

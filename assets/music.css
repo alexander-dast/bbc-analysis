@@ -43,8 +43,8 @@
 .bbc-off .ens{background:#f0f0f0}
 .bbc-off .ens-h{border-top-color:#666;background:#3a3a3a}
 .bbc-off .ens-kind{background:#fff;color:#000}
-.bbc-off .ens.k-bbc{filter:grayscale(1);opacity:.75;transform:scale(.97)}
-.bbc-off .ens.k-bbc .ens-size{color:#8a8a8a;text-decoration:line-through;text-decoration-thickness:2px}
+.bbc-off .ens.k-bbc{filter:grayscale(1);transform:scale(.97)}
+.bbc-off .ens.k-bbc .ens-size{color:#5a5a5a;text-decoration:line-through;text-decoration-thickness:2px}
 .bbc-off .ens.k-bbc .ens-does{display:none}
 .bbc-off .ens.k-partner .ens-size{color:#1a1a1a}
 .bbc-off .ens-without{border-left-color:#000;background:#fff;font-size:15px}
@@ -79,13 +79,13 @@
 .tile2 b{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--red-hot);transition:color .3s}
 .tile2 span{font-size:14.5px;color:#c8c8c8}
 .tile2 em{font-style:normal;font-size:13px;font-weight:800;color:#fff;border-left:4px solid #fff;padding-left:8px;margin-top:4px}
-.bbc-off .tile2 b{color:#5a5a5a;text-decoration:line-through;text-decoration-thickness:3px}
+.bbc-off .tile2 b{color:#8f8f8f;text-decoration:line-through;text-decoration-thickness:3px}
 .tiles.red{background:#000;border-color:#000}
 .tiles.red .tile2{background:var(--red-deep)}
 .tiles.red .tile2 b{color:#fff}
 .tiles.red .tile2 span{color:#ffe1df}
 .bbc-off .tiles.red .tile2{background:#1f1f1f}
-.bbc-off .tiles.red .tile2 b{color:#666}
+.bbc-off .tiles.red .tile2 b{color:#9a9a9a}
 .off-note{font-size:16px;max-width:75ch;margin:22px 0 0;padding:14px 16px;border-left:6px solid #fff;background:#1a1a1a;color:#fff}
 
 /* radio breadth */
@@ -98,12 +98,12 @@
 .br.bbc .br-t i{background:var(--red-hot)}
 .br-t span{font-weight:800;font-variant-numeric:tabular-nums}
 .bbc-off .br.bbc .br-t i{background:repeating-linear-gradient(135deg,#bbb 0 4px,#eee 4px 8px)}
-.bbc-off .br.bbc .br-t span{color:#8a8a8a;text-decoration:line-through}
+.bbc-off .br.bbc .br-t span{color:#646464;text-decoration:line-through}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000;align-self:start;border:2px solid #000}
 .fact{background:#fff;padding:18px}
 .fact b{display:block;font-size:36px;font-weight:800;letter-spacing:-.02em;color:var(--red);line-height:1.05;transition:color .3s}
 .fact span{font-size:14px;color:var(--ink-2)}
-.bbc-off .fact b{color:#8a8a8a}
+.bbc-off .fact b{color:#646464}
 
 /* introducing */
 .alumni{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}

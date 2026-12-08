@@ -26,7 +26,8 @@
       d.style.flex = "0 0 calc(" + s.v + "% - 2px)";
       if (s.v === 0) { d.style.flex = "0 0 0"; d.style.padding = "0"; }
       d.textContent = s.v >= 6 ? s.name + " " + fmt(s.v) : "";
-      if (ghost) d.style.opacity = ".35";
+      if (s.g === "other") d.style.color = "#141414";
+      if (ghost) { d.style.background = "#e6e6e6"; d.style.color = "#5a5a5a"; }
       d.addEventListener("mousemove", function (e) { Tip.show("<b>" + s.name + "</b>" + fmt(s.v) + " of viewing", e.clientX, e.clientY); });
       d.addEventListener("mouseleave", function () { Tip.hide(); });
       el.appendChild(d);
