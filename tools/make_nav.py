@@ -24,12 +24,17 @@ GROUPS = [
         ("news.html", "Journalism", "Landmark BBC reporting since 1984, and its failures"),
         ("accountability.html", "Bias and complaints", "Is the BBC biased, and who checks?"),
         ("local.html", "Local news", "Who pays for local news, and the BBC's part"),
+        ("safety.html", "Emergencies and elections", "Storms, blackouts, election nights and trust"),
+        ("world.html", "World Service", "Who pays for it, what's been cut, and who fills the gap"),
     ]),
     ("culture", "TV, film and music", "Culture", [
         ("tv.html", "TV top 10s", "The UK's most-watched shows every year since 1981"),
         ("studios.html", "Studios", "Companies that grew from BBC commissions"),
         ("locations.html", "Locations", "Where the BBC films, and where Hollywood's studios are"),
         ("music.html", "Music", "Orchestras, the Proms and new music"),
+    ]),
+    ("everyone", "For everyone", "Everyone", [
+        ("learning.html", "Children and learning", "Bitesize, CBeebies, and who else makes children's TV"),
     ]),
 ]
 

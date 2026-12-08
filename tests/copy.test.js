@@ -13,7 +13,7 @@ let srv, browser;
 before(async () => { srv = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-for (const p of ["index.html", "debate.html"]) {
+for (const p of ["index.html", "debate.html", "learning.html", "safety.html", "world.html"]) {
   test(`${p} copy avoids banned claims`, { skip: !fs.existsSync(path.join(ROOT, p)) }, async () => {
     for (const s of ["on", "off"]) {
       const page = await openPage(browser, srv.base, p, { bbc: s });

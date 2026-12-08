@@ -9,10 +9,12 @@ let srv, browser;
 before(async () => { srv = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-const MENU = ["index.html", "money.html", "competition.html", "debate.html", "news.html", "accountability.html", "local.html",
-  "tv.html", "studios.html", "locations.html", "music.html"];
+// The menu order comes from tools/make_nav.py, so adding a page there doesn't need a test edit
+const MENU = [...fs.readFileSync(path.join(ROOT, "tools/make_nav.py"), "utf8")
+  .matchAll(/\("([a-z0-9-]+\.html)", "/g)].map((m) => m[1]);
+const GROUPS = [...fs.readFileSync(path.join(ROOT, "tools/make_nav.py"), "utf8").matchAll(/^\s+\("[a-z]+", "/gm)].length;
 
-test("every page has the same grouped menu (home + 3 groups) with one aria-current", async () => {
+test("every page has the same grouped menu (home + groups) with one aria-current", async () => {
   assert.ok(PAGES.includes("debate.html") || fs.existsSync(path.join(ROOT, "debate.html")), "debate.html missing");
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
   for (const p of pages) {
@@ -22,7 +24,7 @@ test("every page has the same grouped menu (home + 3 groups) with one aria-curre
     assert.deepEqual(r.hrefs, MENU, p);
     assert.equal(r.first, "What we'd lose", p);
     assert.deepEqual(r.cur, [p], p);
-    assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), 4, p);
+    assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), GROUPS + 1, p);
     await page.close();
   }
 });

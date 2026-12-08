@@ -14,6 +14,12 @@ A static website with several pages that share one **BBC funding ON/OFF switch**
 - `music.html` (**Encore**): the BBC's five orchestras and the BBC Singers, its support for the Ulster Orchestra, what it spends next to other UK orchestras' public funding, the Proms, how much more varied BBC radio is than commercial radio, BBC Introducing, local orchestra funding and past BBC music cuts. Switching the BBC off greys out the BBC groups and shows what each would lose. Data: `data/music.js` (sources on each entry; "without" lines are our judgement).
 - `competition.html` (**Fair Play**): how the BBC is kept from squeezing commercial media (independent quota, Terms of Trade, Ofcom's public interest tests), the evidence for crowding in and crowding out in six markets (independent producers, streamers, ITV/Channel 4/5, national news online, commercial radio, local news), a chart of the estimated ad revenue rivals lose, local news page-view shares, and a table of the studies with who paid for each. Switching the BBC off shows what the research suggests would change in each market. Data: `data/competition.js` (sources on every figure; the dial positions, verdicts and "without" lines are our judgement).
 
+- `learning.html` (**Homework**): children and learning. Bitesize, CBeebies, CBBC and Newsround, who else still commissions UK children's TV, what happened when the Young Audiences Content Fund ended, lockdown lessons, a century of BBC learning (schools radio, the Open University, the BBC Micro, micro:bit) and fair criticism. Data: `data/learning.js`.
+- `safety.html` (**Lifeline**): emergencies and elections. COVID news use, the reported "Black Sky" blackout plan, storms on local radio and the BBC's own local radio cuts, election night audiences, news reach, BBC Verify, falling trust, and fair criticism. Data: `data/safety.js`.
+- `world.html` (**Abroad**): the World Service. Weekly audience 2021/22 to 2025/26, the budget split between the licence fee and the Foreign Office, closures and job cuts, Russian and Chinese state media spending, and fair criticism. Switching off removes the licence fee share. Data: `data/world.js`.
+
+These three pages share one renderer, `assets/topic.js`, and one stylesheet, `assets/topic.css`. Each data file lists its sources once and gives every figure a badge.
+
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Run it locally
@@ -35,10 +41,11 @@ Every figure on the landing page and `debate.html` carries a badge saying where 
 Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
 ## Menu
-The menu has four items: **What we'd lose** (the landing page) and three groups that open a short list, each link with a one-line description:
+The menu has five items: **What we'd lose** (the landing page) and four groups that open a short list, each link with a one-line description:
 - **Money and power**: The money, Competition, Who wants what
-- **News**: Journalism, Bias and complaints, Local news
+- **News**: Journalism, Bias and complaints, Local news, Emergencies and elections, World Service
 - **TV, film and music**: TV top 10s, Studios, Locations, Music
+- **For everyone**: Children and learning
 
 The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page.
 
