@@ -184,3 +184,7 @@ ol.demands.mini .who{color:var(--ink-3);font-size:15px}
   ol.day .moment{break-inside:avoid;border-left:3px solid var(--red)}
   .bbc-off ol.day .moment{border-left-color:#888}
 }
+.topics .tp-all{background:transparent;color:var(--ink);border:2px solid #141414}
+.topics .tp-all:hover{color:#fff}
+#explore .x-h{font-size:20px;margin:26px 0 10px}
+#explore .x-h:first-of-type{margin-top:16px}

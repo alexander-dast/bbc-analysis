@@ -48,11 +48,13 @@ Every figure on the landing page and `debate.html` carries a badge saying where 
 Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
 ## Menu
-The menu has five items: **What we'd lose** (the landing page) and four groups that open a short list, each link with a one-line description:
-- **Money and power**: The money, Competition, Who wants what
-- **News**: Journalism, Bias and complaints, Local news, Emergencies and elections, World Service
-- **TV, film and music**: TV top 10s, Studios, Locations, Music, Engineering, Radio, Young audiences, Sport
-- **For everyone**: Children and learning
+The menu has five items: **What we'd lose** (the landing page) and four groups, ordered to put what people would miss first, each link with a one-line description:
+- **What you get**: TV top 10s, Children and learning, Emergencies and elections, Radio, Sport, Music, Nations and languages, Children in Need
+- **News and trust**: Journalism, Bias and complaints, Local news, World Service
+- **Jobs and industry**: Studios, Locations, Engineering, Competition
+- **Money and the future**: The money, Who wants what, Young audiences, A short history
+
+On phones the groups shorten to You get, News, Industry and Future. The landing page has a "Start with" row of the six strongest pages (`STARTERS` in `tools/make_nav.py`) and, at the end, every page in the same four groups. Every topic page ends with "Where next" (the `NEXT` table) and a "Share this page" button.
 
 The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page.
 

@@ -15,48 +15,62 @@ HOME = ("index.html", "What we'd lose", "Home")
 
 # (group id, long label, short label, [(file, link text, one-line description)])
 GROUPS = [
-    ("money", "Money and power", "Money", [
-        ("money.html", "The money", "Where the £180 goes, and who pays"),
-        ("competition.html", "Competition", "Does the BBC help or squeeze its rivals?"),
-        ("debate.html", "Who wants what", "Who is pushing to change the BBC, and why"),
-        ("history.html", "A short history", "From 1922 to the next Charter, and the fights along the way"),
+    ("get", "What you get", "You get", [
+        ("tv.html", "TV top 10s", "The UK's most-watched shows every year since 1981"),
+        ("learning.html", "Children and learning", "Bitesize, CBeebies, and who else makes children's TV"),
+        ("safety.html", "Emergencies and elections", "Storms, blackouts, election nights and trust"),
+        ("radio.html", "Radio", "Who listens to BBC radio and Sounds, and what's speech-only"),
+        ("sport.html", "Sport", "Rights the BBC holds and has lost, and the free-sport law"),
+        ("music.html", "Music", "Orchestras, the Proms and new music"),
         ("nations.html", "Nations and languages", "Scotland, Wales, Northern Ireland, and Welsh, Gaelic and Irish"),
+        ("appeals.html", "Children in Need", "What the BBC's charity appeals raise, and where it goes"),
     ]),
-    ("news", "News", "News", [
+    ("news", "News and trust", "News", [
         ("news.html", "Journalism", "Landmark BBC reporting since 1984, and its failures"),
         ("accountability.html", "Bias and complaints", "Is the BBC biased, and who checks?"),
         ("local.html", "Local news", "Who pays for local news, and the BBC's part"),
-        ("safety.html", "Emergencies and elections", "Storms, blackouts, election nights and trust"),
         ("world.html", "World Service", "Who pays for it, what's been cut, and who fills the gap"),
     ]),
-    ("culture", "TV, film and music", "Culture", [
-        ("tv.html", "TV top 10s", "The UK's most-watched shows every year since 1981"),
+    ("industry", "Jobs and industry", "Industry", [
         ("studios.html", "Studios", "Companies that grew from BBC commissions"),
         ("locations.html", "Locations", "Where the BBC films, and where Hollywood's studios are"),
-        ("music.html", "Music", "Orchestras, the Proms and new music"),
         ("engineering.html", "Engineering", "Teletext, digital radio, HDR: what BBC engineers built"),
-        ("radio.html", "Radio", "Who listens to BBC radio and Sounds, and what's speech-only"),
-        ("online.html", "Young audiences", "iPlayer, YouTube and the BBC's under-35 problem"),
-        ("sport.html", "Sport", "Rights the BBC holds and has lost, and the free-sport law"),
+        ("competition.html", "Competition", "Does the BBC help or squeeze its rivals?"),
     ]),
-    ("everyone", "For everyone", "Everyone", [
-        ("learning.html", "Children and learning", "Bitesize, CBeebies, and who else makes children's TV"),
-        ("appeals.html", "Children in Need", "What the BBC's charity appeals raise, and where it goes"),
+    ("future", "Money and the future", "Future", [
+        ("money.html", "The money", "Where the £180 goes, and who pays"),
+        ("debate.html", "Who wants what", "Who is pushing to change the BBC, and why"),
+        ("online.html", "Young audiences", "iPlayer, YouTube and the BBC's under-35 problem"),
+        ("history.html", "A short history", "From 1922 to the next Charter, and the fights along the way"),
     ]),
 ]
+
+# The strongest ways in, shown part way down the landing page ("Start with").
+STARTERS = ["learning.html", "safety.html", "news.html", "tv.html", "money.html", "accountability.html"]
 
 
 # "Where next" at the foot of each topic page: two or three related pages, then the landing page.
 NEXT = {
-    "money.html": ["competition.html", "debate.html", "local.html"],
-    "competition.html": ["money.html", "local.html", "studios.html"],
-    "debate.html": ["money.html", "competition.html", "news.html"],
-    "news.html": ["local.html", "debate.html", "tv.html"],
-    "local.html": ["news.html", "money.html", "competition.html"],
-    "tv.html": ["studios.html", "locations.html", "music.html"],
-    "studios.html": ["locations.html", "tv.html", "competition.html"],
-    "locations.html": ["studios.html", "tv.html", "music.html"],
-    "music.html": ["studios.html", "money.html", "locations.html"],
+    "tv.html": ["studios.html", "radio.html", "sport.html"],
+    "learning.html": ["tv.html", "online.html", "appeals.html"],
+    "safety.html": ["local.html", "news.html", "world.html"],
+    "radio.html": ["music.html", "local.html", "safety.html"],
+    "sport.html": ["tv.html", "radio.html", "money.html"],
+    "music.html": ["radio.html", "studios.html", "locations.html"],
+    "nations.html": ["locations.html", "local.html", "learning.html"],
+    "appeals.html": ["learning.html", "nations.html", "local.html"],
+    "news.html": ["accountability.html", "local.html", "world.html"],
+    "accountability.html": ["news.html", "debate.html", "online.html"],
+    "local.html": ["news.html", "safety.html", "competition.html"],
+    "world.html": ["news.html", "safety.html", "money.html"],
+    "studios.html": ["locations.html", "tv.html", "engineering.html"],
+    "locations.html": ["studios.html", "nations.html", "tv.html"],
+    "engineering.html": ["radio.html", "online.html", "tv.html"],
+    "competition.html": ["money.html", "studios.html", "local.html"],
+    "money.html": ["debate.html", "competition.html", "history.html"],
+    "debate.html": ["money.html", "accountability.html", "history.html"],
+    "online.html": ["tv.html", "accountability.html", "money.html"],
+    "history.html": ["debate.html", "money.html", "news.html"],
 }
 
 
@@ -71,21 +85,41 @@ def next_html(page):
         text, desc = info[f]
         out.append(f'    <a href="{f}" data-keep-state><b>{e(text)}</b><span>{e(desc)}</span></a>')
     out.append("  </div>")
-    out.append(f'  <a class="wn-home" href="{HOME[0]}" data-keep-state>Back to the overview: {e(HOME[1])}</a>')
+    out.append('  <div class="wn-foot">')
+    out.append('    <p class="wn-share"><b>Think others should see this?</b> '
+               '<button type="button" class="share-btn" data-share-page>Share this page</button></p>')
+    out.append(f'    <a class="wn-home" href="{HOME[0]}" data-keep-state>Back to the overview: {e(HOME[1])}</a>')
+    out.append("  </div>")
     out.append("</div></nav>")
     out.append("<!-- /where-next -->")
     return "\n".join(out)
 
 
 def topics_html():
-    """A compact row of every topic page, part way down the landing page."""
+    """The strongest ways in, part way down the landing page."""
     e = lambda s: html.escape(s, quote=False)
-    out = ["<!-- topics -->", '<nav class="topics" aria-label="Topic pages">', '  <b class="tp-h">Go deeper:</b>']
-    for _, _, _, links in GROUPS:
-        for f, text, desc in links:
-            out.append(f'  <a href="{f}" data-keep-state title="{html.escape(desc)}">{e(text)}</a>')
+    info = {f: (text, desc) for _, _, _, links in GROUPS for f, text, desc in links}
+    out = ["<!-- topics -->", '<nav class="topics" aria-label="Start with">', '  <b class="tp-h">Start with:</b>']
+    for f in STARTERS:
+        text, desc = info[f]
+        out.append(f'  <a href="{f}" data-keep-state title="{html.escape(desc)}">{e(text)}</a>')
+    out.append('  <a class="tp-all" href="#explore">All topics</a>')
     out.append("</nav>")
     out.append("<!-- /topics -->")
+    return "\n".join(out)
+
+
+def explore_html():
+    """Every topic page on the landing page, in the same groups as the menu."""
+    e = lambda s: html.escape(s, quote=False)
+    out = ["<!-- explore -->"]
+    for gid, long_label, _, links in GROUPS:
+        out.append(f'  <h3 class="x-h">{e(long_label)}</h3>')
+        out.append('  <div class="explore">')
+        for f, text, desc in links:
+            out.append(f'    <a class="x" href="{f}" data-keep-state><b>{e(text)}</b><span>{e(desc)}</span></a>')
+        out.append("  </div>")
+    out.append("<!-- /explore -->")
     return "\n".join(out)
 
 
@@ -134,6 +168,7 @@ def main():
         new = re.sub(r'(<meta name="description" content=".*?">\n)', lambda m: m.group(1) + meta_html(new) + "\n", new, count=1, flags=re.S)
         new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n\n", "", new, flags=re.S)
         new = re.sub(r"<!-- topics -->.*?<!-- /topics -->", lambda m: topics_html(), new, flags=re.S)
+        new = re.sub(r"<!-- explore -->.*?<!-- /explore -->", lambda m: explore_html(), new, flags=re.S)
         if p.name in NEXT:
             new = new.replace("<footer>", next_html(p.name) + "\n\n<footer>", 1)
         if new != text:

@@ -10,15 +10,15 @@ after(async () => { await browser.close(); await srv.close(); });
 test("menu groups open on click, close on Escape and outside click", async () => {
   for (const width of [1280, 390]) {
     const page = await openPage(browser, srv.base, "money.html", { width });
-    const btn = page.locator('.nav-btn[aria-controls="nav-culture"]');
+    const btn = page.locator('.nav-btn[aria-controls="nav-get"]');
     await btn.click();
     assert.equal(await btn.getAttribute("aria-expanded"), "true");
-    assert.ok(await page.locator("#nav-culture a[href^='tv.html']").isVisible(), "panel visible at " + width);
+    assert.ok(await page.locator("#nav-get a[href^='tv.html']").isVisible(), "panel visible at " + width);
     await page.keyboard.press("Escape");
     assert.equal(await btn.getAttribute("aria-expanded"), "false");
     await btn.click();
     await page.mouse.click(5, 800);
-    assert.ok(await page.locator("#nav-culture").isHidden());
+    assert.ok(await page.locator("#nav-get").isHidden());
     await page.close();
   }
 });

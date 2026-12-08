@@ -330,11 +330,12 @@ test("old links to #future and a ?tab= link open the right tab", async () => {
   await page.close();
 });
 
-test("the landing page links to every topic page part way down", async () => {
+test("the landing page offers the strongest pages part way down, and every page at the end", async () => {
   const page = await open({ bbc: "off" });
-  const hrefs = await page.$$eval("#dark nav.topics a", (as) => as.map((a) => a.getAttribute("href")));
-  const explore = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href")));
-  assert.deepEqual(hrefs.map((h) => h.split("?")[0]).sort(), explore.map((h) => h.split("?")[0]).sort());
-  for (const h of hrefs) assert.match(h, /\?bbc=off$/);
+  const hrefs = await page.$$eval("#dark nav.topics a:not(.tp-all)", (as) => as.map((a) => a.getAttribute("href")));
+  const explore = await page.$$eval("#explore a.x", (as) => as.map((a) => a.getAttribute("href").split("?")[0]));
+  assert.ok(hrefs.length >= 4 && hrefs.length <= 8, `${hrefs.length} starter links`);
+  for (const h of hrefs) { assert.match(h, /\?bbc=off$/); assert.ok(explore.includes(h.split("?")[0]), h); }
+  assert.equal(await page.$$eval("#explore .x-h", (h) => h.length), await page.$$eval(".topbar .nav-group", (g) => g.length));
   await page.close();
 });

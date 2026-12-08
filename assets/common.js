@@ -215,6 +215,13 @@
     sc.onload = function () { window.Cards.open(id, title, from); };
     document.head.appendChild(sc);
   };
+  /* "Share this page" at the foot of each page: the whole page, in the current switch state */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-share-page]");
+    if (!b) return;
+    var h1 = document.querySelector("main h1");
+    Share.go("", h1 ? h1.textContent.trim() : document.title);
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-share]");
     if (!b) { if (menu && !menu.contains(e.target)) closeMenu(false); return; }

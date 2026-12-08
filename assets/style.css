@@ -488,7 +488,11 @@ section,[id]{scroll-margin-top:var(--head-h,120px)}
 .wn-grid a b{display:block;font-size:18px;margin-bottom:4px}
 .wn-grid a b::after{content:" \2192"}
 .wn-grid a span{display:block;font-size:14.5px;color:#c4c4c4;line-height:1.4}
-.wn-home{display:inline-block;margin-top:18px;color:#fff;font-weight:700;font-size:15px}
+.wn-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:22px}
+.wn-share{margin:0;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wn-share .share-btn{opacity:1;color:#fff;border-color:#fff;min-height:44px;padding:0 18px;font-size:15px}
+.wn-share .share-btn:hover{background:var(--red)}
+.wn-home{display:inline-block;color:#fff;font-weight:700;font-size:15px}
 .where-next a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 .to-top{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;background:#000;color:#fff;border:2px solid #fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
