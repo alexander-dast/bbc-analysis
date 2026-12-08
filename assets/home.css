@@ -140,14 +140,14 @@ ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2
 .dtile[hidden]{display:none}
 
 /* ---------- Shorter landing page (Dec 2026) ---------- */
-.in-short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:28px}
-.in-short a{display:block;padding:14px 16px;background:rgba(0,0,0,.25);color:#fff;text-decoration:none;border-top:3px solid #fff}
-.in-short a:hover{background:rgba(0,0,0,.45)}
+.in-short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:28px}
+.in-short a{display:block;padding:12px 0 14px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.55)}
+.in-short a:hover b{text-decoration:underline;text-underline-offset:3px}
 .in-short a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .in-short b{display:block;font-size:17px;margin-bottom:4px}
 .in-short b::after{content:" \2193";opacity:.8}
-.in-short span{display:block;font-size:15px;line-height:1.45}
-.bbc-off .in-short a{background:rgba(255,255,255,.08)}
+.in-short span{display:block;font-family:var(--serif);font-size:16px;line-height:1.5}
+
 
 .topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .topics .tp-h{font-size:15px;margin-right:4px}
