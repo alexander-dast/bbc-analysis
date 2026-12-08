@@ -29,6 +29,9 @@ GROUPS = [
         ("studios.html", "Studios", "Companies that grew from BBC commissions"),
         ("locations.html", "Locations", "Where the BBC films, and where Hollywood's studios are"),
         ("music.html", "Music", "Orchestras, the Proms and new music"),
+        ("radio.html", "Radio", "Who listens to BBC radio and Sounds, and what's speech-only"),
+        ("online.html", "Young audiences", "iPlayer, YouTube and the BBC's under-35 problem"),
+        ("sport.html", "Sport", "Rights the BBC holds and has lost, and the free-sport law"),
     ]),
 ]
 

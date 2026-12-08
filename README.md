@@ -12,6 +12,7 @@ A static website with several pages that share one **BBC funding ON/OFF switch**
 - `locations.html` (**On Location**): a UK map of BBC production bases (Salford, Cardiff, Glasgow, Belfast, Bristol, Birmingham, Borehamwood) next to the big international studios (Leavesden, Pinewood, Shepperton, Sky Studios Elstree, Shinfield and others), with a London and South East inset, plus nations spend and stage-space charts. Switching the BBC off hollows out the BBC sites. Data: `data/locations.js` (sources on each entry); map outline `data/ukmap.js`, built by `tools/make_ukmap.py` from Natural Earth.
 - `music.html` (**Encore**): the BBC's five orchestras and the BBC Singers, its support for the Ulster Orchestra, what it spends next to other UK orchestras' public funding, the Proms, how much more varied BBC radio is than commercial radio, BBC Introducing, local orchestra funding and past BBC music cuts. Switching the BBC off greys out the BBC groups and shows what each would lose. Data: `data/music.js` (sources on each entry; "without" lines are our judgement).
 - `competition.html` (**Fair Play**): how the BBC is kept from squeezing commercial media (independent quota, Terms of Trade, Ofcom's public interest tests), the evidence for crowding in and crowding out in six markets (independent producers, streamers, ITV/Channel 4/5, national news online, commercial radio, local news), a chart of the estimated ad revenue rivals lose, local news page-view shares, and a table of the studies with who paid for each. Switching the BBC off shows what the research suggests would change in each market. Data: `data/competition.js` (sources on every figure; the dial positions, verdicts and "without" lines are our judgement).
+- `radio.html` (**On Air**), `online.html` (**Next Up**) and `sport.html` (**Free to Air**): BBC radio and BBC Sounds against commercial radio (RAJAR), the BBC's share of viewing by age against YouTube and Netflix and what that means for the licence fee (Ofcom), and the sports rights the BBC holds and has lost, the listed events law and what sport costs. Each benefit has a fair criticism beside it. Content is plain HTML; `assets/audiences.js` sizes the bars and `assets/audiences.css` styles all three. Research notes: `docs/research/radio-sounds.md`, `iplayer-young.md`, `sport.md`.
 
 It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
@@ -37,7 +38,7 @@ Run `node --test` from the repo root. The tests use Node's built-in test runner 
 The menu has four items: **What we'd lose** (the landing page) and three groups that open a short list, each link with a one-line description:
 - **Money and power**: The money, Competition, Who wants what
 - **News**: Journalism, Local news
-- **TV, film and music**: TV top 10s, Studios, Locations, Music
+- **TV, film and music**: TV top 10s, Studios, Locations, Music, Radio, Young audiences, Sport
 
 The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page. The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
 
