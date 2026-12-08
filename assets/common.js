@@ -243,6 +243,29 @@
   });
   window.addEventListener("load", function () { setTimeout(Share.reveal, 60); });
 
+  /* ---------- Share the page's main point: a Share button under each page heading. Its image card
+     uses the heading and the line that matches the switch (or the intro). ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var h1 = document.querySelector("main h1");
+    var box = h1 && h1.closest(".hero, .page-head");
+    if (!box) return;
+    if (!box.id) box.id = "top";
+    var t = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+    var at = box.querySelector(".hero-row, .jump");
+    var row = document.createElement("div"); row.className = "page-share";
+    row.innerHTML = Share.button(box.id, t(h1));
+    if (at) at.parentNode.insertBefore(row, at); else box.querySelector(".wrap").appendChild(row);
+    window.CardSpecs = window.CardSpecs || {};
+    if (!window.CardSpecs[box.id]) window.CardSpecs[box.id] = function (on) {
+      var line = box.querySelector(on ? ".state-line .on-only" : ".state-line .off-only");
+      var lede = box.querySelector(".lede, .ph-sub");
+      var tag = document.querySelector(".brand .tag");
+      return { kicker: t(tag) || document.title, title: t(h1), figure: "",
+        body: (t(line) || t(lede)).replace(/BBC's own figure|Independent|Our judgement/g, "").trim(),
+        criticism: "", source: "" };
+    };
+  });
+
   /* ---------- Wayfinding: the "On this page" links stay in the header once the page's own list
      scrolls away, with the section you are reading marked; a back-to-top button; reading time ---------- */
   document.addEventListener("DOMContentLoaded", function () {

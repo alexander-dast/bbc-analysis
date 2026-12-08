@@ -52,6 +52,12 @@ Run `node --test` from the repo root. The tests use Node's built-in test runner 
 
 `data/glossary.js` holds about 20 terms (Charter, Ofcom, Terms of Trade, real terms and so on), each with the exact phrases to look for. After a page loads, `assets/common.js` gives the first use of each term on that page a dotted underline; tapping it shows the explanation with a link to the full list. Headings, links, buttons, source lines and figures are skipped.
 
+## Sharing a page's main point
+Every page heading has a Share button. Its image card uses the heading and the switch line for the current state (or the page intro), so people can share the page's main point in one tap (`assets/common.js`).
+
+## Keeping figures consistent
+`tests/figures.test.js` reads every page and checks that figures used in more than one place (local democracy reporters, 49p a day, the World Service budget and Foreign Office grant, the £180 fee) say the same thing everywhere. When a figure starts appearing on a second page, add a rule there.
+
 ## Menu
 The menu has five items: **What we'd lose** (the landing page) and four groups, ordered to put what people would miss first, each link with a one-line description:
 - **What you get**: TV top 10s, Children and learning, Emergencies and elections, Radio, Sport, Music, Nations and languages, Children in Need
