@@ -10,31 +10,31 @@
   var LINES = [
     { k: "tv", name: "TV and iPlayer programmes", m: 1829, g: "content",
       what: "Making and buying programmes for BBC One, Two, Three, Four, CBBC, CBeebies, the News Channel and iPlayer.",
-      off: "Programmes made for UK audiences stop being commissioned. Global streamers keep commissioning, but for global audiences." },
+      off: "The BBC stops commissioning programmes made for UK audiences. Netflix and the other streamers keep commissioning, but for the whole world." },
     { k: "radio", name: "Radio and BBC Sounds", m: 553, g: "content",
       what: "Network stations from Radio 1 to Radio 4 and 6 Music, plus local radio in England and stations in the nations.",
       off: "Commercial radio carries on. Ad-free speech, classical and specialist music stations have no obvious buyer." },
     { k: "online", name: "Online: News, Sport, Weather, Bitesize", m: 168, g: "content",
-      what: "The BBC website and apps. Spending rose 4% in the year.",
-      off: "No free, ad-free national news site or school revision service. Bitesize would need another funder." },
+      what: "The BBC website and apps, where spending rose 4% in the year.",
+      off: "The UK loses its free, ad-free national news site. Bitesize, which children use for revision, would need another funder." },
     { k: "ws", name: "World Service (licence fee share)", m: 178, g: "outside",
       what: "The licence fee's share of the World Service. The Foreign Office adds a further £137m grant.",
-      off: "Only the £137m Foreign Office grant remains, less than half of today's budget." },
+      off: "Only the £137m Foreign Office grant remains. That is less than half of today's budget." },
     { k: "other", name: "Other, including S4C", m: 125, g: "outside",
       what: "Mostly the Welsh-language channel S4C, which has had all its public funding from the licence fee since April 2022.",
-      off: "S4C has no other public funder. The government would have to pay for it directly." },
+      off: "S4C has no other public funder, so the government would have to pay for it directly." },
     { k: "delivery", name: "Getting it to you", m: 608, g: "delivery",
       what: "Content delivery: transmitters, satellite and the systems behind iPlayer and Sounds.",
       off: "Transmission and streaming contracts end with the services." },
     { k: "support", name: "Audience support", m: 257, g: "delivery",
-      what: "Costs the BBC reports as supporting audiences across its services.",
-      off: "Goes with the services." },
+      what: "The BBC's own category for costs that support audiences across its services. It doesn't break it down further.",
+      off: "Goes when the services go." },
     { k: "overheads", name: "Corporate overheads", m: 244, g: "running",
       what: "Running the organisation, such as finance, HR, legal and property.",
-      off: "Saved, though wind-down and pension costs would remain for years." },
+      off: "Saved, though winding down and pension costs would drag on for years." },
     { k: "collection", name: "Collecting the fee", m: 190, g: "running",
       what: "TV Licensing: payment handling and enforcement. Up from £165.6m the year before.",
-      off: "Saved in full. Any replacement such as a levy or tax has its own collection cost." }
+      off: "Saved in full. A levy or tax in its place would cost something to collect too." }
   ];
   var GENRES = [
     { name: "Drama and film", m: 448 },
@@ -184,7 +184,7 @@
     });
     return { kicker: "The money", title: on ? "Where your £180 goes" : "With funding off, none of this is raised",
       viz: { type: "stack", total: "One £180 licence, 2025/26", items: items },
-      body: on ? "Programmes and content take the biggest share. Delivery, overheads and collecting the fee take most of the rest."
+      body: on ? "Most of it goes on programmes. Getting them to you, running the place and collecting the fee take most of the rest."
                : "Some lines are savings. Others, such as S4C and the World Service, would need a new funder.",
       source: "BBC Annual Report 2025/26; NAO, DCMS and the BBC 2025-26 overview" };
   };

@@ -2,7 +2,7 @@
   var DATA = (window.STORIES || []).slice().sort(function (a, b) { return b.year - a.year; });
   var CAT = { investigation: "Investigation", world: "World Service & global", local: "Local news", verify: "Verification", service: "Public service", failure: "Failures" };
   var ROLE = {
-    led:     { label: "BBC-led", off: "Gone: no BBC to pay for it" },
+    led:     { label: "BBC-led", off: "Gone, with no BBC to pay for it" },
     shared:  { label: "Shared with others", off: "Others might still have run it" },
     failure: { label: "BBC failure", off: "Gone too, with its correction" }
   };

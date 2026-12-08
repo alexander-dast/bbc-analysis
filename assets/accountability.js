@@ -3,7 +3,7 @@
   function stateLine(on) {
     document.getElementById("state-line").innerHTML = on
       ? "<b>BBC funding is on.</b> The UK's biggest news source answers to Ofcom's impartiality rules, after its own complaints process."
-      : "<b>BBC funding is off.</b> Many of its viewers and readers would likely turn to newspapers and social media, which have no impartiality rule. ITV, Sky and GB News still do.";
+      : "<b>BBC funding is off.</b> Many of its viewers and readers would probably drift to newspapers and social media, which have no impartiality rule. ITV, Sky and GB News would still have one.";
   }
   function pick(f) {
     document.querySelectorAll("#study-filter button").forEach(function (b) {

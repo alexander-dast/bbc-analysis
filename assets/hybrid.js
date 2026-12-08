@@ -22,11 +22,11 @@
     var payers = HOMES * (1 - E / 100) * PAID;
     var fromLevy = payers * L, fromExtra = S * 1e6 * EXTRA, total = fromLevy + fromExtra, gap = total - TODAY;
     var verdict;
-    if (Math.abs(gap) < 25e6) verdict = "<b>About the same as today.</b> Nothing extra for an independent fund.";
+    if (Math.abs(gap) < 25e6) verdict = "<b>About the same as today.</b> Nothing left over for an independent fund.";
     else if (gap > 0) verdict = "<b>" + money(gap) + " more than today.</b> " + (gap >= FUND_B
       ? "Enough for a £390m independent fund for local journalism and creative media without cutting the core."
-      : "Part of the way to a £390m independent fund for local journalism and creative media.");
-    else verdict = "<b>" + money(gap) + " less than today.</b> The BBC would have to cut services to match.";
+      : "Not quite enough for a £390m independent fund for local journalism and creative media, but part of the way.");
+    else verdict = "<b>" + money(gap) + " less than today.</b> The BBC would have to cut services to live on it.";
     out.innerHTML =
       '<div class="hy-sum"><div><span>Levy</span><b>' + bn(fromLevy) + "</b></div>" +
       "<div><span>Monthly extra</span><b>" + m(fromExtra) + "</b></div>" +

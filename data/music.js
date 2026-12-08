@@ -33,50 +33,50 @@ window.ENSEMBLES = [
   {
     id: "bbcso", name: "BBC Symphony Orchestra", kind: "bbc", city: "London", nation: "England", since: 1930,
     size: "Full symphony orchestra", plus: "With the amateur BBC Symphony Chorus",
-    does: "The main orchestra of the Proms, with about a dozen concerts a season including the First and Last Nights. It plays a lot of new music. Moving from Maida Vale to new BBC studios at East Bank in Stratford.",
+    does: "The Proms' house orchestra: about a dozen concerts a season, First and Last Nights included, and a lot of new music. It is leaving Maida Vale for new BBC studios at East Bank in Stratford.",
     without: "London has four other big orchestras, so the city would still hear symphonies. What goes is the Proms' house band and the steady supply of premieres that nobody else pays to rehearse.",
     src: [["Wikipedia: BBC Symphony Orchestra", "https://en.wikipedia.org/wiki/BBC_Symphony_Orchestra"], "eastbank"]
   },
   {
     id: "singers", name: "BBC Singers", kind: "bbc", city: "London", nation: "England", since: 1924,
     size: "About 20 professional singers",
-    does: "Founded as the Wireless Chorus. The BBC announced its closure on 7 March 2023 and reversed it on 24 March after protests. Since February 2024 it has been kept going with help from the VOCES8 Foundation.",
-    without: "This one nearly happened. Full-time professional choirs are rare in the UK, and even now the Singers survive only with a partner sharing the load.",
+    does: "Started life as the Wireless Chorus. On 7 March 2023 the BBC said it would close the choir. After protests, it changed its mind on 24 March. Since February 2024 the VOCES8 Foundation has helped keep it going.",
+    without: "We nearly found out. Full-time professional choirs are rare in the UK, and the Singers now get by only because a partner shares the cost.",
     src: [["Wikipedia: BBC Singers", "https://en.wikipedia.org/wiki/BBC_Singers"], "voces8"]
   },
   {
     id: "bbcco", name: "BBC Concert Orchestra", kind: "bbc", city: "London", nation: "England", since: 1952,
     size: "Around 50 players",
     does: "The BBC's lighter-music orchestra, playing for Radio 2 as well as Radio 3. It ran a three-year residency in Great Yarmouth. A 2021 plan to move it out of London was dropped.",
-    without: "Film, musicals and pop-orchestral work would fall to freelance session players. Towns like Great Yarmouth would lose the residency model.",
+    without: "Film, musicals and pop-orchestral work would go to freelance session players. A town like Great Yarmouth would not get a resident orchestra for three years.",
     src: [["Wikipedia: BBC Concert Orchestra", "https://en.wikipedia.org/wiki/BBC_Concert_Orchestra"], "ukm", "co21"]
   },
   {
     id: "phil", name: "BBC Philharmonic", kind: "bbc", city: "Salford", nation: "England", since: 1922,
     size: "Full symphony orchestra",
-    does: "Started as Manchester's 2ZY radio orchestra in 1922. Based at MediaCityUK and plays most concerts at the Bridgewater Hall. Has made over 150 recordings.",
-    without: "The Hallé and the Royal Liverpool Philharmonic carry on, but the North West loses one of its three full-time symphony orchestras and the BBC's biggest music base outside London.",
+    does: "Began in 1922 as the orchestra of 2ZY, the Manchester radio station. Now based at MediaCityUK, it gives most of its concerts at the Bridgewater Hall and has made over 150 recordings.",
+    without: "The Hallé and the Royal Liverpool Philharmonic would carry on. But the North West would lose one of its three full-time symphony orchestras, and the BBC its biggest music base outside London.",
     src: [["Wikipedia: BBC Philharmonic", "https://en.wikipedia.org/wiki/BBC_Philharmonic"]]
   },
   {
     id: "bbcsso", name: "BBC Scottish Symphony Orchestra", kind: "bbc", city: "Glasgow", nation: "Scotland", since: 1935,
     size: "Full symphony orchestra",
-    does: "Scotland's first full-time orchestra. Based at Glasgow's City Halls and plays the Edinburgh International Festival and Orkney's St Magnus Festival. It was on the BBC's 1980 closure list (69 jobs) and survived.",
+    does: "Scotland's first full-time orchestra, based at Glasgow's City Halls. It plays the Edinburgh International Festival and the St Magnus Festival in Orkney. In 1980 the BBC put it on the closure list, with 69 jobs, and it survived.",
     without: "Scotland would be left with one full-time national symphony orchestra, paid for by the Scottish Government, and far less broadcast classical music made in Scotland.",
     src: [["Wikipedia: BBC SSO", "https://en.wikipedia.org/wiki/BBC_Scottish_Symphony_Orchestra"], "hansard80"]
   },
   {
     id: "bbcnow", name: "BBC National Orchestra of Wales", kind: "bbc", city: "Cardiff", nation: "Wales", since: 1928,
     size: "78 players (88 before 2014)", plus: "With the BBC National Chorus of Wales",
-    does: "Grew out of the 1924 Cardiff Station Orchestra. Based at Hoddinott Hall. It lost 10 posts in 2014 as part of BBC savings.",
+    does: "Grew out of the Cardiff Station Orchestra of 1924, and plays from Hoddinott Hall. BBC savings took 10 posts in 2014.",
     without: "Wales would lose its only full-time symphony orchestra that is not tied to an opera house.",
     src: [["Wikipedia: BBC NOW", "https://en.wikipedia.org/wiki/BBC_National_Orchestra_of_Wales"]]
   },
   {
     id: "ulster", name: "Ulster Orchestra", kind: "partner", city: "Belfast", nation: "Northern Ireland", since: 1966,
     size: "63 full-time musicians",
-    does: "An independent charity, not a BBC orchestra. It absorbed players from the BBC Northern Ireland Orchestra when the BBC closed it in 1981. The BBC pays for a set number of broadcast recordings, which the orchestra calls a vital part of its funding. It nearly closed in 2014 after losing 28% of its public funding.",
-    without: "It would lose its broadcast fees and its national airtime on Radio 3. 2014 showed how thin its margin already is.",
+    does: "A charity, independent of the BBC. It took in players from the BBC Northern Ireland Orchestra when the BBC closed that in 1981. The BBC pays it for a set number of broadcast recordings, which the orchestra describes as essential to its funding. In 2014 it lost 28% of its public funding and nearly closed.",
+    without: "It would lose its broadcast fees and its national airtime on Radio 3. The near-collapse in 2014 showed how little room it has.",
     src: [["Wikipedia: Ulster Orchestra", "https://en.wikipedia.org/wiki/Ulster_Orchestra"]]
   }
 ];
@@ -114,9 +114,9 @@ window.BREADTH = [
 
 window.TIMELINE = [
   { d: "1927", t: "The BBC takes on the Proms", p: "The concerts had run since 1895. The BBC stepped in after their founder died. It stepped back at the start of the war, and private backers kept them going.", src: ["promsWiki"] },
-  { d: "1980", t: "Five orchestras cut, 20 Proms lost", p: "Facing a £130m savings target, the BBC planned to close five of its orchestras, 172 jobs. Musicians struck and the Proms opened three weeks late. Three of the five were saved.", src: ["hansard80", "strike80"] },
-  { d: "2010", t: "6 Music saved", p: "The BBC proposed closing 6 Music, which cost about £9m a year. After nearly 48,000 online responses, the BBC Trust said the case for closure had not been made.", src: ["sixmusic"] },
+  { d: "1980", t: "Five orchestras cut, 20 Proms lost", p: "With £130m to save, the BBC planned to close five of its orchestras and cut 172 jobs. Musicians went on strike and the Proms opened three weeks late. Three of the five orchestras survived.", src: ["hansard80", "strike80"] },
+  { d: "2010", t: "6 Music saved", p: "The BBC proposed closing 6 Music, which cost about £9m a year. It drew nearly 48,000 online responses, and the BBC Trust said the case for closing it had not been made.", src: ["sixmusic"] },
   { d: "2014", t: "Wales loses 10 players", p: "The BBC National Orchestra of Wales was cut from 88 to 78 players as part of BBC savings.", src: [["Wikipedia: BBC NOW", "https://en.wikipedia.org/wiki/BBC_National_Orchestra_of_Wales"]] },
   { d: "2023", t: "Singers axed, then saved", p: "The BBC announced the closure of the BBC Singers and a 20% cut to salaried posts in its three English orchestras. It also cut local Introducing shows from 32 to 20. After protests it kept the Singers and looked for other savings.", src: ["review23", "introCut32"] },
-  { d: "2026", t: "£500m more savings", p: "The BBC must find £500m of savings by March 2029. Commentators expect music to be looked at after the 2027 Proms, which mark 100 years of BBC Proms.", src: ["tg26"] }
+  { d: "2026", t: "£500m more savings", p: "The BBC has to save £500m by March 2029. Commentators expect music to come under review once the 2027 Proms, which mark 100 years of BBC Proms, are over.", src: ["tg26"] }
 ];

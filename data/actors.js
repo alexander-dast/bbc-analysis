@@ -5,11 +5,11 @@
   function s(label, url) { return { label: label, url: url }; }
   window.DEMANDS = [
     { id: "close", title: "Close or privatise the BBC", who: "The IEA, Defund the BBC, some GB News columnists, petitions and US conservative commentators",
-      summary: "No major UK party leader proposed this in 2024 to 2026. It lives mostly on the fringes." },
+      summary: "No leader of a major UK party proposed this between 2024 and 2026. It lives on the fringes, loudly." },
     { id: "fee", title: "Scrap the compulsory licence fee", who: "Reform UK, the IEA and Defund the BBC",
-      summary: "Replace it with subscription, voluntary membership or advertising. That would leave a smaller BBC paid for by those who choose to: a funding change, not a closure." },
+      summary: "Replace it with subscription, voluntary membership or advertising. The BBC would survive, smaller, paid for only by people who choose to. That changes the funding; it doesn't close anything." },
     { id: "fence", title: "Keep public funding, but fence the BBC in", who: "Commercial radio, ITV, newspaper publishers and the Conservatives' current line",
-      summary: "No advertising on BBC audio, limits on BBC online and local news, tougher rules for its music radio, and no fee on streaming households." }
+      summary: "Keep the money coming, but stop the BBC competing so hard. That means no adverts on BBC audio, limits on BBC online and local news, tougher rules for its music radio, and no fee on streaming households." }
   ];
   window.ACTORS = [
     { actor: "Reform UK", wants: "Abolish the licence fee. Hinted at a \"subscription type model\" in 2024, but has published no replacement.", abolish: "No pledge found to close the BBC",

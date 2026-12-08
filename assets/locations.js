@@ -135,7 +135,7 @@
   }
 
   function offLine(d) {
-    if (d.status === "closed") return "Already gone: the BBC ended this production in 2026.";
+    if (d.status === "closed") return "Already gone. The BBC ended this production in 2026.";
     if (d.kind === "bbc") return "This work is paid for by BBC commissions. Some shows might move to other broadcasters or streamers, but nobody else is obliged to make programmes here.";
     return "Not directly affected. These studios run on US film and streaming budgets, UK tax reliefs and UK crews.";
   }

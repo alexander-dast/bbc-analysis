@@ -202,14 +202,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var h = +r.value;
     v.textContent = h + (h === 1 ? " hour" : " hours");
     if (h === 0) {
-      out.innerHTML = "<b>£180 a year for nothing you use.</b> If you watch live TV on other channels you still need a licence. This is one of the main arguments for changing how the BBC is funded.";
+      out.innerHTML = "<b>£180 a year for nothing you use.</b> You still need a licence to watch live TV on any other channel. To us, that is one of the strongest arguments for changing how the BBC is paid for.";
       return;
     }
     var p = FEE / 52 / h * 100;
     var txt = p >= 100 ? "£" + (p / 100).toFixed(2) : Math.round(p) + "p";
     var cmp = p < 8 ? "less than the average adult's 10p" : p <= 12 ? "about the same as the average adult's 10p" : "more than the average adult's 10p";
     out.innerHTML = "<b>About " + txt + " an hour</b>, " + cmp + ". " +
-      (BBC.isOn() ? "" : "<span>With BBC funding off you'd keep the £180, and lose those " + h + " hours of programmes, radio and news.</span>");
+      (BBC.isOn() ? "" : "<span>Switch the funding off and you keep the £180. You also lose those " + h + " hours of programmes, radio and news.</span>");
   }
   r.addEventListener("input", show);
   r.addEventListener("change", function () { BBC.setParam("hours", r.value, "30"); });

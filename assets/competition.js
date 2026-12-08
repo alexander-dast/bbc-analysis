@@ -111,8 +111,8 @@
 
   function stateLine(on) {
     $("state-line").innerHTML = on
-      ? "<b>BBC funding is on.</b> It keeps 36% of its TV hours for independent producers, carries no adverts, and is told by Ofcom when a new service would hurt rivals too much."
-      : "<b>BBC funding is off.</b> Rivals win some audience and ad money, most in radio. But the research says far less would be spent on new UK programmes, and the shared local reporters go.";
+      ? "<b>BBC funding is on.</b> It buys 36% of its TV hours from independent producers and sells no adverts. Ofcom can stop any new service that would hurt rivals too much."
+      : "<b>BBC funding is off.</b> Commercial radio gains most, and rivals pick up some viewers and ad money. But the research says far less would be spent on new UK programmes, and the shared local reporters would go.";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
