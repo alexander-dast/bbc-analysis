@@ -59,7 +59,7 @@
     { id: "archive", title: "The national archive", figure_on: "1923", label_on: "is when the BBC's programme listings begin. Its film, tape and sound archive is a record of a century of national life.", confidence: "judgement",
       off_line: "No obvious owner for a century of national memory.", who_loses_first: "Researchers, schools and future viewers",
       replacement: "none", criticism: "Much of the archive is not publicly viewable, and the BBC doesn't publish a checked count of what it holds.", sources: [S.genome], page: "tv.html" },
-    { id: "world", title: "Britain abroad", figure_on: "313m", label_on: "people a week use the World Service, in 43 languages, on a budget of £358m.", confidence: "counted",
+    { id: "world", title: "Britain abroad", figure_on: "313m", label_on: "people a week used the World Service in 2024/25, the latest independently checked year, in more than 40 languages on a budget of £358m.", confidence: "counted",
       off_line: "Rival state media take the airwaves, as a Russian-backed broadcaster did with BBC Arabic's old frequency in Lebanon.", who_loses_first: "Listeners in countries with censored media",
       replacement: "none", criticism: "The budget fell 21% in real terms, and savings came mostly from closing services such as 85 years of Arabic radio.", sources: [S.nao, S.national], page: "world.html" },
     { id: "economy", title: "Jobs and production", figure_on: "£6.7bn", label_on: "added to the economy, with about 79,000 jobs and £3bn outside London.", confidence: "bbc",

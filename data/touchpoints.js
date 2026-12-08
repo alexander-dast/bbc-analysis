@@ -39,8 +39,8 @@
       figure: "61,500 people lost power in the 2015 Lancaster floods; landlines and FM radio kept working. The BBC reportedly has a \"Black Sky\" plan to keep FM on air.", confidence: "judgement", replacement: "none",
       off_text: "No equivalent service found. No other broadcaster is obliged to stay on air.", sources: [
         { label: "Security Affairs (reported)", url: "https://securityaffairs.com/202667/cyber-warfare-2/the-bbc-has-a-plan-for-a-black-sky-event-and-it-runs-on-fm-radio.html" }] },
-    { id: "world", criticism: "The World Service budget fell 21% in real terms, and savings came mostly from closing language services.", time: "Abroad", service: "World Service", on_text: "Trusted news in 43 languages, including where news is censored.",
-      figure: "313m people use the World Service each week.", confidence: "counted", replacement: "none",
+    { id: "world", criticism: "The World Service budget fell 21% in real terms, and savings came mostly from closing language services.", time: "Abroad", service: "World Service", on_text: "Trusted news in more than 40 languages, including where news is censored.",
+      figure: "313m people used the World Service each week in 2024/25.", confidence: "counted", replacement: "none",
       off_text: "No equivalent service found. State broadcasters from Russia and China fill the gap.", sources: [
         { label: "NAO, World Service savings (Nov 2025)", url: "https://www.nao.org.uk/wp-content/uploads/2025/11/bbc-world-service-saving-programmes-summary.pdf" }] }
   ];

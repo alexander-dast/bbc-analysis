@@ -50,7 +50,7 @@ window.STORIES = [
   src: [["Mediazona, Nov 2026", "https://en.zona.media/article/2026/11/23/casualties_eng-trl"]] },
 { year: 2022, title: "Shortwave back on for Ukraine", prog: "BBC World Service", cat: "world", role: "led",
   what: "Days after Russia's invasion, the World Service restarted shortwave radio news in English for Ukraine and parts of Russia, which can't be blocked online.",
-  impact: "One way news still reaches people under censorship. The World Service reaches about 313m people a week.",
+  impact: "One way news still reaches people under censorship. The World Service reached about 313m people a week in 2024/25.",
   without: "The World Service is mostly licence-fee funded. Other international broadcasters are state-run, or have closed language services.",
   src: [["BBC World Service (Wikipedia)", "https://en.wikipedia.org/wiki/BBC_World_Service"]] },
 { year: 2021, title: "Uyghur camps in Xinjiang", prog: "BBC News", cat: "world", role: "shared",
