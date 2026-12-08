@@ -85,11 +85,11 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 .prec .uk-eq .lbl{color:#bbb}
 .bbc-off .prec .uk-eq{display:block}
 @media (max-width:600px){
-  #precedents table.t,#precedents table.t tbody,#precedents table.t tr,#precedents table.t td{display:block;overflow:visible}
-  #precedents table.t thead{display:none}
-  #precedents table.t tr{border-bottom:2px solid #000;padding:8px 0}
-  #precedents table.t td{border:0;padding:4px 0}
-  #precedents table.t td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  #paying table.t,#paying table.t tbody,#paying table.t tr,#paying table.t td{display:block;overflow:visible}
+  #paying table.t thead{display:none}
+  #paying table.t tr{border-bottom:2px solid #000;padding:8px 0}
+  #paying table.t td{border:0;padding:4px 0}
+  #paying table.t td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 }
 /* Funding futures */
 #future .o .takes{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
@@ -138,3 +138,49 @@ ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2
 .dark-filter button[aria-pressed=true],.bbc-off .dark-filter button[aria-pressed=true]{background:#000;color:#fff}
 .dark-filter button[aria-pressed=true] b{background:var(--red-hot)}
 .dtile[hidden]{display:none}
+
+/* ---------- Shorter landing page (Dec 2026) ---------- */
+.in-short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:28px}
+.in-short a{display:block;padding:14px 16px;background:rgba(0,0,0,.25);color:#fff;text-decoration:none;border-top:3px solid #fff}
+.in-short a:hover{background:rgba(0,0,0,.45)}
+.in-short a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.in-short b{display:block;font-size:17px;margin-bottom:4px}
+.in-short b::after{content:" \2193";opacity:.8}
+.in-short span{display:block;font-size:15px;line-height:1.45}
+.bbc-off .in-short a{background:rgba(255,255,255,.08)}
+
+.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.topics .tp-h{font-size:15px;margin-right:4px}
+.topics a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:14.5px;font-weight:700;color:#fff;background:#141414;text-decoration:none}
+.topics a:hover{background:var(--red)}
+.topics a:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
+
+.dtile .tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:14px}
+.dtile .tile-foot > a{font-weight:700}
+.dtile details.src-more{order:3;flex:1 1 100%;font-size:12.5px;color:var(--ink-3)}
+.dtile details.src-more:not([open]){flex:0 0 auto;order:0}
+.dtile details.src-more summary{cursor:pointer;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.dtile details.src-more .src{margin:2px 0 6px}
+.dtile.dark.repl-none details.src-more{color:#ccc}
+.btn-more{margin-top:14px;font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:0 18px;background:#fff;color:#000;border:0;cursor:pointer}
+.btn-more:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
+
+ol.demands.mini{margin:16px 0 18px;padding-left:22px;font-size:16px}
+ol.demands.mini li{margin:6px 0;padding-left:4px}
+ol.demands.mini .who{color:var(--ink-3);font-size:15px}
+
+#next .tabs{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 4px;border-bottom:2px solid #000}
+#next .tabs[hidden]{display:none}
+#next [role="tab"]{font:inherit;font-size:16px;font-weight:800;padding:0 18px;min-height:48px;background:#f1f1f1;color:#141414;border:0;border-right:1px solid #d6d6d6;cursor:pointer}
+#next [role="tab"][aria-selected="true"]{background:#000;color:#fff}
+#next [role="tab"]:focus-visible,#next .tab-panel:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
+.bbc-off #next [role="tab"][aria-selected="true"]{background:#333}
+#next.tabs-on .tab-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#next .tab-panel{padding-top:8px}
+@media (max-width:600px){#next [role="tab"]{flex:1 1 auto;padding:0 10px;font-size:14.5px}}
+
+@media (min-width:1000px){
+  ol.day{columns:2;column-gap:36px;border-left:0}
+  ol.day .moment{break-inside:avoid;border-left:3px solid var(--red)}
+  .bbc-off ol.day .moment{border-left-color:#888}
+}

@@ -64,6 +64,18 @@ def next_html(page):
     return "\n".join(out)
 
 
+def topics_html():
+    """A compact row of every topic page, part way down the landing page."""
+    e = lambda s: html.escape(s, quote=False)
+    out = ["<!-- topics -->", '<nav class="topics" aria-label="Topic pages">', '  <b class="tp-h">Go deeper:</b>']
+    for _, _, _, links in GROUPS:
+        for f, text, desc in links:
+            out.append(f'  <a href="{f}" data-keep-state title="{html.escape(desc)}">{e(text)}</a>')
+    out.append("</nav>")
+    out.append("<!-- /topics -->")
+    return "\n".join(out)
+
+
 def nav_html(page):
     e = lambda s: html.escape(s, quote=False)
     out = ['<nav class="nav" aria-label="Pages">']
@@ -107,7 +119,8 @@ def main():
         new = re.sub(r'<nav class="nav" aria-label="Pages">.*?</nav>', lambda m: nav_html(p.name), text, count=1, flags=re.S)
         new = re.sub(r"<!-- share-meta -->.*?<!-- /share-meta -->\n", "", new, flags=re.S)
         new = re.sub(r'(<meta name="description" content=".*?">\n)', lambda m: m.group(1) + meta_html(new) + "\n", new, count=1, flags=re.S)
-        new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n", "", new, flags=re.S)
+        new = re.sub(r"<!-- where-next -->.*?<!-- /where-next -->\n\n", "", new, flags=re.S)
+        new = re.sub(r"<!-- topics -->.*?<!-- /topics -->", lambda m: topics_html(), new, flags=re.S)
         if p.name in NEXT:
             new = new.replace("<footer>", next_html(p.name) + "\n\n<footer>", 1)
         if new != text:

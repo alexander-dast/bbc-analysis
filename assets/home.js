@@ -36,8 +36,9 @@
           '<p class="off-line"><b>Without it:</b> ' + Home.esc(d.off_line) + ' <span class="who">Who loses first: ' + Home.esc(d.who_loses_first) + "</span></p>" +
           '<p class="repl">' + REPL[d.replacement] + " " + Badge.html("judgement") + "</p>" +
           '<p class="criticism"><b>Fair criticism:</b> ' + Home.esc(d.criticism) + "</p>" +
-          '<p class="src">Sources: ' + Home.srcLinks(d.sources) + ' · <a href="' + d.page + '" data-keep-state>Read more</a></p>' +
+          '<div class="tile-foot"><a href="' + d.page + '" data-keep-state>Read more</a>' +
           Share.button("dark-" + d.id, d.title, "mini") +
+          '<details class="src-more"><summary>Sources</summary><p class="src">' + Home.srcLinks(d.sources) + "</p></details></div>" +
         "</div></details>";
     }).join("");
     setOpen();
@@ -140,6 +141,22 @@
           '<span class="by">Proposed by: ' + Home.esc(r.proposed_by) + ' <span class="badge conf conf-' + KIND[r.proposer_kind][0] + '">' + KIND[r.proposer_kind][1] + "</span></span>" +
           '<span class="src">Source: ' + Home.srcLinks(r.sources) + "</span></div></div>";
     }).join("");
+    /* Show the first three; the rest are one tap away */
+    var rows = box.querySelectorAll(".reform"), SHOW = 3;
+    if (rows.length > SHOW) {
+      rows.forEach(function (r, i) { if (i >= SHOW) r.hidden = true; });
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn-more"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "reforms");
+      b.textContent = "Show all " + rows.length + " problems and fixes";
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") !== "true";
+        rows.forEach(function (r, i) { if (i >= SHOW) r.hidden = !open; });
+        b.setAttribute("aria-expanded", String(open));
+        b.textContent = open ? "Show fewer" : "Show all " + rows.length + " problems and fixes";
+        if (open) rows[SHOW].querySelector("b").setAttribute("tabindex", "-1"), rows[SHOW].querySelector("b").focus({ preventScroll: true });
+      });
+      box.insertAdjacentElement("afterend", b);
+    }
     done = true;
   };
 })();
@@ -148,8 +165,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   var box = document.getElementById("debate-demands");
   if (!box || !window.DEMANDS) return;
-  box.innerHTML = DEMANDS.map(function (d, i) {
-    return '<div class="demand"><span class="n">' + (i + 1) + "</span><h3>" + Home.esc(d.title) + "</h3><p>" + Home.esc(d.summary) + '</p><p class="who"><b>Who asks:</b> ' + Home.esc(d.who) + "</p></div>";
+  box.innerHTML = DEMANDS.map(function (d) {
+    return '<li class="demand"><b>' + Home.esc(d.title) + '.</b> <span class="who">Who asks: ' + Home.esc(d.who) + ".</span></li>";
   }).join("");
 });
 
@@ -199,3 +216,46 @@ document.addEventListener("DOMContentLoaded", function () {
   BBC.onChange(show);
   show();
 });
+
+/* ---------- What happens next: three tabs (other countries, how they pay, options for the UK).
+   Without script all three panels show in turn. A link to #precedents, #paying, #future or anything
+   inside a panel opens that tab. ---------- */
+(function () {
+  var list, tabs, panels;
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    panels.forEach(function (p, i) { if (p === el || p.contains(el)) select(i); });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    list = document.querySelector("#next .tabs");
+    if (!list) return;
+    tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    list.hidden = false;
+    document.getElementById("next").classList.add("tabs-on");
+    panels.forEach(function (p) { p.tabIndex = 0; });
+    select(0);
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); BBC.setParam("tab", i ? t.getAttribute("aria-controls") : null); });
+      t.addEventListener("keydown", function (e) {
+        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); var n = (i + k + tabs.length) % tabs.length; select(n, true); BBC.setParam("tab", n ? tabs[n].getAttribute("aria-controls") : null); }
+        if (e.key === "Home") { e.preventDefault(); select(0, true); }
+        if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+    var q = BBC.param("tab");
+    tabs.forEach(function (t, i) { if (t.getAttribute("aria-controls") === q) select(i); });
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  });
+})();
