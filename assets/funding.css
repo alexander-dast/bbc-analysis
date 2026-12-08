@@ -1,0 +1,75 @@
+/* Fair Share (funding.html). Builds on style.css and accountability.css (badges, facts, verdict box, tables). */
+
+.funding .facts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fs-ideas{margin-top:24px}
+.fs-ideas .fs-take{margin-top:10px;color:#fff;font-weight:700}
+.fs-ideas .fs-take a{color:#fff}
+.fs-ideas .badge.est{margin-left:6px}
+.bbc-off .ctx .c .d{background:#555}
+
+.tr-plain{max-width:80ch;font-size:16px;margin:22px 0 0}
+.band-black .tr-plain{color:#ddd}
+
+/* Streamer table */
+table.fs-t td:first-child{font-weight:800;white-space:nowrap}
+table.fs-t td:nth-child(3){font-size:14px;color:var(--ink-2)}
+table.fs-t tr.uk td:nth-child(3){color:#fff}
+.bbc-off table.fs-t tr.uk td{background:#444;border-color:#444}
+
+.fs-two{margin-top:24px}
+.box{background:var(--grey);padding:20px;border-top:6px solid #000}
+.band-grey .box{background:#fff}
+.box h3{margin:0 0 2px;font-size:18px}
+.box .cap{font-size:13px;color:var(--ink-3);margin:0 0 14px}
+.fs-list{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.fs-list li{margin-bottom:8px}
+
+/* Big tech cards */
+.fs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.fs-card{background:#fff;border-top:6px solid var(--red);padding:18px 20px}
+.bbc-off .fs-card{border-top-color:#555}
+.fs-card h3{font-size:18px;margin:10px 0 6px;line-height:1.25}
+.fs-card p{margin:0 0 8px;font-size:14.5px;color:var(--ink-2)}
+.fs-card .fs-catch{margin:0;color:var(--ink)}
+.fs-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:#000;color:#fff}
+
+/* Calculator (same look as money.html) */
+.calc{background:#fff;border:2px solid #000;padding:16px 18px;margin-top:8px}
+.calc h3{margin:0 0 6px;font-size:20px}
+.calc .cap{font-size:13px;color:var(--ink-3);margin:0 0 10px}
+.calc label{display:block;font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.calc-row{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.calc-row input{flex:1;min-width:0;accent-color:var(--red);height:32px}
+.bbc-off .calc-row input{accent-color:#555}
+.calc-row output{min-width:4.5em;font-weight:800;font-size:18px;text-align:right}
+.fs-offnote{font-weight:800;border-left:4px solid #000;padding-left:10px}
+.fs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#000;border:2px solid #000;margin:12px 0 8px}
+.fs-sum div{background:#fff;padding:10px 12px}
+.fs-sum .t{background:#000;color:#fff}
+.fs-sum span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.fs-sum .t span{color:#bdbdbd}
+.fs-sum b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fs-what{margin:4px 0 8px;padding-left:18px;font-size:16px}
+.fs-what li{margin-bottom:6px}
+.fs-local-off{opacity:.5}
+#fs-calc input:disabled{opacity:.4}
+
+/* The layered mix */
+.fs-stack{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.fs-stack li{background:#0d0d0d;padding:16px 20px;display:grid;grid-template-columns:170px 1fr;gap:2px 18px}
+.fs-who{grid-row:span 2;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff9494;padding-top:4px}
+.bbc-off .fs-who{color:#bbb}
+.fs-stack b{font-size:18px;color:#fff}
+.fs-stack p{margin:0;font-size:14.5px;color:#bdbdbd}
+.band-black .sub a{color:#fff}
+.fs-cta{display:inline-block;margin-top:18px;background:var(--red);color:#fff;font-weight:800;padding:10px 16px;text-decoration:none}
+.bbc-off .fs-cta{background:#fff;color:#000}
+.fs-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+@media (max-width:900px){.funding .facts.four{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .fs-stack li{grid-template-columns:1fr}
+  .fs-who{grid-row:auto}
+  table.fs-t{font-size:14px}
+}
+@media (max-width:420px){.fs-sum b{font-size:17px}.fs-sum div{padding:8px}.funding .facts.four{grid-template-columns:1fr}}

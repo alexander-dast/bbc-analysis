@@ -107,6 +107,7 @@
 .hy-list{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
 .hy-list li{margin-bottom:8px}
 .hy-off{font-weight:800;border-left:4px solid #000;padding-left:10px}
+.hy-more{margin:16px 0 0;font-size:16px;font-weight:700}
 .calc{background:#fff;border:2px solid #000;padding:16px 18px;margin-top:22px}
 .calc h3{margin:0 0 6px;font-size:20px}
 .calc label{display:block;font-size:14.5px;color:var(--ink-2)}
