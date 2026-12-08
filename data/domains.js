@@ -40,7 +40,7 @@
       replacement: "partial", criticism: "ITV carries many of the same events, so the BBC isn't the only free option.", sources: [S.funeral], page: "tv.html" },
     { id: "sport", title: "Free sport", figure_on: "7.4m", label_on: "watched the free 2005 Ashes at its peak. Once Test cricket went to Sky, a 2009 Test drew 1.9m.", confidence: "counted",
       off_line: "Listed events lose their usual bidder, and more sport drifts behind paywalls.", who_loses_first: "Fans who can't pay for subscriptions",
-      replacement: "partial", criticism: "The BBC has lost many sports rights itself, and the cricket figures come from a secondary source.", sources: [S.cricket], page: "competition.html" },
+      replacement: "partial", criticism: "The BBC has lost many sports rights itself, and the cricket figures come from a secondary source.", sources: [S.cricket], page: "sport.html" },
     { id: "older", title: "Older and offline listeners", figure_on: "4.7m", label_on: "people listen to BBC local radio each week.", confidence: "counted",
       off_line: "The local voice for people who aren't online goes silent.", who_loses_first: "Older people living alone",
       replacement: "none", criticism: "The BBC's own 2023 cuts took weekly reach down from 5.3m, and MPs said older and offline listeners were hit hardest.", sources: [S.lr, S.pac], page: "local.html" },
