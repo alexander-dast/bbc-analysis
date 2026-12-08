@@ -447,3 +447,6 @@ section,[id]{scroll-margin-top:120px}
 dialog .d-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
 dialog .d-share .share-btn{color:#fff}
 dialog .d-share-msg{font-size:13px;font-weight:700;color:#fca5a5}
+/* five menu items on the narrowest phones */
+@media (max-width:400px){.nav-top,.nav-btn{padding:0 3px;gap:4px;font-size:13.5px}.nav-btn::after{border-left-width:4px;border-right-width:4px;border-top-width:5px}}
+@media (max-width:360px){.nav-btn::after{display:none}}

@@ -10,9 +10,9 @@ before(async () => { srv = await startServer(); browser = await chromium.launch(
 after(async () => { await browser.close(); await srv.close(); });
 
 const MENU = ["index.html", "money.html", "competition.html", "debate.html", "news.html", "local.html",
-  "tv.html", "studios.html", "locations.html", "music.html"];
+  "safety.html", "world.html", "tv.html", "studios.html", "locations.html", "music.html", "learning.html"];
 
-test("every page has the same grouped menu (home + 3 groups) with one aria-current", async () => {
+test("every page has the same grouped menu (home + 4 groups) with one aria-current", async () => {
   assert.ok(PAGES.includes("debate.html") || fs.existsSync(path.join(ROOT, "debate.html")), "debate.html missing");
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
   for (const p of pages) {
@@ -22,7 +22,7 @@ test("every page has the same grouped menu (home + 3 groups) with one aria-curre
     assert.deepEqual(r.hrefs, MENU, p);
     assert.equal(r.first, "What we'd lose", p);
     assert.deepEqual(r.cur, [p], p);
-    assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), 4, p);
+    assert.equal(await page.$$eval(".topbar .nav > a, .topbar .nav > .nav-group", (x) => x.length), 5, p);
     await page.close();
   }
 });
