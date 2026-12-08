@@ -19,7 +19,7 @@
     document.querySelectorAll("a[data-keep-state]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), location.href);
       u.searchParams.set("bbc", state ? "on" : "off");
-      a.href = u.pathname.split("/").pop() + u.search;
+      a.href = u.pathname.split("/").pop() + u.search + u.hash;
     });
   }
   window.BBC = {

@@ -213,7 +213,7 @@ test("scenario D is visible only when OFF", async () => {
   assert.equal(await vis(), false);
   await page.click(".hero [data-bbc-switch]");
   assert.equal(await vis(), true);
-  assert.equal(await page.$$eval("#future .opts .o .takes", (t) => t.length), 4);
+  assert.equal(await page.$$eval("#future .opts .o .takes", (t) => t.length), 5);
   await page.close();
 });
 
