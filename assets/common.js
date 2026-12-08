@@ -422,6 +422,19 @@
   window.addEventListener("resize", function () { Gloss.hide(false); });
   window.addEventListener("load", function () { setTimeout(Gloss.load, 400); });
 
+  /* Tables that scroll sideways on phones need to be reachable by keyboard */
+  function scrollables() {
+    document.querySelectorAll("main table.t").forEach(function (t) {
+      var over = t.scrollWidth > t.clientWidth + 1;
+      if (over && !t.hasAttribute("tabindex")) {
+        t.tabIndex = 0; t.setAttribute("data-scroll-focus", "");
+        if (!t.getAttribute("aria-label") && !t.querySelector("caption")) t.setAttribute("aria-label", "Table, scrolls sideways");
+      } else if (!over && t.hasAttribute("data-scroll-focus")) { t.removeAttribute("tabindex"); t.removeAttribute("data-scroll-focus"); }
+    });
+  }
+  window.addEventListener("load", scrollables);
+  window.addEventListener("resize", scrollables);
+
   /* ---------- Reading progress, and big numbers that count up when they come into view ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var bar = document.createElement("div"); bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true");

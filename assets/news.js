@@ -93,7 +93,7 @@
         var t = document.createElement("div");
         t.className = "tile inv " + r.role;
         t.innerHTML =
-          '<button class="poster" type="button" aria-label="' + esc(r.year + ", " + r.title + ", " + r.prog + ", " + ROLE[r.role].label) + '">' +
+          '<button class="poster" type="button"><span class="sr">' + esc(r.year + ", " + r.title + ", " + r.prog + ", " + ROLE[r.role].label) + '</span><span class="pv" aria-hidden="true">' +
           '<span class="art" style="background:' + art(r) + '"></span><span class="shade"></span>' +
           '<span class="yr">' + r.year + "</span>" +
           '<span class="ch">' + esc(r.prog.toUpperCase()) + "</span>" +
@@ -101,7 +101,7 @@
           '<span class="t">' + esc(r.title) + "</span>" +
           '<span class="m"><span>' + esc(CAT[r.cat]) + "</span></span>" +
           '<span class="gone"><b>' + (r.role === "shared" ? "Shared" : r.role === "failure" ? "Failure" : "BBC") + "</b>" + esc(ROLE[r.role].off) + "</span>" +
-          "</button>";
+          "</span></button>";
         t.querySelector(".poster").addEventListener("click", function () { open(r); });
         sc.appendChild(t);
       });

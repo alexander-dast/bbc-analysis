@@ -81,7 +81,7 @@ table.studies td:nth-child(2) a{font-weight:700}
 .lean-in{background:#000;color:#fff}
 .lean-mixed{background:#fff;color:#000}
 .lean-out{background:var(--red-hot);border-color:var(--red-hot);color:#fff}
-.bbc-off .lean-out{background:#777;border-color:#777}
+.bbc-off .lean-out{background:#6b6b6b;border-color:#6b6b6b}
 
 /* Honest section on black */
 .honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}

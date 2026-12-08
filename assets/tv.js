@@ -122,8 +122,9 @@
       col.addEventListener("mousemove", function (e) { Tip.show(tip, e.clientX, e.clientY); });
       col.addEventListener("mouseleave", function () { Tip.hide(); });
       col.addEventListener("click", function () { jump(y); });
-      col.addEventListener("keydown", function (e) { if (e.key === "Enter") jump(y); });
-      col.setAttribute("aria-label", y + ": " + cnt.b + " BBC, " + cnt.s + " shared");
+      col.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(y); } });
+      col.setAttribute("role", "button"); col.tabIndex = 0;
+      col.setAttribute("aria-label", y + ": " + cnt.b + " BBC, " + cnt.s + " shared. Go to " + y);
       strip.appendChild(col);
     });
   }
@@ -177,13 +178,13 @@
         t.className = "tile" + (involved(r) ? " inv " + r.involvement : "");
         t.innerHTML =
           '<span class="rank" aria-hidden="true">' + rankLabel(r, list).replace("=", "") + "</span>" +
-          '<button class="poster" type="button" aria-label="' + esc("No. " + rankLabel(r, list) + ", " + r.title + ", " + (CH[r.channel] || r.channel) + (involved(r) ? ", " + INV[r.involvement].label : "")) + '">' +
+          '<button class="poster" type="button"><span class="sr">' + esc("No. " + rankLabel(r, list) + ", " + r.title + ", " + (CH[r.channel] || r.channel) + (involved(r) ? ", " + INV[r.involvement].label : "")) + '</span><span class="pv" aria-hidden="true">' +
           artSpan(r) + '<span class="shade"></span>' +
           '<span class="ch">' + esc(CH[r.channel] || r.channel) + "</span>" +
           '<span class="t">' + esc(r.title) + "</span>" +
           '<span class="m"><span>' + esc(r.genre) + "</span><span>" + aud(r) + "</span></span>" +
           (involved(r) ? '<span class="gone"><b>' + (r.involvement === "shared" ? "Shared" : "BBC") + "</b>" + esc(INV[r.involvement].off) + "</span>" : "") +
-          "</button>";
+          "</span></button>";
         t.querySelector(".poster").addEventListener("click", function () { open(r, list); });
         sc.appendChild(t);
       });
@@ -198,11 +199,11 @@
           var t = document.createElement("div");
           t.className = "tile inv bbc notable";
           t.innerHTML = '<span class="rank" aria-hidden="true">' + n.rank + "</span>" +
-            '<button class="poster" type="button" aria-label="' + esc("No. " + n.rank + " on iPlayer in " + y + ", " + n.title + ", " + n.streams_m + " million streams") + '">' +
+            '<button class="poster" type="button"><span class="sr">' + esc("No. " + n.rank + " on iPlayer in " + y + ", " + n.title + ", " + n.streams_m + " million streams") + '</span><span class="pv" aria-hidden="true">' +
             artSpan(r2) + '<span class="shade"></span>' +
             '<span class="ch">IPLAYER</span><span class="t">' + esc(n.title) + "</span>" +
             '<span class="m"><span>Streams</span><span>' + n.streams_m.toFixed(1) + "m</span></span>" +
-            '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span></button>";
+            '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span></span></button>";
           t.querySelector(".poster").addEventListener("click", function () { open(r2, null); });
           is.appendChild(t);
         });
@@ -218,12 +219,12 @@
           var t = document.createElement("div");
           var isB = n.involvement === "bbc";
           t.className = "tile notable" + (isB ? " inv bbc" : " other");
-          t.innerHTML = '<button class="poster" type="button" aria-label="' + esc(n.title + ", " + n.channel + (isB ? ", BBC programme" : ", no BBC involvement")) + '">' +
+          t.innerHTML = '<button class="poster" type="button"><span class="sr">' + esc(n.title + ", " + n.channel + (isB ? ", BBC programme" : ", no BBC involvement")) + '</span><span class="pv" aria-hidden="true">' +
             artSpan(n) + '<span class="shade"></span>' +
             '<span class="ch">' + esc(n.channel.toUpperCase()) + "</span>" +
             '<span class="t">' + esc(n.title) + "</span>" +
             '<span class="m"><span>' + (isB ? "BBC" : "Not BBC") + "</span></span>" +
-            (isB ? '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span>" : "") + "</button>";
+            (isB ? '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span>" : "") + "</span></button>";
           t.querySelector(".poster").addEventListener("click", function () { open(n, null); });
           ns.appendChild(t);
         });
@@ -410,6 +411,8 @@
 
   setHero(SCREENS[years[0]] ? SCREENS[years[0]].rows[0] : byYear[years[0]][0]);
   renderSummary();
+  /* On phones, open at the latest decade so the page isn't 50 screens long. A link to a year or show still opens everything. */
+  if (window.matchMedia("(max-width:600px)").matches && !location.hash) state.decade = 2020;
   renderDecades();
   renderRows();
   var ss = document.getElementById("summary-share");
