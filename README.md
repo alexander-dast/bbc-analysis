@@ -39,7 +39,13 @@ The menu has four items: **What we'd lose** (the landing page) and three groups 
 - **News**: Journalism, Local news
 - **TV, film and music**: TV top 10s, Studios, Locations, Music
 
-The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page. The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
+The menu is written into every page by `python3 tools/make_nav.py`, which is the one place to add or rename a page.
+
+### Finding your way around
+- **Where next**: every topic page ends with two or three related pages and a link back to the landing page. The pairings are the `NEXT` table in `tools/make_nav.py`, which writes the block between the `<!-- where-next -->` markers.
+- **On this page**: pages with a `nav.jump` list get a copy of it that hangs under the menu once the original scrolls away, with the section you are reading underlined. `assets/common.js` builds it; no per-page code needed. Journalism lists decades, TV top 10s lists decades too (those links clear any decade filter).
+- **Page headings**: every page has one `h1` that says what the page is about. On Journalism and TV top 10s the featured story or show is an `h2` below it.
+- **Back to top** appears after two screens, and a reading time sits under each page heading (TV top 10s opts out with `data-readtime="off"` on `<body>`). The same script writes each page's social preview tags (`og:` and `twitter:`), taken from its `<title>` and description.
 
 ## Sharing
 Every section heading gets a **Share** button (an icon on phones), added by `assets/common.js`. On phones it opens the system share sheet; elsewhere it copies a link. The link keeps the BBC switch state and opens at that section (`money.html?bbc=off#receipt`). Single items have their own share buttons and links too: the "What goes dark" tiles (`index.html#dark-weather`), each studio (`studios.html#st-…`), each competition market (`competition.html#mk-…`), each year of the TV top 10s (`tv.html#y1990`), each show in the TV top 10s (`tv.html#show-1996-only-fools-and-horses`, which opens that show's panel, with its own Copy link and Image card buttons), the TV page's 45-year summary, and each decade of journalism.

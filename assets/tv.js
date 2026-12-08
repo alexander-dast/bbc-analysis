@@ -127,10 +127,11 @@
       strip.appendChild(col);
     });
   }
-  function jump(y) {
+  function jump(y, block) {
     if (state.decade !== "all" && Math.floor(y / 10) * 10 !== Number(state.decade)) { state.decade = "all"; renderDecades(); renderRows(); }
     var el = document.getElementById("y" + y);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el) el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: block || "center" });
   }
 
   /* ---------- filters ---------- */
@@ -371,6 +372,15 @@
     open(hit.r, hit.list);
   }
   window.addEventListener("hashchange", openShared);
+  /* "On this page" decade links point at a year row that a decade filter may be hiding */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#y"]');
+    var m = a && /^#y(\d{4})$/.exec(a.getAttribute("href"));
+    if (!m) return;
+    e.preventDefault();
+    jump(+m[1], "start");
+    history.replaceState(null, "", location.pathname.split("/").pop() + location.search + a.getAttribute("href"));
+  });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
   /* ---------- wiring ---------- */
