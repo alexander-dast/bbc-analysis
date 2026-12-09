@@ -49,7 +49,7 @@
       replacement: "partial", criticism: "iPlayer's own access figures aren't published separately, so the BBC's lead online is hard to check.", sources: [S.access], page: "money.html" },
     { id: "nations", title: "Welsh and Gaelic", figure_on: "£10m", label_on: "a year from the BBC to BBC Alba. The licence fee is also S4C's core funding.", confidence: "counted",
       off_line: "Welsh- and Gaelic-language TV and radio lose their core funding.", who_loses_first: "Welsh and Gaelic speakers",
-      replacement: "none", criticism: "MPs say Gaelic is already underfunded: its gap with Welsh-language broadcasting is £95m a year.", sources: [S.gaelic], page: "locations.html" },
+      replacement: "none", criticism: "MPs say Gaelic is already underfunded: its gap with Welsh-language broadcasting is £95m a year.", sources: [S.gaelic], page: "nations.html" },
     { id: "culture", title: "Arts on TV", figure_on: "519", label_on: "hours of prime-time arts on BBC Two and Four in a year (290 and 229), against 175 required.", confidence: "counted",
       off_line: "The UK loses its main broadcaster of arts and specialist programmes.", who_loses_first: "Arts organisations and audiences outside London",
       replacement: "partial", criticism: "Repeats in \"at risk\" genres such as arts reached 89%.", sources: [S.arts], page: "music.html" },

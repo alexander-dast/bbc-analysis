@@ -85,13 +85,12 @@ test("image cards: the share menu makes a card in three sizes that follows the s
   await page.click("#dark-grid details:nth-child(1) .share-btn");
   await page.click('.share-menu [data-act="card"]');
   await page.waitForSelector(".card-dlg[open]");
-  const sizes = {};
-  for (const k of ["square", "portrait", "story"]) {
+  /* A card with a photo redraws once the photo loads, so wait for each size rather than reading the canvas straight away. */
+  for (const [k, wh] of [["square", "1080x1080"], ["portrait", "1080x1350"], ["story", "1080x1920"]]) {
     await page.click(`.card-dlg [data-size="${k}"]`);
-    sizes[k] = await page.$eval(".card-dlg canvas", (c) => c.width + "x" + c.height);
+    await page.waitForFunction((wh) => { const c = document.querySelector(".card-dlg canvas"); return c.width + "x" + c.height === wh; }, wh, { timeout: 5000 });
   }
-  assert.deepEqual(sizes, { square: "1080x1080", portrait: "1080x1350", story: "1080x1920" });
-  await page.waitForFunction(() => /^blob:/.test(document.querySelector('.card-dlg [data-act="download"]').href));
+  await page.waitForFunction(() => { const a = document.querySelector('.card-dlg [data-act="download"]'); return /^blob:/.test(a.href) && /-story\.png$/.test(a.getAttribute("download") || ""); });
   assert.match(await page.$eval(".card-dlg img", (i) => i.alt), /BBC funding off/);
   assert.match(await page.$eval('.card-dlg [data-act="download"]', (a) => a.getAttribute("download")), /^switch-off-.*-story\.png$/);
   /* the footer band is drawn: bottom-left pixel is black */
