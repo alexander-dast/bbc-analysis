@@ -315,13 +315,13 @@ window.HUBS = [
   {
     id: "cardiff", name: "Cardiff, Roath Lock", since: "2011",
     big: "500–600", bigWhat: "people the BBC's Roath Lock drama studios were built to hold, across about 16,300 m² of stages.",
-    detail: "Opened in September 2011. Home to Doctor Who, Casualty and S4C's Pobol y Cwm. Hartswood opened a Cardiff office in 2009 for Sherlock, and Bad Wolf opened Wolf Studios Wales in 2017.",
+    detail: "Opened in September 2011. Home to Casualty and S4C's Pobol y Cwm, and to Doctor Who until 2022. Hartswood opened a Cardiff office in 2009 for Sherlock, and Bad Wolf opened Wolf Studios Wales in 2017.",
     off: "Cardiff's drama cluster grew around BBC Wales and Doctor Who. Bad Wolf and Hartswood came because the crews were already there.",
     src: [["Wikipedia: Roath Lock", "https://en.wikipedia.org/wiki/Roath_Lock"]]
   },
   {
     id: "bristol", name: "Bristol, natural history", since: "1957",
-    big: "44%", bigWhat: "of Bristol's £288m screen production turnover came from the BBC in 2022 (£127m), and 45% of production jobs.",
+    big: "44%", bigWhat: "of Bristol's £288m screen production turnover came from BBC natural history in 2022 (£127m). The BBC also held 45% of the city's production jobs.",
     detail: "The BBC Natural History Unit trained the people who now run Silverback and other wildlife companies that make films for Netflix, Apple and Disney. Aardman is here too. The figures come from a report the BBC itself published, so treat them with some caution.",
     off: "This is the clearest case of a cluster that grew out of one BBC department. The streamers now hire it, but they didn't build it.",
     src: [["BBC Bristol Economic Impact Report, via Señal News (2024)", "https://senalnews.com/en/content/bbc-generated-442-of-the-bristol-screen-production-industrys-turnover"]]
