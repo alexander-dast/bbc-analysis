@@ -50,9 +50,9 @@
     }).join("") + '<div class="sp na"><div class="sp-t"><i></i></div><b>?</b><span>2025/26</span></div>';
     var per = (32 / 4152 * 180);
     $("money-callouts").innerHTML =
-      '<div class="callout"><b class="on-only">£' + per.toFixed(2) + '</b><b class="off-only">£0</b><span>of a £180 licence fee goes on the orchestras and choirs. That is about 0.8% of BBC public service spending.</span></div>' +
+      '<div class="callout"><b class="on-only">£' + per.toFixed(2) + '</b><b class="off-only">£0</b><span>of a £180 licence fee goes on the orchestras and choirs, about 0.8% of what the BBC spends on public services.</span></div>' +
       '<div class="callout"><b>£630k</b><span>Birmingham City Council\'s yearly grant to the City of Birmingham Symphony Orchestra, cut to nothing by April 2025 after 104 years.</span></div>' +
-      '<div class="callout"><b>£21.6m</b><span>Orchestra Tax Relief received by other UK orchestras in 2022/23. The BBC orchestras run on a different model.</span></div>';
+      '<div class="callout"><b>£21.6m</b><span>Orchestra Tax Relief received by other UK orchestras in 2022/23. The BBC\'s own orchestras are paid for a different way.</span></div>';
     $("money-src").innerHTML = links(["nao2223", "nao2324", "nao2425", "nao2526", "abo", "bop", "cbso"]);
   }
 
@@ -65,7 +65,7 @@
   function proms() {
     tiles("proms-tiles", [
       ["86", "concerts in 2026, over eight weeks", "No guaranteed season"],
-      ["300,000", "tickets sold in 2026, in London and around the UK", "Box office alone"],
+      ["300,000", "tickets sold in 2026, in London and around the UK", "Only what the box office brings in"],
       ["72,000+", "£8 Promming tickets sold in 2026", "Cheap tickets need a subsidy"],
       ["10.2m", "people watched on BBC TV in 2026", "No guaranteed TV coverage"],
       ["8.3m", "streams on iPlayer and Sounds in 2026, the most yet", "No free streams"],
@@ -98,7 +98,7 @@
     tiles("intro-tiles", [
       ["190,000+", "artists have signed up, uploading more than 950,000 tracks", "No upload route to national radio"],
       ["25", "artists who started on BBC Introducing have had a number one album", ""],
-      ["32 → 20", "local Introducing shows after the 2023 local radio cuts", "Zero local shows"]
+      ["32 → 20", "local Introducing shows after the 2023 local radio cuts", "No local shows at all"]
     ]);
     var A = [["Florence and the Machine", "Played SXSW with BBC Introducing, 2008"], ["Ed Sheeran", "First Glastonbury on the Introducing stage, 2011"], ["Sam Fender", "BBC Introducing artist"], ["Raye", "BBC Introducing artist"]];
     $("alumni").innerHTML = '<span class="al-h">Started on BBC Introducing</span>' + A.map(function (a) { return '<span class="al"><b>' + esc(a[0]) + "</b>" + esc(a[1]) + "</span>"; }).join("");
@@ -108,8 +108,8 @@
   /* ---------- local ---------- */
   function local() {
     $("local-callouts").innerHTML = [
-      ["£3.9m", "All the money UK councils gave the 48 orchestras in 2022/23, down 36% on 2019."],
-      ["−15%", "Fall in salaried orchestral musicians between 2019 and 2022/23, to 949. Freelance players rose 34.6%."],
+      ["£3.9m", "was all UK councils gave the 48 orchestras in 2022/23, down 36% on 2019."],
+      ["−15%", "change in salaried orchestral musicians between 2019 and 2022/23, down to 949. Freelance players went up 34.6%."],
       ["70%+", "of UK music workers are freelance."],
       ["28%", "of its public funding the Ulster Orchestra lost before it nearly closed in 2014."]
     ].map(function (c) { return '<div class="callout"><b>' + c[0] + "</b><span>" + esc(c[1]) + "</span></div>"; }).join("");

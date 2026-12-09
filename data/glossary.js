@@ -11,7 +11,7 @@ window.GLOSSARY = [
   { id: "green-paper", term: "Green paper", match: ["green paper", "Green Paper"],
     text: "A government document that sets out options and asks for views, before any decisions are made." },
   { id: "licence-fee", term: "Licence fee", match: ["licence fee"],
-    text: "The yearly charge for a household that watches or records live TV on any channel, or uses BBC iPlayer. It pays for most of the BBC." },
+    text: "The yearly charge paid by a household that watches or records live TV on any channel, or uses BBC iPlayer. Most of the BBC's money comes from it." },
   { id: "levy", term: "Household levy", match: ["household levy"],
     text: "A charge paid by every home, whether or not it watches TV, as in Germany and Switzerland." },
   { id: "psb", term: "Public service broadcaster", match: ["public service broadcasters", "public service broadcaster", "PSBs", "PSB"],
@@ -31,7 +31,7 @@ window.GLOSSARY = [
   { id: "rajar", term: "RAJAR", match: ["RAJAR"],
     text: "The organisation that measures how many people listen to UK radio stations." },
   { id: "real-terms", term: "Real terms", match: ["real terms", "real-terms", "after inflation"],
-    text: "A figure adjusted for rising prices, so money from different years can be compared fairly." },
+    text: "A figure adjusted for rising prices, so that a pound in one year can be compared with a pound in another." },
   { id: "studios", term: "BBC Studios", match: ["BBC Studios"],
     text: "The BBC's commercial company. It makes programmes and sells them, and their formats, around the world, and pays profits back to the BBC." },
   { id: "world-service", term: "World Service", match: ["World Service"],
@@ -45,5 +45,5 @@ window.GLOSSARY = [
   { id: "pit", term: "Public interest test", match: ["public interest tests", "public interest test"],
     text: "A check Ofcom runs before the BBC can launch or change a service in a way that might hurt commercial rivals." },
   { id: "bbc-first", term: "BBC First", match: ["BBC First"],
-    text: "The complaints system: complaints go to the BBC first, and only then, if you're not satisfied, to Ofcom." }
+    text: "How complaints about the BBC are handled. You complain to the BBC first, and only go to Ofcom if you're not satisfied." }
 ];

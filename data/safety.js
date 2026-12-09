@@ -1,8 +1,8 @@
 /* Emergencies and elections page. Figures checked 8 December 2026. Badge kinds: counted, bbc, advocacy, industry, judgement. */
 window.TOPIC = {
   state: {
-    on: "BBC funding is on: BBC radio, TV and news carry on through storms, blackouts and election nights.",
-    off: "BBC funding is off: these are the jobs no other broadcaster is required to do, and the audiences that would have to go elsewhere."
+    on: "BBC funding on. Radio, TV and news stay on air through storms, blackouts and election nights.",
+    off: "BBC funding off. No other broadcaster is required to do these jobs, and these audiences would have to go somewhere else."
   },
   src: {
     pg20: ["Press Gazette citing Ofcom, 5 Aug 2020", "https://pressgazette.co.uk/news/demand-for-news-drove-surge-in-tv-viewing-at-start-of-uk-lockdown-ofcom-finds/"],
@@ -31,22 +31,22 @@ window.TOPIC = {
   blocks: {
     "crisis-stats": { type: "stats", items: [
       { fig: "82%", label: "of people used the BBC for news about COVID-19 in the first week of lockdown in 2020, more than any other source.", badge: "counted", src: ["pg20"],
-        off: "People would still find news, but on more scattered sources, and with no single broadcaster everyone knows to turn to." },
+        off: "People would still find news, scattered across more places, with no one broadcaster everybody knows to turn to." },
       { fig: "18.7m", label: "watched the Prime Minister's lockdown address on BBC One on 23 March 2020, out of 28m across seven channels.", badge: "counted", src: ["pg20"] },
       { fig: "81%", label: "of people say BBC News responds quickly to events. In focus groups, people said they turn to it when a big story breaks.", badge: "counted", src: ["dcms"] }
     ] },
-    "blackout-list": { type: "status", title: "If the power goes for days", badge: "judgement", items: [
-      { name: "A battery or wind-up radio", on: "The government tells every household to keep one, to get updates during a power cut.", s: "yes", src: ["prepare"] },
+    "blackout-list": { type: "status", title: "What still works if the power goes for days", badge: "judgement", items: [
+      { name: "A battery or wind-up radio", on: "The government tells every household to keep one for updates during a power cut.", s: "yes", src: ["prepare"] },
       { name: "The BBC's reported \"Black Sky\" plan", on: "About 100 staff, an emergency studio with fuel, water and food for at least three days, and FM transmitters on diesel generators. Reported, not published.", off: "No BBC plan. We found no report of a plan like this from any commercial broadcaster.", s: "yes", sOff: "no", src: ["blacksky", "ads"] },
-      { name: "Government emergency messages", on: "A 2013 government report says the BBC \"has always had a key role\" in telling the public what to do in an emergency, on national and local radio.", off: "The government would need another broadcaster willing and able to do it.", s: "yes", sOff: "some", src: ["cabinet"] },
+      { name: "Government emergency messages", on: "The BBC \"has always had a key role\" in telling the public what to do in an emergency, says a 2013 government report. That means national and local radio.", off: "The government would need another broadcaster willing and able to do it.", s: "yes", sOff: "some", src: ["cabinet"] },
       { name: "Copper landlines", on: "Kept working in past floods because they carry their own power. The copper network is due to close on 31 January 2027.", s: "some", src: ["blacksky"] }
-    ], note: "The Black Sky plan was described by BBC journalists in November 2026. It has not been published, so it can't be checked. The dots are this site's judgement." },
+    ], note: "BBC journalists described the Black Sky plan in November 2026. It has not been published, so nobody outside can check it. The dots are our judgement." },
     "storms-tl": { type: "timeline", items: [
-      { y: "2011", t: "Cuts raise emergency worries", d: "The Local Government Association warned that BBC plans to cut local radio could put flood, snow and accident warnings at risk.", src: ["yp", "abu"], bad: true },
+      { y: "2011", t: "Councils warn about local radio cuts", d: "The Local Government Association warned that BBC plans to cut local radio could put flood, snow and accident warnings at risk.", src: ["yp", "abu"], bad: true },
       { y: "2019", t: "Whaley Bridge dam", d: "BBC Radio Manchester, Derby and Sheffield broadcast through the night as the town was evacuated.", src: ["whaley"] },
-      { y: "2020", t: "Storm Dennis", d: "BBC local stations from Cumbria to Kent dropped their schedules or stayed on air late for flood updates.", src: ["dennis"] },
-      { y: "2021", t: "Storm Christoph", d: "BBC Radio Manchester stayed live and local all night instead of handing over to 5 Live, while people were offered shelter from the floods.", src: ["christoph"] },
-      { y: "2023", t: "Afternoons shared", d: "The BBC's own cuts: from 2pm to 6pm, 18 regional shows are shared across its 39 local stations in England.", src: ["lrcuts"], bad: true }
+      { y: "2020", t: "Storm Dennis", d: "From Cumbria to Kent, BBC local stations ripped up their schedules or stayed on late with flood updates.", src: ["dennis"] },
+      { y: "2021", t: "Storm Christoph", d: "BBC Radio Manchester stayed live and local all night while people were offered shelter from the floods. Normally it would have handed over to 5 Live.", src: ["christoph"] },
+      { y: "2023", t: "Afternoons shared", d: "This time the cut is the BBC's own. From 2pm to 6pm, its 39 local stations in England now share 18 regional shows.", src: ["lrcuts"], bad: true }
     ] },
     "election-bars": { type: "bars", title: "General election night, 4 July 2024", badge: "counted",
       cap: "Average viewers from about 9.50pm to 2am, millions. Sky News drew 2.5m across the night, counted differently, so it isn't shown.",
@@ -57,7 +57,7 @@ window.TOPIC = {
       ], src: ["election24"] },
     "election-stats": { type: "stats", items: [
       { fig: "74%", label: "rated election news on the BBC's main TV bulletin accurate, against 45% for election news on social media (local elections, 2026).", badge: "counted", src: ["ofcomNews"] },
-      { fig: "7.3m", label: "people watched election news across all channels at 10pm in 2024, down from 9.9m in 2019. More of the night now happens online.", badge: "counted", src: ["election24"] }
+      { fig: "7.3m", label: "people watched election news across all channels at 10pm in 2024, down from 9.9m in 2019. More of the night has moved online.", badge: "counted", src: ["election24"] }
     ] },
     "reach-bars": { type: "bars", title: "Who people get news from", badge: "counted",
       cap: "Share of UK adults using each provider's news, 2026. BBC rises to 80% if BBC clips seen on social media are counted.",
@@ -85,7 +85,7 @@ window.TOPIC = {
     "crit": { type: "crit", items: [
       { h: "Serious editorial failures", p: "A Panorama edit of a Donald Trump speech, which the BBC accepted was misleading, led to the resignations of the Director-General and the head of BBC News in November 2025. Weeks earlier Ofcom found a BBC Gaza documentary \"materially misleading\".", src: ["aj", "gaza"] },
       { h: "Trust depends on politics", p: "73% of Reform UK voters and 52% of Conservative voters told YouGov the BBC is too left-wing. 31% of Labour voters said it is too right-wing.", src: ["yougov"] },
-      { h: "The BBC cut its own local radio", p: "The afternoon programmes that covered storms locally are now shared across regions. Councils raised the same worry about cuts in 2011.", src: ["lrcuts", "yp"] },
+      { h: "The BBC cut its own local radio", p: "The afternoon programmes that covered storms locally are now shared across whole regions. Councils warned about exactly this in 2011.", src: ["lrcuts", "yp"] },
       { h: "Hard to check", p: "The Black Sky plan is reported, not published. We found no independent study of what BBC Verify achieves, and critics ask who checks its work.", src: ["blacksky", "unherd"] }
     ] }
   }

@@ -1,8 +1,8 @@
 /* Children and learning page. Figures checked 8 December 2026. Badge kinds: counted, bbc, advocacy, industry, judgement. */
 window.TOPIC = {
   state: {
-    on: "BBC funding is on: Bitesize, CBeebies, CBBC, Newsround and the BBC's school projects carry on as now.",
-    off: "BBC funding is off: these are the children's and learning services that would need a new payer, and what the market did last time public money for children's TV ran out."
+    on: "BBC funding on. Bitesize, CBeebies, CBBC, Newsround and the BBC's school projects carry on as they are.",
+    off: "BBC funding off. Every one of these needs a new payer, and the last time public money for children's TV ran out, the commercial channels stopped."
   },
   src: {
     kids26: ["BBC economists' report on children's content, via Advanced Television, 3 Mar 2026", "https://www.advanced-television.com/2026/03/03/bbc-report-highlights-steep-decline-in-uk-childrens-content/"],
@@ -27,9 +27,9 @@ window.TOPIC = {
   blocks: {
     "learn-stats": { type: "stats", items: [
       { fig: "Over half", label: "of all 4 to 15 year olds use Bitesize each week, the BBC says.", badge: "bbc", src: ["kids26"],
-        off: "Bitesize has no paying customer to fall back on. Schools and parents would need a paid service or nothing." },
+        off: "Nobody but the licence fee payer pays for Bitesize. Families would be left with paid revision sites, or nothing." },
       { fig: "4x", label: "the children's TV hours the BBC commissions, compared with every other UK broadcaster and streamer put together.", badge: "bbc", src: ["kids26"],
-        off: "The biggest commissioner of new UK children's TV goes. What remains is mostly pre-school shows on Channel 5." },
+        off: "The biggest commissioner of new UK children's TV goes, leaving mostly pre-school shows on Channel 5." },
       { fig: "3.5m", label: "children watch Newsround each week in term time.", badge: "bbc", src: ["kids26"],
         off: "No other UK broadcaster makes a daily news programme for children." },
       { fig: "86%", label: "of Bitesize users say it helps them, according to Ofcom's latest report on the BBC.", badge: "counted", src: ["ofcomBBC26"] }
@@ -40,12 +40,12 @@ window.TOPIC = {
       { name: "Sky Kids", on: "Ended original children's commissioning.", s: "no", src: ["kids26"] },
       { name: "Channel 4", on: "Has not commissioned children's programmes for decades.", s: "no", src: ["kids26"] },
       { name: "Channel 5 (Milkshake!)", on: "Still commissions, but less than the BBC and mostly for pre-school children.", s: "some", src: ["kids26"] },
-      { name: "Netflix, Disney+ and other streamers", on: "Commission some UK children's shows, but not steadily.", s: "some", src: ["kids26"] }
-    ], note: "This list comes from a report written by the BBC's own economists, so it is badged as the BBC's figure. The Children's Media Foundation, an independent campaign group, describes the same retreat." },
+      { name: "Netflix, Disney+ and other streamers", on: "Commission UK children's shows now and then.", s: "some", src: ["kids26"] }
+    ], note: "This list comes from a report by the BBC's own economists, hence the BBC badge. The Children's Media Foundation, an independent campaign group, tells the same story." },
     "yacf-stats": { type: "stats", items: [
       { fig: "£44.1m", label: "of public money over a three-year pilot, from 2019, for children's TV on channels other than the BBC.", badge: "counted", src: ["yacf"] },
       { fig: "287", label: "hours of new UK children's programmes, across 61 productions, for Sky Kids, Channel 4, ITVX, Milkshake! and others.", badge: "counted", src: ["yacf"] },
-      { fig: "0", label: "new rounds since the pilot ended. The government did not renew the fund.", badge: "counted", src: ["yacfEnd"] }
+      { fig: "0", label: "new rounds since the pilot ended. The government let the fund lapse.", badge: "counted", src: ["yacfEnd"] }
     ] },
     "decline": { type: "bars", title: "Children's TV on public service channels, 2002 to now", badge: "advocacy",
       cap: "Index: 2002 = 100. Figures from the Children's Media Foundation, a campaign group for children's media. The BBC is included in these totals.",
@@ -57,25 +57,25 @@ window.TOPIC = {
     "lockdown-stats": { type: "stats", items: [
       { fig: "5.8m", label: "people used Bitesize in one week of January 2021, during the second school closure.", badge: "bbc", src: ["lock21"] },
       { fig: "5 hours", label: "of lessons every weekday on CBBC and BBC Two from 11 January 2021, for children with no laptop or broadband.", badge: "bbc", src: ["ar2021"],
-        off: "Oak National Academy, set up by government in 2020, was online only. No other broadcaster gave its daytime schedule to lessons." },
+        off: "Oak National Academy, set up by government in 2020, was online only. No other broadcaster gave up its daytime schedule for lessons." },
       { fig: "1.5m+", label: "5 to 16 year olds watched Lockdown Learning on TV.", badge: "bbc", src: ["ar2021"] },
       { fig: "2x", label: "the share of pupils with little or no access to IT in the poorest schools, compared with the best-off.", badge: "counted", src: ["ons21"] }
     ] },
     "history-tl": { type: "timeline", items: [
-      { y: "1924", t: "Schools radio begins", d: "BBC broadcasts for schools start, two years after the BBC itself.", src: ["schoolsRadio"] },
-      { y: "1971", t: "The Open University goes on air", d: "OU lectures run on BBC Two and radio. The two still make about 35 series a year together, including Blue Planet II and More or Less.", src: ["ou"] },
+      { y: "1924", t: "Schools radio begins", d: "The BBC starts broadcasting to schools. It is two years old.", src: ["schoolsRadio"] },
+      { y: "1971", t: "The Open University goes on air", d: "OU lectures run on BBC Two and on radio. The partnership still makes about 35 series a year, Blue Planet II and More or Less among them.", src: ["ou"] },
       { y: "1981", t: "The BBC Micro", d: "The BBC's Computer Literacy Project picks Acorn's computer. Over a million are sold and more than 80% of schools get one. Its designers go on to design the first ARM chip.", src: ["chm"] },
       { y: "2007", t: "BBC Jam closes", d: "The BBC Trust suspends a £150m online learning service after commercial education companies complain to the European Commission.", src: ["jam", "jamKs"], bad: true },
-      { y: "2016", t: "The micro:bit", d: "A pocket-sized computer for Year 7 pupils, led by the BBC with partners, later handed to an independent foundation.", src: ["microbit"] },
+      { y: "2016", t: "The micro:bit", d: "A pocket-sized computer handed out to Year 7 pupils. The BBC led it with partners and later passed it to an independent foundation.", src: ["microbit"] },
       { y: "2020", t: "Bitesize Daily", d: "Lessons online every school day from 20 April 2020, nearly 2,000 by the end of the summer term.", src: ["ar2021", "sw20"] },
       { y: "2024", t: "micro:bit for every primary", d: "Free class packs for 8 to 11 year olds. Over 90% of UK primary schools signed up. In an independent evaluation, 87% of teachers said it made them more confident teaching computing.", src: ["microbit"] },
       { y: "2026", t: "A-level Bitesize", d: "Ofcom let the BBC add A-level pages from its archive, after the BBC dropped quizzes and limited science subjects to avoid competing with publishers.", src: ["alevel"] }
     ] },
     "crit": { type: "crit", items: [
-      { h: "Most of these numbers are the BBC's own", p: "Bitesize reach, Newsround reach and the 4x figure come from BBC research or a report by its in-house economists. No independent body publishes Bitesize use.", src: ["kids26"] },
-      { h: "Publishers say the BBC crowds them out", p: "Commercial education suppliers fought BBC Jam, asked for lockdown lessons to be taken down once schools reopened, and warned Bitesize promotion would hurt start-ups. Supporters of the BBC say poorer pupils would lose most.", src: ["sw20", "bookseller"] },
+      { h: "Most of these numbers are the BBC's own", p: "Bitesize reach, Newsround reach and the 4x figure all come from BBC research or its in-house economists. No independent body publishes how many children use Bitesize.", src: ["kids26"] },
+      { h: "Publishers say the BBC crowds them out", p: "Commercial education suppliers fought BBC Jam, asked for lockdown lessons to be taken down once schools reopened, and warned Bitesize promotion would hurt start-ups. The BBC's supporters answer that poorer pupils would lose most.", src: ["sw20", "bookseller"] },
       { h: "The BBC has cut children's TV too", p: "The 81% fall in children's hours since 2002 includes the BBC's own channels. Ofcom says CBBC and CBeebies reach is only holding steady, and much of children's viewing has moved to YouTube, where the BBC is now putting more of its shows.", src: ["cmf", "ofcomBBC26", "kids2026"] },
-      { h: "There are other ways to pay", p: "The Young Audiences Content Fund showed public money can buy children's TV on other channels. The Children's Media Foundation wants a protected children's budget inside the BBC instead. Either needs someone to keep paying.", src: ["yacf", "cmf"] }
+      { h: "There are other ways to pay", p: "The Young Audiences Content Fund showed public money can buy children's TV on other channels. The Children's Media Foundation wants a protected children's budget inside the BBC instead. Either way, someone has to keep paying.", src: ["yacf", "cmf"] }
     ] }
   }
 };

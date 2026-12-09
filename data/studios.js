@@ -242,7 +242,7 @@ window.STUDIOS = [
     ],
     owner: "StudioCanal (closed)", ownerGroup: "canal",
     ownerNote: "StudioCanal, part of France's Canal+, bought a majority in 2013 and shut the company in 2025.",
-    without: "Channel 4 launched it. Its biggest BBC hits, Happy Valley and Last Tango, came later. A foreign owner closed it anyway: BBC commissions don't guarantee a company survives.",
+    without: "Channel 4 launched it. Its biggest BBC hits, Happy Valley and Last Tango, came later. A foreign owner closed it anyway. BBC commissions are no guarantee that a company survives.",
     src: [["Wikipedia: Red Production Company", "https://en.wikipedia.org/wiki/Red_Production_Company"], ["Screen Daily, 2025", "https://www.screendaily.com/news/studiocanal-shuts-its-a-sin-producer-red-production-company/5205690.article"]]
   },
   {
@@ -271,7 +271,7 @@ window.STUDIOS = [
     ],
     owner: "BBC Studios", ownerGroup: "bbcs",
     ownerNote: "BBC Studios bought all of it in 2021.",
-    without: "Not a BBC-made success: it grew on E4 and Netflix. But the BBC now owns it, so Baby Reindeer's profits help fund the BBC.",
+    without: "The BBC played no part in its rise, which came on E4 and Netflix. But BBC Studios now owns it, so Baby Reindeer's profits help fund the BBC.",
     src: [["Wikipedia: Clerkenwell Films", "https://en.wikipedia.org/wiki/Clerkenwell_Films"], ["Wikipedia: BBC Studios", "https://en.wikipedia.org/wiki/BBC_Studios"]]
   },
   {
@@ -286,7 +286,7 @@ window.STUDIOS = [
     ],
     owner: "Banijay", ownerGroup: "banijay",
     ownerNote: "All3Media bought it in 2005 and renamed it in 2006; part of Banijay since 2026.",
-    without: "A Channel 4 company through and through. It is here to show that the BBC is not the only launchpad: Channel 4 was built to commission independents.",
+    without: "A Channel 4 company through and through. We include it because the BBC is not the only launchpad. Channel 4 was built to commission independents.",
     src: [["Wikipedia: Lime Pictures", "https://en.wikipedia.org/wiki/Lime_Pictures"]]
   }
 ];
@@ -330,7 +330,7 @@ window.HUBS = [
     id: "nations", name: "Outside London", since: "",
     big: "63%", bigWhat: "of public service broadcaster hours are made outside London. That covers BBC, ITV, Channel 4 and Channel 5 together.",
     detail: "Public service broadcasters gave early commissions to 602 new independent labels in the past decade. 79 of those now turn over more than £10m a year. In the nations and regions, UK broadcasters paid for 58% of indie primary commissions in 2025.",
-    off: "These are figures for all public service broadcasters, not just the BBC. The BBC is the biggest of them, so it is the biggest single share of this.",
+    off: "These figures cover all the public service broadcasters. The BBC is the biggest of them, so it accounts for the largest single share.",
     src: [["Everyone TV, PSBs and the Production Pipeline (2026)", "https://www.everyonetv.co.uk/sites/default/files/2026-08/PSBs%20and%20the%20Production%20Pipeline.pdf"], ["Pact Census 2026", "https://www.pact.co.uk/resource/2026-pact-census-shows-overall-revenue-growth-but-psb-and-linear-multichannel-spend-down.html"]]
   }
 ];

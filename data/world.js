@@ -1,8 +1,8 @@
 /* World Service page. Figures checked 8 December 2026. Badge kinds: counted, bbc, advocacy, industry, judgement. */
 window.TOPIC = {
   state: {
-    on: "BBC funding is on: the licence fee pays for about 62% of the World Service, and the Foreign Office the rest.",
-    off: "BBC funding is off: only the Foreign Office grant is left, about 38% of today's budget, unless the government paid more."
+    on: "BBC funding on. Licence fee payers cover about 62% of the World Service, and the Foreign Office pays the rest.",
+    off: "BBC funding off. Only the Foreign Office grant is left, about 38% of today's budget, unless the government found more."
   },
   src: {
     nao: ["National Audit Office, World Service savings programmes, Nov 2025", "https://www.nao.org.uk/wp-content/uploads/2025/11/bbc-world-service-saving-programmes-summary.pdf"],
@@ -19,7 +19,7 @@ window.TOPIC = {
   blocks: {
     "reach-stats": { type: "stats", items: [
       { fig: "355m", label: "people a week used the World Service in 2025/26, up 14% on the year before, the BBC says.", badge: "bbc", src: ["gam26", "aib26"],
-        off: "The Foreign Office grant alone pays for about 38% of today's budget. A service that size could not reach anything like this many people. Our judgement." },
+        off: "The Foreign Office grant alone pays for about 38% of today's budget. A service cut to that size could not reach anything like this many people. That is our judgement." },
       { fig: "76%", label: "of its audience lives in countries with little press freedom.", badge: "bbc", src: ["gam26"] },
       { fig: "43", label: "language services, including English, in 2025. 18 of them are now online only, up from 11 in 2022.", badge: "counted", src: ["nao"] }
     ] },
@@ -45,11 +45,11 @@ window.TOPIC = {
       { fig: "About 80%", label: "of the government's share reportedly comes from the aid budget, which is being cut from 0.5% to 0.3% of national income by 2027.", badge: "counted", src: ["lib"] }
     ] },
     "cuts-tl": { type: "timeline", items: [
-      { y: "2014", t: "Moved onto the licence fee", d: "Funding moves from the Foreign Office to the licence fee. The government later starts paying part of it again.", src: ["national"], bad: true },
+      { y: "2014", t: "Moved onto the licence fee", d: "The Foreign Office stops paying and the licence fee takes over. Later the government starts paying part of it again.", src: ["national"], bad: true },
       { y: "2022/23", t: "Radio and TV closures", d: "Radio ends in 13 languages, including Arabic and Indonesian, and TV in 6, including Urdu and Somali. Weekly audience falls 47m, 30m of it from the closures.", src: ["nao"], bad: true },
       { y: "Jan 2023", t: "BBC Arabic radio ends", d: "After 85 years on air.", src: ["arabic"], bad: true },
-      { y: "Jan 2025", t: "130 more jobs", d: "Cut to save about £6m a year. By September 2025, about 480 posts had gone in total.", src: ["lib", "nao"], bad: true },
-      { y: "2025", t: "A new language", d: "BBC News Polska, the first new language service in seven years.", src: ["polska", "aib26"] },
+      { y: "Jan 2025", t: "130 more jobs", d: "Cut to save about £6m a year. By September 2025 about 480 posts had gone altogether.", src: ["lib", "nao"], bad: true },
+      { y: "2025", t: "A new language", d: "BBC News Polska opens, the first new language service in seven years.", src: ["polska", "aib26"] },
       { y: "Mar 2026", t: "More government money", d: "An extra £33m over three years from the Foreign Office.", src: ["pa26"] },
       { y: "Jul 2026", t: "Audience grows back", d: "The BBC reports 355m a week, helped by the Ukrainian and Persian services, and by Brazilian and Spanish-language news on TikTok and Instagram.", src: ["gam26"] }
     ] },
@@ -60,8 +60,8 @@ window.TOPIC = {
         { label: "BBC World Service", v: 358, fmt: "£358m", bbc: true, vOff: 137, fmtOff: "£137m" }
       ], src: ["lib", "national"] },
     "crit": { type: "crit", items: [
-      { h: "Cuts by closing things", p: "The National Audit Office found most savings came from closing output, and that weak monitoring made it hard to tell what the cuts did to audiences.", src: ["nao"] },
-      { h: "Going online only lost viewers", p: "MPs on the Public Accounts Committee found language services moved online only lost 63% of their audience.", src: ["pac"] },
+      { h: "Cuts by closing things", p: "The National Audit Office found most savings came from closing output. Weak monitoring made it hard to tell what the cuts did to audiences.", src: ["nao"] },
+      { h: "Going online only lost viewers", p: "Language services moved online only lost 63% of their audience, MPs on the Public Accounts Committee found.", src: ["pac"] },
       { h: "Why should licence payers fund it?", p: "The World Service serves UK foreign policy and people abroad. Even the BBC's former Director-General Tim Davie said the case is strong for the government to take back responsibility for paying for it.", src: ["national"] },
       { h: "The latest audience figure is the BBC's own", p: "The NAO's checked figures stop at 313m in 2024/25. The 355m for 2025/26 has not yet been checked by anyone outside the BBC.", src: ["naoPr", "gam26"] }
     ] }

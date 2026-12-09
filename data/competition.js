@@ -43,7 +43,7 @@
       out: [
         ["BBC Studios, the BBC's own commercial producer, competes with independents for the same BBC slots. Opening those slots to competition was the answer to that complaint, and the process isn't finished.", "ofcomAnnex"]
       ],
-      without: "Analysts estimate first-run UK content spending would fall 25–50% without BBC TV, and that for every £1 cut from the BBC, at least 49p less is spent on new UK programmes. Producers would chase fewer, mostly foreign, commissions.",
+      without: "Analysts estimate first-run UK content spending would fall 25–50% without BBC TV. For every £1 cut from the BBC, at least 49p less would go on new UK programmes. Producers would be chasing fewer commissions, most of them from abroad.",
       withoutS: "enders"
     },
     {
@@ -99,11 +99,11 @@
       stat: { v: "4.5–8%", l: "of commercial radio's ad income: what Radio 1, 2 and 5 Live are estimated to cost rivals (£22–38m a year)", s: "oo2016" },
       stat2: { v: "£674m", l: "commercial radio revenue in 2025, up from £651m", s: "mn26" },
       inn: [
-        ["Commercial radio is growing anyway: revenue rose 3.5% in 2025.", "mn26"],
+        ["Commercial radio is growing anyway. Its revenue rose 3.5% in 2025.", "mn26"],
         ["Ofcom let three new BBC digital stations launch (Radio 1 Dance, Radio 1 Anthems, Radio 3 Unwind), finding limited harm to rivals.", "dab"]
       ],
       out: [
-        ["Radio is where the evidence of crowding out is strongest. Radio 2's mainstream pop is the clearest overlap.", "oo2016"],
+        ["Radio 2 is the clearest overlap, because its mainstream pop is what commercial stations play too. Of all six markets, the evidence of crowding out is strongest in radio.", "oo2016"],
         ["In July 2025 Ofcom blocked a Radio 2 oldies spin-off and longer hours for 5 Sports Extra, saying the harm to commercial rivals, including talkSPORT, outweighed the public value.", "dab"]
       ],
       without: "Commercial stations would gain listeners and ad money, especially from Radio 2. The evidence doesn't say who would replace Radio 3, Radio 4 or local speech radio, and that's our biggest doubt about a pure market.",
