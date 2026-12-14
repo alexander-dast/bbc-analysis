@@ -117,6 +117,9 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 .explore a.x.lead .kick{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;padding:4px 8px;margin-bottom:12px}
 .explore a.x.lead .hl{font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.02em}
 .explore a.x.lead .tease{color:#e6e6e6;max-width:46ch}
+/* per-photo framing: keep each subject clear of the headline overlay */
+.explore a.x .ph img[src$="broadcasting-house.jpg"]{object-position:50% 100%}
+.explore a.x .ph img[src$="llanteg-sign.jpg"]{object-position:40% 40%}
 /* headline-only: black cards */
 .explore a.x.txt{background:#141414;color:#fff;border-top:3px solid var(--red);padding:14px 16px 16px}
 .explore a.x.txt .tx{padding:0}
