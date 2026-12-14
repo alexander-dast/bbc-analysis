@@ -201,12 +201,12 @@ def story_html(f, label, kind, indent="      ", desc=""):
         lazy = ' loading="lazy"'
         out.append(f'{indent}  <span class="ph"><img src="{photo_src(pid)}" alt="" width="{w}" height="{h}"{lazy} '
                    f'decoding="async" referrerpolicy="no-referrer"></span>')
-    out.append(f'{indent}  <span class="tx"><b class="hl">{e(st["h"])}</b>')
+    out.append(f'{indent}  <span class="tx"><span class="kick">{e(label)}</span><b class="hl">{e(st["h"])}</b>')
     if kind == "lead" and st.get("t"):
         out.append(f'{indent}    <span class="tease">{e(st["t"])}</span>')
     elif kind == "txt" and desc:
         out.append(f'{indent}    <span class="tease sm">{e(desc)}</span>')
-    out.append(f'{indent}    <span class="kick">{e(label)}</span></span>')
+    out[-1] += "</span>"
     out.append(f"{indent}</a>")
     return out
 
@@ -233,12 +233,12 @@ def explore_html():
     e = lambda s: html.escape(s, quote=False)
     out = ["<!-- explore -->"]
     used = []
-    for gid, long_label, _, links in GROUPS:
+    for n, (gid, long_label, _, links) in enumerate(GROUPS, 1):
         label = {f: text for f, text, _ in links}
         desc = {f: d for f, _, d in links}
         files = [f for f, _, _ in links]
         lay = FRONT[gid]
-        out.append(f'  <h3 class="x-h">{e(long_label)}</h3>')
+        out.append(f'  <h3 class="x-h"><span class="x-n" aria-hidden="true">{n:02d}</span>{e(long_label)}</h3>')
         if lay["kind"] == "row":
             out.append(f'  <div class="explore front row n{len(files)}">')
             for f in files:

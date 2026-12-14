@@ -96,47 +96,59 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 #future .o .takes b{display:inline;font-size:inherit}
 #future .scen .s.d{display:none;background:#111;color:#fff}
 .bbc-off #future .scen .s.d{display:block}
-/* Explore: every topic as a news-style front page */
-.explore.front{display:grid;gap:16px;margin-top:14px}
-.explore a.x{display:flex;flex-direction:column;background:#fff;color:var(--ink);text-decoration:none;min-height:44px;border-top:4px solid var(--red);transition:border-color .15s}
-.explore a.x .ph{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--red) 0%,#3a0505 100%)}
+/* Explore: every topic as a story card. Our own take on a front page: overlaid lead,
+   kicker above the headline, black headline-only cards, numbered group rules. */
+.explore.front{display:grid;gap:18px;margin-top:14px}
+.explore a.x{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;min-height:44px;border-top:3px solid #141414;padding-top:10px}
+.explore a.x .ph{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:linear-gradient(135deg,var(--red) 0%,#3a0505 100%)}
 .explore a.x .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .3s}
-.explore a.x .tx{display:flex;flex-direction:column;flex:1;padding:12px 14px 12px}
-.explore a.x .hl{display:block;font-size:17px;line-height:1.25;font-weight:800;letter-spacing:-.005em}
-.explore a.x .tease{display:block;font-family:var(--serif);font-size:16px;line-height:1.5;color:var(--ink-2);margin-top:10px}
-.explore a.x .kick{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:14px;font-size:13px;color:var(--ink-3)}
-.explore a.x .kick::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
+.explore a.x .tx{display:flex;flex-direction:column;flex:1;padding:10px 0 0}
+.explore a.x .kick{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.explore a.x .hl{display:block;font-size:18px;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.explore a.x .tease{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-top:10px}
 .explore a.x:hover .hl,.explore a.x:focus-visible .hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.explore a.x:hover .ph img{transform:scale(1.03)}
-.explore a.x:focus-visible{outline:3px solid #000;outline-offset:2px}
-.explore a.x.lead .hl{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.015em}
-.explore .pics,.explore .txts{display:grid;gap:16px}
-.explore a.x.txt .hl{font-size:17px}
-.explore a.x .tease.sm{font-size:15px;margin-top:8px}
+.explore a.x:hover .ph img{transform:scale(1.04)}
+.explore a.x:focus-visible{outline:3px solid var(--red-hot);outline-offset:3px}
+/* lead: the photo fills the card and the story sits on it */
+.explore a.x.lead{position:relative;border-top:0;padding-top:0;background:#141414;color:#fff;min-height:340px}
+.explore a.x.lead .ph{position:absolute;inset:0;aspect-ratio:auto}
+.explore a.x.lead .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.92) 100%)}
+.explore a.x.lead .tx{position:relative;justify-content:flex-end;padding:24px}
+.explore a.x.lead .kick{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;padding:4px 8px;margin-bottom:12px}
+.explore a.x.lead .hl{font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.02em}
+.explore a.x.lead .tease{color:#e6e6e6;max-width:46ch}
+/* headline-only: black cards */
+.explore a.x.txt{background:#141414;color:#fff;border-top:3px solid var(--red);padding:14px 16px 16px}
+.explore a.x.txt .tx{padding:0}
+.explore a.x.txt .kick{color:#ff8a84}
+.explore a.x .tease.sm{font-size:15px;margin-top:8px;color:#cfcfcf}
 .explore.lead-4 a.x .tease.sm{display:none}
-.bbc-off .explore a.x{border-top-color:#777}
+.explore .pics,.explore .txts{display:grid;gap:18px}
+/* group headings: a numbered rule */
+#explore .x-h{display:flex;align-items:baseline;gap:12px;font-size:24px;letter-spacing:-.01em;margin:48px 0 6px;padding-bottom:8px;border-bottom:4px solid #141414}
+#explore .x-h:first-of-type{margin-top:24px}
+#explore .x-h .x-n{font-size:15px;font-weight:800;color:var(--red);letter-spacing:.04em}
+/* switch off */
 .bbc-off .explore a.x .ph img{filter:grayscale(1) contrast(.95)}
 .bbc-off .explore a.x .ph{background:linear-gradient(135deg,#666,#222)}
-.bbc-off .explore a.x .kick::before{background:#777}
-#explore .x-credits{margin-top:30px}
+.bbc-off .explore a.x .kick,.bbc-off #explore .x-h .x-n{color:#6b6b6b}
+.bbc-off .explore a.x.lead .kick{background:#555;color:#fff}
+.bbc-off .explore a.x.txt{border-top-color:#777}
+.bbc-off .explore a.x.txt .kick{color:#bdbdbd}
+#explore .x-credits{margin-top:34px}
 #explore .x-credits a{color:inherit}
-/* phone: lead on top, then compact rows with a small photo on the left */
 @media (max-width:699px){
-  .explore a.x.pic{flex-direction:row;align-items:stretch}
-  .explore a.x.pic .ph{flex:0 0 38%;aspect-ratio:auto;min-height:92px}
-  .explore a.x.pic .kick{padding-top:8px}
-  .explore a.x.pic .hl{font-size:16px}
-  .explore a.x.txt .kick{padding-top:8px}
+  .explore a.x.lead{min-height:0;aspect-ratio:4/5}
+  .explore a.x.lead .tx{padding:18px}
+  .explore a.x.pic{flex-direction:row;gap:12px;align-items:flex-start}
+  .explore a.x.pic .ph{flex:0 0 36%;aspect-ratio:4/3}
+  .explore a.x.pic .tx{padding-top:0}
+  .explore a.x.pic .hl{font-size:16.5px}
 }
-/* tablet: lead across the top, cards two by two */
 @media (min-width:700px){
   .explore .pics,.explore .txts,.explore.front.row{grid-template-columns:1fr 1fr}
+  .explore a.x.lead{min-height:420px}
 }
-@media (min-width:700px) and (max-width:999px){
-  .explore a.x.lead{display:grid;grid-template-columns:1.2fr 1fr}
-  .explore a.x.lead .ph{aspect-ratio:auto;min-height:100%}
-}
-/* desktop: lead story, photo cards beside it, headline-only cards in the last column */
 @media (min-width:1000px){
   .explore.front.lead-4{grid-template-columns:2fr 2fr 1fr;grid-template-areas:"lead pics txts"}
   .explore.front.lead-2{grid-template-columns:2fr 1fr 1fr;grid-template-areas:"lead pics txts"}
