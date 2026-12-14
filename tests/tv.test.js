@@ -7,40 +7,43 @@ let srv, browser;
 before(async () => { srv = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-/* Remote photos are not fetched in tests: they would make the suite depend on Wikimedia */
 async function tvPage(hash, opts) {
   const page = await openPage(browser, srv.base, "tv.html" + (hash ? "#" + hash : ""), opts);
   return page;
 }
-async function noRemote(page) { await page.route(/upload\.wikimedia\.org/, (r) => r.abort()); }
 
-test("every photo has a credit, a licence and a page on Commons", async () => {
-  const page = await tvPage();
-  const bad = await page.evaluate(() => Object.entries(window.ART).filter(([k, a]) =>
-    !a.src || !a.author || !a.licence || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(a.page) ||
-    !/^(CC0|CC BY|Public domain|OGL|KOGL)/.test(a.licence) || (a.src.startsWith("http") && !a.src.startsWith("https://upload.wikimedia.org/"))).map(([k]) => k));
-  assert.deepEqual(bad, []);
-  const n = await page.evaluate(() => Object.keys(window.ART).length);
-  assert.ok(n >= 150, "photos: " + n);
-  assert.equal(await page.locator("#credits li").count(), n);
+test("every tile is a title card: show colour, platform strip and the name, with no photos", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const remote = [];
+  page.on("request", (r) => { if (!r.url().startsWith(srv.base)) remote.push(r.url()); });
+  await page.goto(srv.base + "/tv.html?bbc=on", { waitUntil: "load" });
+  const bad = await page.$$eval(".tile .poster", (ps) => ps.filter((p) => {
+    const art = p.querySelector(".art"), acc = p.querySelector(".acc"), tt = p.querySelector(".tt");
+    return !art || /url\(/.test(art.style.background) || !/linear-gradient/.test(art.style.background) || !acc || !acc.style.background || !tt || !tt.textContent.trim();
+  }).length);
+  assert.equal(bad, 0);
+  assert.equal(await page.locator("#credits, #d-credit, #hero-credit").count(), 0);
+  assert.equal(await page.evaluate(() => typeof window.ART), "undefined");
+  assert.deepEqual(remote, []);
+  /* the same show keeps its colour across years; streamers and channels get their own strip */
+  const ado = await page.$$eval(".tile .poster", (ps) => [...new Set(ps.filter((p) => /^Adolescence/.test(p.querySelector(".tt").textContent)).map((p) => p.querySelector(".art").style.background))].length);
+  assert.equal(ado, 1);
+  const strips = await page.$$eval("#y2025 .tile .acc", (a) => new Set(a.map((x) => x.style.background)).size);
+  assert.ok(strips >= 3, "strip colours in 2025: " + strips);
   await page.close();
 });
 
-test("tiles load photos lazily, and aliases share a photo", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await noRemote(page);
-  await page.goto(srv.base + "/tv.html?bbc=on", { waitUntil: "load" });
-  const waiting = await page.$$eval(".tile .art[data-bg]", (els) => els.filter((e) => !/url\(/.test(e.style.background)).length);
-  assert.ok(waiting > 50, "far-off tiles wait: " + waiting);
-  const sameAsGavin = await page.evaluate(() => window.ART_ALIAS["Gavin and Stacey"] === "Gavin & Stacey");
-  assert.ok(sameAsGavin);
+test("long titles fit their card without breaking a word", async () => {
+  const page = await openPage(browser, srv.base, "tv.html", { width: 390 });
+  await page.evaluate(() => document.fonts.ready);
+  const over = await page.$$eval(".tile .tt", (ts) => ts.filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent));
+  assert.deepEqual(over, []);
   await page.close();
 });
 
 test("a show's dialog has share buttons and a shared show link opens it", async () => {
   const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
   const page = await ctx.newPage();
-  await noRemote(page);
   await page.goto(srv.base + "/tv.html?bbc=off", { waitUntil: "load" });
   await page.locator("#y2025 .tile .poster").first().click();
   assert.ok(await page.locator("#detail").isVisible());
@@ -54,7 +57,7 @@ test("a show's dialog has share buttons and a shared show link opens it", async 
   const page2 = await tvPage("show-1996-only-fools-and-horses", { width: 390 });
   await page2.waitForSelector("#detail[open]");
   assert.equal(await page2.locator("#d-title").textContent(), "Only Fools and Horses");
-  assert.match(await page2.locator("#d-credit").textContent(), /Wikimedia Commons/);
+  assert.match(await page2.locator("#d-art .tt").textContent(), /Only Fools and Horses/);
   await page2.close();
 });
 
@@ -67,14 +70,13 @@ test("cards: a year, a show and the summary each have their own spec, following 
   assert.match(off.y.body, /untouched/);
   assert.equal(on.s.title, "The Celebrity Traitors");
   assert.match(off.s.body, /With BBC funding off/);
-  assert.ok(on.s.image && /Wikimedia Commons/.test(on.s.image.credit), "show card carries its photo and credit");
+  assert.ok(!on.s.image, "show cards carry no photo");
   assert.match(on.all.figure, /^\d+ of \d+$/);
   await page.close();
 });
 
 test("the year rows and the summary get share buttons; the summary's image card opens", async () => {
   const page = await tvPage();
-  await noRemote(page);
   assert.ok(await page.locator("#y2025 .row-head .share-btn").count() === 1);
   await page.click("#summary-share .share-btn");
   await page.click('.share-menu [data-act="card"]');
