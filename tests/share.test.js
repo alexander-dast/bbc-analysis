@@ -164,7 +164,7 @@ test("landing: What goes dark can be filtered by replacement", async () => {
 
 test("image cards draw spec.image as a photo banner when a page provides one", async () => {
   const page = await openPage(browser, srv.base, "index.html");
-  await page.evaluate(() => { window.CardSpecs = window.CardSpecs || {}; window.CardSpecs.day = () => ({ kicker: "Test", title: "Photo card", body: "", source: "", image: { src: "assets/art/derry-girls.jpg", credit: "Photo credit" } }); });
+  await page.evaluate(() => { window.CardSpecs = window.CardSpecs || {}; window.CardSpecs.day = () => ({ kicker: "Test", title: "Photo card", body: "", source: "", image: { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGOQizqBFTEMLQkAGBlQATpZBa0AAAAASUVORK5CYII=", credit: "Photo credit" } }); });
   await page.click("#day .sec-head .share-btn");
   await page.click('.share-menu [data-act="card"]');
   await page.waitForSelector(".card-dlg[open]");

@@ -83,6 +83,7 @@
   </div></div>
   <div class="tv-hero" id="hero">
     <div class="bg" id="hero-bg"></div>
+    <div class="acc" id="hero-acc"></div>
     <div class="wrap">
       <div class="eyebrow" id="hero-eyebrow"></div>
       <h2 class="hero-title" id="hero-title"></h2>
@@ -90,7 +91,6 @@
       <p id="hero-note"></p>
       <div class="gone-banner" id="hero-gone"></div>
       <div class="hero-share" id="hero-share"></div>
-      <p class="credit" id="hero-credit"></p>
     </div>
   </div>
 
@@ -104,6 +104,16 @@
           <span><i style="background:#e3201b"></i>Made, commissioned or bought by the BBC</span>
           <span><i style="background:#ff8f8a"></i>Shared broadcast, or started at the BBC</span>
           <span><i style="background:#3a3a3a"></i>No BBC involvement</span>
+        </div>
+        <div class="key plat-key" aria-label="Colour strip on each title card">
+          <span class="kh">Strip on each card:</span>
+          <span><i style="background:#e3201b"></i>BBC</span>
+          <span><i style="background:#f2b705"></i>ITV</span>
+          <span><i style="background:#7cc242"></i>Channel 4</span>
+          <span><i style="background:#3d8bff"></i>Sky</span>
+          <span><i style="background:#a55cff"></i>Netflix</span>
+          <span><i style="background:#2ec4e6"></i>Disney+</span>
+          <span><i style="background:#c9ccd3"></i>Apple TV+</span>
         </div>
         <div class="summary-share" id="summary-share"></div>
       </div>
@@ -138,7 +148,7 @@
 </main>
 
 <dialog id="detail" aria-labelledby="d-title">
-  <div class="d-art" id="d-art"><button class="close" id="d-close" aria-label="Close">×</button></div>
+  <div class="d-art" id="d-art"><span class="acc"></span><div class="d-tt" aria-hidden="true"></div><button class="close" id="d-close" aria-label="Close">×</button></div>
   <div class="d-body">
     <h3 id="d-title"></h3>
     <div class="meta" id="d-meta"></div>
@@ -149,15 +159,9 @@
       <button type="button" class="share-btn mini" data-d-act="card">Image card</button>
       <span class="d-share-msg" id="d-share-msg" role="status"></span>
     </div>
-    <p class="credit" id="d-credit"></p>
   </div>
 </dialog>
 
-<section class="credits-box" aria-label="Image credits"><div class="wrap">
-  <h2 class="cr-h">Image credits</h2>
-  <p class="cr-sub">Photos come from Wikimedia Commons under open licences (Creative Commons, public domain or the UK Open Government Licence), found through each programme's Wikidata entry and checked by hand. Official posters and artwork stay under copyright, so most show a cast member, presenter, set or filming location instead, and each caption says which. Programmes without a suitable free photo keep a generated pattern.</p>
-  <ul id="credits" class="cr-list"></ul>
-</div></section>
 
 
 <!-- where-next -->
@@ -179,14 +183,13 @@
 <!-- about -->
   <p class="about-link"><a href="about.html" data-keep-state>About this site: who made it, how figures are checked, and what the words mean</a></p>
 <!-- /about -->
-  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC, Barb or any streaming service. Photos are openly licensed images from Wikimedia Commons (credits above), not official programme artwork. Other tiles are generated patterns.</p>
+  <p class="indep">Not an official BBC website. This is an independent explainer, not affiliated with, endorsed by or produced by the BBC, Barb or any streaming service. Show tiles are title cards designed for this site, not official programme artwork.</p>
   <p>Data: Barb, most-viewed programmes by year since 1981. Audiences are in millions: TV-set viewing, plus four-screen viewing where Barb gives it. Before 1985, lists are dominated by ITV, partly because of how audiences were measured then. Where a programme was shown on BBC One and ITV at the same time, Barb counts each channel separately; the figure here is BBC One's share and the label is "shared". BBC involvement labels, producer notes and the notable-programme shelves are this site's own research: "Made or commissioned" means the BBC paid for the programme, either made in-house or by an independent company.</p>
 </div></footer>
 
 <script src="data/top10.js"></script>
 <script src="data/notable.js"></script>
 <script src="data/screens.js"></script>
-<script src="data/art.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/tv.js"></script>
 </body>

@@ -1,8 +1,6 @@
 (function () {
   var DATA = window.TOP10 || [];
   var NOTABLE = window.NOTABLE || [];
-  var ART = window.ART || {};
-  var ART_ALIAS = window.ART_ALIAS || {};
   var SCREENS = window.SCREENS || {};
   var IPLAYER = window.IPLAYER || {};
   var notableByYear = {};
@@ -24,50 +22,49 @@
   var state = { decade: "all", q: "", mode: "grey", rank: "screens" };
 
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  /* Generated poster art in red, black and grey: red for BBC shows, pink-red for shared or BBC-born, greys for the rest. */
-  function artKey(r) { return r.title.indexOf("Film:") === 0 ? "" : r.title.replace(/\s*\(.*\)$/, "").split(":")[0].trim(); }
-  function photo(r) { var k = artKey(r); return ART[k] || ART[ART_ALIAS[k]] || null; }
-  /* An openly licensed photo where Wikimedia Commons has one, over the generated pattern. */
+  /* Title cards: every show gets its own colour, a strip in its channel's or streamer's colour, and its name in Oswald.
+     No photos or official artwork, so every tile looks the same way. */
+  var SHOW_COLOURS = [
+    ["#13263f", "#24507e"], ["#271c3d", "#4f3a7c"], ["#0f2f2a", "#1f6a5c"], ["#33220f", "#7a5320"],
+    ["#1a2e12", "#3f6a2a"], ["#2f1226", "#6e2a58"], ["#112b31", "#236472"], ["#0e2d3a", "#1d6d8a"],
+    ["#1b1e33", "#3c4475"], ["#311a14", "#73402e"], ["#10291f", "#28604a"], ["#2a1a33", "#5e3a73"],
+    ["#0f2238", "#1f5a8a"], ["#2a1530", "#7a2f6e"]
+  ];
+  var PLATFORMS = [
+    { test: /^BBC 1 \+ ITV1$/, key: "shared", label: "BBC One and ITV", c: "linear-gradient(90deg,#e3201b 50%,#f2b705 50%)" },
+    { test: /BBC|iPlayer/, key: "bbc", label: "BBC channels and iPlayer", c: "#e3201b" },
+    { test: /ITV|STV/, key: "itv", label: "ITV", c: "#f2b705" },
+    { test: /Channel 4|E4/, key: "c4", label: "Channel 4 and E4", c: "#7cc242" },
+    { test: /Sky/, key: "sky", label: "Sky", c: "#3d8bff" },
+    { test: /Netflix/, key: "netflix", label: "Netflix", c: "#a55cff" },
+    { test: /Disney/, key: "disney", label: "Disney+", c: "#2ec4e6" },
+    { test: /Apple/, key: "apple", label: "Apple TV+", c: "#c9ccd3" },
+    { test: /./, key: "other", label: "Several channels", c: "#ffffff" }
+  ];
+  function platform(r) { var ch = r.channel || ""; for (var i = 0; i < PLATFORMS.length; i++) if (PLATFORMS[i].test.test(ch)) return PLATFORMS[i]; return PLATFORMS[PLATFORMS.length - 1]; }
+  function baseTitle(r) { return r.title.replace(/\s*\(.*\)$/, "").replace(/^Film: /, "").trim(); }
+  function showColour(r) { var k = baseTitle(r); return SHOW_COLOURS[hash(k.split(":")[0]) % SHOW_COLOURS.length]; }
   function art(r) {
-    var p = photo(r), g = pattern(r);
-    return p ? "linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15)),url('" + p.src.replace(/'/g, "%27") + "') center/cover no-repeat," + g : g;
+    var c = showColour(r), h = hash(baseTitle(r)), x = 20 + (h >>> 5) % 60;
+    return "radial-gradient(circle at " + x + "% 0%, rgba(255,255,255,.16), transparent 55%)," +
+      "repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 1px, transparent 1px 9px)," +
+      "linear-gradient(170deg, " + c[1] + ", " + c[0] + " 75%)";
   }
-  /* What the photo shows, in words: "Pictured: Tess Daly, presenter" */
-  var ROLE = { cast: "cast member", presenter: "presenter", judge: "judge", performer: "performer" };
-  function pictured(p) {
-    if (!p || !p.who) return "";
-    return p.kind === "location" ? "Pictured: " + p.who : "Pictured: " + p.who + (ROLE[p.kind] ? ", " + ROLE[p.kind] : "");
+  /* The name as set on the card: the main title, with "(S1 final)" or "Film" as a small line under it */
+  function titleParts(r) {
+    var m = /^(.*?)\s*\((.*)\)$/.exec(r.title), main = m ? m[1] : r.title, sub = m ? m[2] : "";
+    if (/^Film: /.test(main)) { main = main.slice(6); sub = sub ? "Film, " + sub : "Film"; }
+    return { main: main, sub: sub };
   }
-  function creditText(p) {
-    return (pictured(p) ? pictured(p) + ". " : "") + "Photo: " + p.author + ", " + p.licence + ", via Wikimedia Commons";
+  /* Type size: as large as the longest word allows across the card, capped by how long the whole name is */
+  function titleHtml(r) {
+    var t = titleParts(r), n = t.main.length;
+    var longest = t.main.split(/\s+/).reduce(function (a, w) { return Math.max(a, w.length); }, 0);
+    var cap = n <= 10 ? 1 : n <= 22 ? .78 : n <= 36 ? .62 : .52;
+    return '<span class="tt" style="--L:' + Math.max(longest, 4) + ";--cap:" + cap + '">' + esc(t.main) + (t.sub ? "<small>" + esc(t.sub) + "</small>" : "") + "</span>";
   }
-  function credit(p, short) {
-    if (!p) return "";
-    return (pictured(p) ? esc(pictured(p)) + ". " : "") +
-      'Photo: <a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.author) + "</a>, " +
-      (p.licence_url ? '<a href="' + esc(p.licence_url) + '" target="_blank" rel="noopener">' + esc(p.licence) + "</a>" : esc(p.licence)) +
-      ", via Wikimedia Commons." + (short ? "" : " Not official programme artwork.");
-  }
-  /* Tiles fetch their photo only when they scroll near the screen */
-  var lazy = window.IntersectionObserver ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { lazy.unobserve(e.target); e.target.style.background = e.target.getAttribute("data-bg"); } });
-  }, { rootMargin: "300px" }) : null;
   function artSpan(r) {
-    if (!photo(r) || !lazy) return '<span class="art" style="background:' + art(r) + '"></span>';
-    return '<span class="art" style="background:' + pattern(r) + '" data-bg="' + esc(art(r)) + '"></span>';
-  }
-  function observeArt(root) { if (lazy) root.querySelectorAll(".art[data-bg]").forEach(function (el) { lazy.observe(el); }); }
-  function pattern(r) {
-    var base = r.title.replace(/\s*\(.*\)$/, "").replace(/^Film: /, "");
-    var h = hash(base), ang = (h >>> 3) % 360, x = 15 + (h >>> 5) % 70, y = 10 + (h >>> 7) % 50, size = 30 + (h >>> 11) % 30;
-    var inv = r.involvement, k = (h >>> 13) % 4;
-    var c1, c2, c3;
-    if (inv === "bbc" || inv === "acquired") { c1 = ["#5a0000", "#7a0606", "#4a0303", "#6b0000"][k]; c2 = ["#c4161c", "#e3201b", "#b3130f", "#d81e1e"][k]; c3 = "rgba(255,90,80,.55)"; }
-    else if (inv === "shared" || inv === "origin") { c1 = "#2a0b0b"; c2 = ["#9b1c1c", "#a83232", "#8a1414", "#b02a2a"][k]; c3 = "rgba(255,160,150,.4)"; }
-    else { c1 = ["#0d0d0d", "#141414", "#1a1a1a", "#101010"][k]; c2 = ["#3d3d3d", "#4a4a4a", "#333", "#555"][k]; c3 = "rgba(255,255,255,.16)"; }
-    var stripes = (h >>> 17) % 2 ? "repeating-linear-gradient(" + ((ang + 90) % 360) + "deg, rgba(0,0,0,.18) 0 2px, transparent 2px 14px)," : "";
-    return stripes + "radial-gradient(circle at " + x + "% " + y + "%, " + c3 + ", transparent " + size + "%)," +
-      "linear-gradient(" + ang + "deg, " + c1 + ", " + c2 + ")";
+    return '<span class="art" style="background:' + art(r) + '"></span><span class="acc" style="background:' + platform(r).c + '"></span>';
   }
   function aud(r) {
     if (r.m) return r.m.toFixed(1) + "m";
@@ -84,6 +81,7 @@
     var hero = document.getElementById("hero");
     hero.classList.toggle("is-bbc", involved(r));
     document.getElementById("hero-bg").style.background = art(r);
+    document.getElementById("hero-acc").style.background = platform(r).c;
     document.getElementById("hero-eyebrow").textContent = r.iplayer ? "No. " + r.rank + " on iPlayer in " + r.year : (r.m ? "No. " + r.rank + " across all screens in " : "No. " + r.rank + " in ") + r.year;
     document.getElementById("hero-title").textContent = r.title;
     document.getElementById("hero-pills").innerHTML =
@@ -93,7 +91,6 @@
       (involved(r) ? '<span class="pill">' + INV[r.involvement].label + "</span>" : "");
     document.getElementById("hero-note").textContent = r.note || "";
     document.getElementById("hero-gone").textContent = involved(r) ? INV[r.involvement].off : "";
-    document.getElementById("hero-credit").innerHTML = credit(photo(r));
     var hs = document.getElementById("hero-share");
     if (hs) hs.innerHTML = window.Share ? Share.button(showId(r), shareTitle(r), "mini") : "";
   }
@@ -181,7 +178,7 @@
           '<button class="poster" type="button"><span class="sr">' + esc("No. " + rankLabel(r, list) + ", " + r.title + ", " + (CH[r.channel] || r.channel) + (involved(r) ? ", " + INV[r.involvement].label : "")) + '</span><span class="pv" aria-hidden="true">' +
           artSpan(r) + '<span class="shade"></span>' +
           '<span class="ch">' + esc(CH[r.channel] || r.channel) + "</span>" +
-          '<span class="t">' + esc(r.title) + "</span>" +
+          titleHtml(r) +
           '<span class="m"><span>' + esc(r.genre) + "</span><span>" + aud(r) + "</span></span>" +
           (involved(r) ? '<span class="gone"><b>' + (r.involvement === "shared" ? "Shared" : "BBC") + "</b>" + esc(INV[r.involvement].off) + "</span>" : "") +
           "</span></button>";
@@ -201,7 +198,7 @@
           t.innerHTML = '<span class="rank" aria-hidden="true">' + n.rank + "</span>" +
             '<button class="poster" type="button"><span class="sr">' + esc("No. " + n.rank + " on iPlayer in " + y + ", " + n.title + ", " + n.streams_m + " million streams") + '</span><span class="pv" aria-hidden="true">' +
             artSpan(r2) + '<span class="shade"></span>' +
-            '<span class="ch">IPLAYER</span><span class="t">' + esc(n.title) + "</span>" +
+            '<span class="ch">IPLAYER</span>' + titleHtml(r2) +
             '<span class="m"><span>Streams</span><span>' + n.streams_m.toFixed(1) + "m</span></span>" +
             '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span></span></button>";
           t.querySelector(".poster").addEventListener("click", function () { open(r2, null); });
@@ -222,7 +219,7 @@
           t.innerHTML = '<button class="poster" type="button"><span class="sr">' + esc(n.title + ", " + n.channel + (isB ? ", BBC programme" : ", no BBC involvement")) + '</span><span class="pv" aria-hidden="true">' +
             artSpan(n) + '<span class="shade"></span>' +
             '<span class="ch">' + esc(n.channel.toUpperCase()) + "</span>" +
-            '<span class="t">' + esc(n.title) + "</span>" +
+            titleHtml(n) +
             '<span class="m"><span>' + (isB ? "BBC" : "Not BBC") + "</span></span>" +
             (isB ? '<span class="gone"><b>BBC</b>' + esc(INV.bbc.off) + "</span>" : "") + "</span></button>";
           t.querySelector(".poster").addEventListener("click", function () { open(n, null); });
@@ -231,7 +228,6 @@
         sec.appendChild(nb);
       }
       rows.appendChild(sec);
-      observeArt(sec);
     });
     document.getElementById("empty").hidden = shown > 0;
     renderCounts();
@@ -248,7 +244,10 @@
   var dlg = document.getElementById("detail");
   function open(r, list) {
     setHero(r);
-    document.getElementById("d-art").style.background = art(r);
+    var da = document.getElementById("d-art");
+    da.style.background = art(r);
+    da.querySelector(".acc").style.background = platform(r).c;
+    da.querySelector(".d-tt").innerHTML = titleHtml(r);
     document.getElementById("d-title").textContent = r.title;
     document.getElementById("d-meta").textContent = r.iplayer
       ? "No. " + r.rank + " on BBC iPlayer in " + r.year + " · " + r.streams_m.toFixed(1) + " million streams across all episodes"
@@ -257,7 +256,6 @@
       ? r.year + " · " + r.channel + " · landmark show, picked by this site"
       : "No. " + rankLabel(r, list) + " in " + r.year + " · " + (CH[r.channel] || r.channel) + " · " + r.genre +
         (r.tv_m ? " · " + r.tv_m.toFixed(2) + "m on TV sets" : "") + (r.four_m ? " · " + r.four_m.toFixed(2) + "m on all screens" : "");
-    document.getElementById("d-credit").innerHTML = credit(photo(r));
     var i = INV[r.involvement];
     document.getElementById("d-inv").innerHTML = involved(r)
       ? "<b>" + i.label + "</b>" + esc(i.on) + ".<br><span style='color:#fca5a5'>With BBC funding off: " + esc(i.off.toLowerCase()) + ".</span>"
@@ -306,10 +304,6 @@
   });
 
   /* Image cards (assets/cards.js) read these instead of guessing from the page */
-  function photoSpec(r) {
-    var p = r && photo(r);
-    return p ? { src: p.src, credit: creditText(p) } : null;
-  }
   function listFor(y) { return state.rank === "screens" && SCREENS[y] ? SCREENS[y].rows : byYear[y]; }
   function names(list) { return list.map(function (r) { return r.title.replace(/\s*\(.*\)$/, ""); }).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
   function join(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
@@ -326,7 +320,6 @@
           ? (inv.length ? inv.length + " of the top " + list.length + " involved the BBC: " + join(names(inv).slice(0, 5)) + (names(inv).length > 5 ? " and more" : "") + "." : "None of the top " + list.length + " involved the BBC.")
           : (rest.length ? "Only " + rest.length + " would be left untouched: " + join(names(rest).slice(0, 5)) + "." : "Every one of them involved the BBC.") + (inv.length ? " The other " + inv.length + " go dark or change." : ""),
         viz: { type: "ring", value: Math.round((on ? inv.length : rest.length) / list.length * 100) },
-        image: photoSpec(list[0]),
         source: scr ? SCREENS[y].source_name : "Barb, most-watched programmes of " + y
       };
     };
@@ -344,7 +337,6 @@
         title: r.title,
         figure: r.iplayer ? r.streams_m.toFixed(1) + "m streams" : aud(r) ? aud(r) + " viewers" : "",
         body: body.replace(/\.\./g, "."),
-        image: photoSpec(r),
         source: r.iplayer ? (IPLAYER[r.year] || {}).source_name || "BBC iPlayer" : r.notable ? "Picked by this site" : r.m && SCREENS[r.year] ? SCREENS[r.year].source_name : "Barb"
       };
     };
@@ -358,7 +350,6 @@
       figure: n + " of " + DATA.length,
       body: "Every year's ten most-watched programmes since 1981, from Barb. " + (on ? "Made, commissioned, bought or shown by the BBC." : "Switch the BBC off and these go, move channel or lose their audience."),
       viz: { type: "ring", value: Math.round(n / DATA.length * 100) },
-      image: photoSpec(DATA[0]),
       source: "Barb, most-viewed programmes by year"
     };
   };
@@ -401,13 +392,6 @@
     });
   });
   BBC.onChange(function () { renderSummary(); renderCounts(); });
-
-  /* full image credits, for the licences' attribution terms */
-  var cl = document.getElementById("credits");
-  if (cl) {
-    var keys = Object.keys(ART).sort();
-    cl.innerHTML = keys.length ? keys.map(function (k) { return "<li><b>" + esc(k) + ":</b> " + credit(ART[k], true) + "</li>"; }).join("") : "<li>No photos yet.</li>";
-  }
 
   setHero(SCREENS[years[0]] ? SCREENS[years[0]].rows[0] : byYear[years[0]][0]);
   renderSummary();

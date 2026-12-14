@@ -50,7 +50,7 @@ Every figure on the landing page and `debate.html` carries a badge saying where 
 Run `node --test` from the repo root. The tests use Node's built-in test runner and Playwright's Chromium (no `package.json` needed if Playwright is installed globally). They check every page for sideways scrolling at 320px and 390px, the landing page sections in both switch states, the menu on every page, and banned or unverified claims in the copy.
 
 ## About page and glossary
-`about.html` says who made the site and why, what the switch does, what each source label means, how figures are checked, the photo rules, and the glossary. Every footer links to it (written by `tools/make_nav.py`).
+`about.html` says who made the site and why, what the switch does, what each source label means, how figures are checked, the image rules, and the glossary. Every footer links to it (written by `tools/make_nav.py`).
 
 `data/glossary.js` holds about 20 terms (Charter, Ofcom, Terms of Trade, real terms and so on), each with the exact phrases to look for. After a page loads, `assets/common.js` gives the first use of each term on that page a dotted underline; tapping it shows the explanation with a link to the full list. Headings, links, buttons, source lines and figures are skipped.
 
@@ -100,7 +100,7 @@ What goes on a card is read from the page (section heading and intro, or an item
 Cards come in four colours (match the switch, red, black, white) and draw the number as a picture where the data allows: a ring for a share ("77%"), blocks for "4x", bars to compare, the £180 split as a stacked bar, a UK map with the sites (and one nation picked out) on the Locations page, and a fact table for each studio. Stories keep text clear of the top and bottom 150–190px where Instagram puts its own controls.
 
 ### Other controls
-- Cards draw `spec.image` ({ src, credit }, an openly licensed CORS-enabled photo or a local file) as a banner with its credit.
+- Cards can draw `spec.image` ({ src, credit }, a CORS-enabled image or a local file) as a banner with its credit.
 - `money.html?per=day`: the receipt can show each line per year, month, week or day.
 - `index.html?dark=none`: the "What goes dark" tiles can be filtered by whether anything would replace them.
 - Every page has a reading-progress line under the menu, and big figures count up when they scroll into view (not with reduced motion).
@@ -117,13 +117,12 @@ Social previews are per page: link previews can't show a single section, because
 | `data/top10.js`, `data/top10.csv` | Generated from the file above with `python3 tools/make_data.py` |
 | `data/screens_data.py` → `data/screens.js` | All-screens top 10s for 2022–2025 from Ofcom Media Nations (best episode per title, counted over 28 days or the whole year, including catch-up, iPlayer and, from 2024, Netflix and Disney+), plus BBC iPlayer stream totals for 2018–2022 |
 | `data/notable_bbc.py` → `data/notable.js` | Hand-picked landmark shows for each year: BBC ones (`NOTABLE`) and ones from ITV, Channel 4, Sky and streamers (`OTHERS`). A selection, not a ranking |
-| `data/art.js`, `assets/art/` | Photos from Wikimedia Commons and their credits, made by `python3 tools/build_art.py` from the hand-checked list in `tools/art_picks.json` |
 
 ### Rankings
 Barb's yearly lists rank **single broadcasts**, so series watched mostly on catch-up or streaming (Peaky Blinders, Bridgerton, Normal People) never appear. The TV page defaults to **all screens** where Ofcom publishes it (2022 onwards) and falls back to single broadcasts before that, saying which on each row. No source publishes whole-series totals across every service for every year.
 
 ### Images
-`tools/art_picks.json` is a hand-checked list of about 195 Commons photos, one per show: cast, presenters, judges, performers or filming locations, each under CC0, CC BY, CC BY-SA, public domain or the Open Government Licence. Logos, title cards, posters and broadcaster publicity photos are left out. `python3 tools/build_art.py` turns it into `data/art.js`; photos load from Wikimedia only when their tile scrolls into view. Run `python3 tools/build_art.py --download` to save copies to `assets/art/` and serve them from the site instead. Every photo is credited on its tile, in the programme panel (which says who or what is pictured) and in the "Image credits" list at the foot of the page, as the licences require. To change a photo, edit its row in `art_picks.json` and rerun the script. `tools/fetch_art.py` is the older automatic search that found the first 17.
+Show tiles are title cards drawn by `assets/tv.js`, with no photos or official artwork. Each show gets one colour from a fixed palette (picked from its name, so it stays the same in every year it appears), a strip along the top in its channel's or streamer's colour (BBC red, ITV amber, Channel 4 green, Sky blue, Netflix violet, Disney+ cyan, Apple TV+ silver; a red and amber split for shows on BBC One and ITV at once), and its name set in Oswald, sized to the longest word so it never breaks mid-word. Oswald is self-hosted in `assets/fonts/` under the SIL Open Font Licence (`assets/fonts/OFL.txt`). The colours are set in `SHOW_COLOURS` and `PLATFORMS` near the top of `assets/tv.js`, and the key under the summary strip on `tv.html` lists the strip colours.
 
 The involvement labels are this project's own research:
 - `bbc`: made or commissioned for the BBC
@@ -140,4 +139,4 @@ Landing-page figures live in the `data/` files named above, each with its source
 
 ### Journalism stories
 `data/stories.js` holds the stories for `news.html`. Each has a `role`: `led` (the BBC broke or drove it), `shared` (one of several outlets or partners) or `failure` (the BBC got it wrong). The `without` line is this project's own judgement. Add a story by appending an object with the same fields, including at least one source link.
-This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, and does not use BBC logos or fonts. Tiles are generated patterns or freely licensed photos, never official programme artwork.
+This is an independent explainer. It uses a red, black and white palette so it reads as being about the BBC, but it carries a "Not an official BBC website" banner on every page, and does not use BBC logos or fonts. TV show tiles are title cards designed for this site, never official programme artwork.
