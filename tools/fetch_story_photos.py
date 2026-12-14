@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Save local copies of the landing page's story photos, so the site doesn't rely on Geograph's servers.
+"""Save local copies of the landing page's story photos, so the site doesn't hotlink Geograph or Wikimedia.
 
     python3 tools/fetch_story_photos.py && python3 tools/make_nav.py
 
-Photos go to assets/stories/<geograph id>.jpg. make_nav.py uses a local copy whenever one exists,
-and falls back to the Geograph URL otherwise. Every Geograph photo is CC BY-SA 2.0; the credits
-line under "Every topic, in more depth" names each photographer.
+Photos go to assets/stories/<key>.jpg. make_nav.py uses a local copy whenever one exists,
+and falls back to the remote URL otherwise. The credits line under "Every topic, in more depth"
+names each photographer and licence.
 """
 import pathlib
 import sys
@@ -20,7 +20,7 @@ UA = "unofficial-bbc-explainer-photos/1.0 (static site build script; python urll
 def main():
     out = ROOT / "assets" / "stories"
     out.mkdir(parents=True, exist_ok=True)
-    for pid, (title, who, url, _, _) in PHOTOS.items():
+    for pid, (title, who, url, *_) in PHOTOS.items():
         dest = out / f"{pid}.jpg"
         if dest.exists():
             continue
