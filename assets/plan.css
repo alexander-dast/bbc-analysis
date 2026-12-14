@@ -1,0 +1,15 @@
+/* Our plan (plan.html). Builds on style.css, accountability.css and funding.css. */
+.pl-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:24px}
+.pl-parts .pl-take{margin-top:10px;color:#fff;font-weight:700}
+.pl-parts .badge.est{margin-left:6px}
+.pl-parts .pl-but{margin-top:8px;font-size:14px;color:#c8c8c8;border-top:1px solid #444;padding-top:8px}
+.pl-parts .pl-but b{color:#fff}
+.pl-check{display:flex !important;align-items:center;gap:10px;margin:4px 0 10px;font-size:14.5px}
+.pl-check input{width:20px;height:20px;accent-color:var(--red)}
+.bbc-off .pl-check{opacity:.5}
+#pl-calc input:disabled{opacity:.4}
+table.pl-t td:first-child{font-weight:700}
+table.pl-t tr.uk td{background:#000;color:#fff;border-color:#000}
+.bbc-off table.pl-t tr.uk td{background:#444;border-color:#444}
+.pl-h3{margin:28px 0 8px;font-size:20px}
+.pl-parts .pl-but b{display:inline;font-size:inherit;margin:0}

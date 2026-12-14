@@ -41,6 +41,7 @@ GROUPS = [
     ("future", "Money and the future", "Future", [
         ("money.html", "The money", "Where the £180 goes, and who pays"),
         ("funding.html", "Other ways to pay", "Levies on streamers and big tech, and a fund for local news"),
+        ("plan.html", "Our plan", "How we'd pay for the BBC, and for better journalism"),
         ("debate.html", "Who wants what", "Who is pushing to change the BBC, and why"),
         ("online.html", "Young audiences", "iPlayer, YouTube and the BBC's under-35 problem"),
         ("history.html", "A short history", "From 1922 to the next Charter, and the fights along the way"),
@@ -70,8 +71,9 @@ NEXT = {
     "locations.html": ["studios.html", "nations.html", "tv.html"],
     "engineering.html": ["radio.html", "online.html", "tv.html"],
     "competition.html": ["money.html", "studios.html", "local.html"],
-    "money.html": ["funding.html", "debate.html", "competition.html"],
-    "funding.html": ["money.html", "local.html", "trust.html"],
+    "money.html": ["plan.html", "funding.html", "debate.html"],
+    "funding.html": ["plan.html", "money.html", "local.html"],
+    "plan.html": ["funding.html", "trust.html", "local.html"],
     "debate.html": ["money.html", "trust.html", "history.html"],
     "online.html": ["tv.html", "accountability.html", "money.html"],
     "history.html": ["debate.html", "money.html", "news.html"],
@@ -135,6 +137,7 @@ STORIES = {
     "debate.html": {"h": "Almost nobody in power wants the BBC shut", "photo": "5581047"},
     "history.html": {"h": "A hundred years on a ten-year lease", "photo": "6092484"},
     "funding.html": {"h": "Could Netflix and big tech help pay for the BBC and local news?"},
+    "plan.html": {"h": "Our plan: make the platforms pay, and fund better journalism"},
     "online.html": {"h": "16 to 34s give the BBC about one minute in every 17 they spend on video"},
 }
 
@@ -182,7 +185,7 @@ FRONT = {
              "text": ["accountability.html", "trust.html"]},
     "industry": {"kind": "row"},
     "future": {"kind": "lead", "flip": True, "lead": "money.html", "pics": ["debate.html", "history.html"],
-               "text": ["funding.html", "online.html"]},
+               "text": ["plan.html", "funding.html", "online.html"]},
 }
 
 
@@ -222,7 +225,8 @@ def topics_html():
         out.append(f'    <li><a href="{f}" data-keep-state><b>{e(STORIES[f]["h"])}</b>'
                    f'<span class="kick">{e(text)}</span></a></li>')
     out.append("  </ol>")
-    out.append('  <a class="tp-all" href="#explore">See all 22 topics</a>')
+    count = sum(len(links) for _, _, _, links in GROUPS)
+    out.append(f'  <a class="tp-all" href="#explore">See all {count} topics</a>')
     out.append("</nav>")
     out.append("<!-- /topics -->")
     return "\n".join(out)
