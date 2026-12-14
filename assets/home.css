@@ -96,13 +96,70 @@ ol.day .repl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spac
 #future .o .takes b{display:inline;font-size:inherit}
 #future .scen .s.d{display:none;background:#111;color:#fff}
 .bbc-off #future .scen .s.d{display:block}
-/* Explore */
-.explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
-.explore a.x{display:block;background:var(--red);color:#fff;text-decoration:none;padding:16px;min-height:44px}
-.explore a.x b{display:block;font-size:19px;margin-bottom:4px}
-.explore a.x span{font-size:14.5px}
-.explore a.x:hover,.explore a.x:focus-visible{background:#000}
-.bbc-off .explore a.x{background:#555}
+/* Explore: every topic as a story card. Our own take on a front page: overlaid lead,
+   kicker above the headline, black headline-only cards, numbered group rules. */
+.explore.front{display:grid;gap:18px;margin-top:14px}
+.explore a.x{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;min-height:44px;border-top:3px solid #141414;padding-top:10px}
+.explore a.x .ph{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:linear-gradient(135deg,var(--red) 0%,#3a0505 100%)}
+.explore a.x .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .3s}
+.explore a.x .tx{display:flex;flex-direction:column;flex:1;padding:10px 0 0}
+.explore a.x .kick{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.explore a.x .hl{display:block;font-size:18px;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.explore a.x .tease{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-top:10px}
+.explore a.x:hover .hl,.explore a.x:focus-visible .hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.explore a.x:hover .ph img{transform:scale(1.04)}
+.explore a.x:focus-visible{outline:3px solid var(--red-hot);outline-offset:3px}
+/* lead: the photo fills the card and the story sits on it */
+.explore a.x.lead{position:relative;border-top:0;padding-top:0;background:#141414;color:#fff;min-height:340px}
+.explore a.x.lead .ph{position:absolute;inset:0;aspect-ratio:auto}
+.explore a.x.lead .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.92) 100%)}
+.explore a.x.lead .tx{position:relative;justify-content:flex-end;padding:24px}
+.explore a.x.lead .kick{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;padding:4px 8px;margin-bottom:12px}
+.explore a.x.lead .hl{font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.02em}
+.explore a.x.lead .tease{color:#e6e6e6;max-width:46ch}
+/* headline-only: black cards */
+.explore a.x.txt{background:#141414;color:#fff;border-top:3px solid var(--red);padding:14px 16px 16px}
+.explore a.x.txt .tx{padding:0}
+.explore a.x.txt .kick{color:#ff8a84}
+.explore a.x .tease.sm{font-size:15px;margin-top:8px;color:#cfcfcf}
+.explore.lead-4 a.x .tease.sm{display:none}
+.explore .pics,.explore .txts{display:grid;gap:18px}
+/* group headings: a numbered rule */
+#explore .x-h{display:flex;align-items:baseline;gap:12px;font-size:24px;letter-spacing:-.01em;margin:48px 0 6px;padding-bottom:8px;border-bottom:4px solid #141414}
+#explore .x-h:first-of-type{margin-top:24px}
+#explore .x-h .x-n{font-size:15px;font-weight:800;color:var(--red);letter-spacing:.04em}
+/* switch off */
+.bbc-off .explore a.x .ph img{filter:grayscale(1) contrast(.95)}
+.bbc-off .explore a.x .ph{background:linear-gradient(135deg,#666,#222)}
+.bbc-off .explore a.x .kick,.bbc-off #explore .x-h .x-n{color:#6b6b6b}
+.bbc-off .explore a.x.lead .kick{background:#555;color:#fff}
+.bbc-off .explore a.x.txt{border-top-color:#777}
+.bbc-off .explore a.x.txt .kick{color:#bdbdbd}
+#explore .x-credits{margin-top:34px}
+#explore .x-credits a{color:inherit}
+@media (max-width:699px){
+  .explore a.x.lead{min-height:0;aspect-ratio:4/5}
+  .explore a.x.lead .tx{padding:18px}
+  .explore a.x.pic{flex-direction:row;gap:12px;align-items:flex-start}
+  .explore a.x.pic .ph{flex:0 0 36%;aspect-ratio:4/3}
+  .explore a.x.pic .tx{padding-top:0}
+  .explore a.x.pic .hl{font-size:16.5px}
+}
+@media (min-width:700px){
+  .explore .pics,.explore .txts,.explore.front.row{grid-template-columns:1fr 1fr}
+  .explore a.x.lead{min-height:420px}
+}
+@media (min-width:1000px){
+  .explore.front.lead-4{grid-template-columns:2fr 2fr 1fr;grid-template-areas:"lead pics txts"}
+  .explore.front.lead-2{grid-template-columns:2fr 1fr 1fr;grid-template-areas:"lead pics txts"}
+  .explore.front.lead-2.flip{grid-template-columns:1fr 1fr 2fr;grid-template-areas:"txts pics lead"}
+  .explore.front > a.lead{grid-area:lead}
+  .explore.front > .pics{grid-area:pics}
+  .explore.front > .txts{grid-area:txts;grid-template-columns:1fr}
+  .explore.front.lead-2 > .pics{grid-template-columns:1fr}
+  .explore.front.row.n4{grid-template-columns:repeat(4,1fr)}
+  .explore.front.row.n5{grid-template-columns:repeat(5,1fr)}
+}
 
 /* Final review fixes: readable OFF text, phone labels */
 #future .scen .s.d h3,#future .scen .s.d p,#future .scen .s.d a,#future .scen .s.d b{color:#fff}
@@ -149,11 +206,6 @@ ol.day .criticism{border-left:3px solid #000;padding-left:10px;color:var(--ink-2
 .in-short span{display:block;font-family:var(--serif);font-size:16px;line-height:1.5}
 
 
-.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.topics .tp-h{font-size:15px;margin-right:4px}
-.topics a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:14.5px;font-weight:700;color:#fff;background:#141414;text-decoration:none}
-.topics a:hover{background:var(--red)}
-.topics a:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
 
 .dtile .tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:14px}
 .dtile .tile-foot > a{font-weight:700}
@@ -184,8 +236,47 @@ ol.demands.mini .who{color:var(--ink-3);font-size:15px}
   ol.day .moment{break-inside:avoid;border-left:3px solid var(--red)}
   .bbc-off ol.day .moment{border-left-color:#888}
 }
-.topics .tp-all{background:transparent;color:var(--ink);border:2px solid #141414}
-.topics .tp-all:hover{color:#fff}
-#explore .x-h{font-size:20px;margin:26px 0 10px}
-#explore .x-h:first-of-type{margin-top:16px}
+#explore .x-h{font-size:22px;margin:40px 0 10px}
+#explore .x-h:first-of-type{margin-top:20px}
 .dtile.dark.repl-partial details.src-more{color:#2e2e2e}
+
+/* "Start with these": a numbered list of headlines, like a news site's most-read box */
+.topics{margin-top:30px;padding-top:18px;border-top:4px solid #141414}
+.topics .tp-h{font-size:20px;margin:0 0 6px}
+.topics .tp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;counter-reset:tp}
+.topics .tp-list li{counter-increment:tp;border-bottom:1px solid var(--line)}
+.topics .tp-list a{display:grid;grid-template-columns:48px 1fr;column-gap:10px;padding:14px 0;color:var(--ink);text-decoration:none;min-height:44px}
+.topics .tp-list a::before{content:counter(tp);grid-row:span 2;font-size:40px;font-weight:800;line-height:.9;color:var(--red);letter-spacing:-.03em}
+.bbc-off .topics .tp-list a::before{color:#777}
+.topics .tp-list b{font-size:17px;line-height:1.25}
+.topics .tp-list .kick{font-size:13px;color:var(--ink-3);margin-top:6px}
+.topics .tp-list a:hover b,.topics .tp-list a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.topics .tp-list a:focus-visible{outline:3px solid var(--red-hot);outline-offset:2px}
+.topics .tp-all{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 14px;font-size:14.5px;font-weight:700;color:var(--ink);border:2px solid #141414;text-decoration:none}
+.topics .tp-all:hover{background:#141414;color:#fff}
+@media (min-width:700px){.topics .tp-list{grid-template-columns:1fr 1fr;column-gap:28px}}
+@media (min-width:1000px){.topics .tp-list{grid-template-columns:repeat(3,1fr)}}
+
+/* "What goes dark": the first tile leads, news-style */
+@media (min-width:1000px){
+  .dark-grid > .dtile:first-child:not([hidden]){grid-column:span 2}
+  .dark-grid > .dtile:first-child .fig{font-size:64px}
+  .dark-grid > .dtile:first-child h3{font-size:26px;letter-spacing:-.01em}
+  .dark-grid > .dtile:first-child .body{font-size:16.5px}
+}
+
+/* "Where things stand": the newest story leads, the rest run down the side */
+@media (min-width:900px){
+  #context .ctx-news{grid-template-columns:2fr 1fr}
+  #context .ctx-news .c.lead{grid-row:span 3;padding:28px;display:flex;flex-direction:column}
+  #context .ctx-news .c.lead b{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em;margin:14px 0 12px}
+  #context .ctx-news .c.lead p{font-family:var(--serif);font-size:18px;line-height:1.55;color:#d6d6d6;max-width:52ch}
+}
+#context .ctx-news .c.lead .badge{font-family:var(--font)}
+#context .ctx-news .c .big{display:none}
+@media (min-width:900px){
+  #context .ctx-news .c.lead .big{display:block;margin-top:auto;padding-top:24px;border-top:1px solid #333;font-family:var(--font);font-size:15px;color:#bdbdbd;max-width:none}
+  #context .ctx-news .c.lead .big strong{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--red-hot);margin-bottom:6px}
+  .bbc-off #context .ctx-news .c.lead .big strong{color:#9a9a9a}
+}
+#context .ctx-news .c.lead .d{align-self:flex-start}
