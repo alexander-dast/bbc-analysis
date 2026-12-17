@@ -67,3 +67,13 @@ test("The money and Other ways to pay link to the plan", async () => {
   assert.ok(await f.$('#mix a[href^="plan.html"]'));
   await f.close();
 });
+
+test("the comparison uses the published White Paper, not press reports", async () => {
+  const page = await openPage(browser, srv.base, "plan.html");
+  const t = await page.textContent("#versus");
+  assert.match(t, /£150/);
+  assert.match(t, /£100 basic tier/);
+  assert.doesNotMatch(t, /council tax/i);
+  assert.ok(await page.$('#versus a[href*="BBC_Charter_Review_White_Paper"]'));
+  await page.close();
+});
