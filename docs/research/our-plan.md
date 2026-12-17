@@ -215,3 +215,9 @@ Households pay about £16 a year less than today's £180, the BBC keeps today's 
 - CBC Gem Premium: https://cbchelp.cbc.ca/hc/en-ca/articles/115003515893-What-is-the-monthly-subscription-fee-for-a-Gem-Premium-Subscription-and-what-payment-types-are-accepted
 - Darr, Hitt and Dunaway, "Newspaper Closures Polarize Voting Behavior", Journal of Communication 68(6), 2018 (not re-checked online this session)
 - Everything else is sourced in hybrid_funding.md, levies_news_fund.md and depth_viewpoints_balance.md.
+
+## Update, 17 December 2026: the White Paper
+
+Published 16 December. The licence fee stays but every household pays it: £150 a year (£12.50 a month) from March 2028, collected by TV Licensing, with existing concessions kept, a £100 basic tier and a hardship fund (scope to be consulted on). Ruled out: general taxation, advertising, subscription or hybrid models, extending the licence to video on demand, broadband or council tax. Nothing on streamer or platform levies. Local news: an expansion of BBC local news and options including direct funding and a bigger Local Democracy Reporting Service. Outside London: at least 65% of network TV spend and 60% of staff and senior leadership. Sources: [White Paper](https://assets.publishing.service.gov.uk/media/6b22785de5a4867a05ed2742/E03723217_Web_Accessible_BBC_Charter_Review_White_Paper.pdf); [Hansard, 16 Dec 2026](https://hansard.parliament.uk/commons/2026-12-16/debates/CEA4087E-825A-4D08-BAB1-4563022D6681/BBCCharterReviewWhitePaper).
+
+What it means for our plan: the government's £150 beats our £164 for most homes because every home pays. Our pass matches £150 only if all of a 2% information levy goes to the BBC, which leaves the independent arm about £50m (the streamer levy). Our case now rests on who pays (non-users don't; platforms do) and on the independent journalism fund, not on a lower bill.
