@@ -29,7 +29,7 @@
     });
     document.getElementById(id).appendChild(svg);
   }
-  line("ch-fee", FEE, 140, 185, function (v) { return "£" + (v % 1 ? v.toFixed(2) : v); }, [140, 160, 180], [[2013, 145.5, "Frozen 2010–16"], [2022.5, 159, "Frozen"]]);
+  line("ch-fee", FEE, 140, 185, function (v) { return "£" + (v % 1 ? v.toFixed(2) : v); }, [140, 160, 180], [[2013, 145.5, "Frozen 2010–2017"], [2022.5, 159, "Frozen"]]);
   line("ch-lic", LIC, 22, 27, function (v) { return v.toFixed(1).replace(/\.0$/, "") + "m"; }, [22, 24, 26], [[2018, 26.2, "Peak"]]);
 })();
 
